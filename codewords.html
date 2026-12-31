@@ -394,10 +394,18 @@
       line-height: 1.6;
     }
 
+    .menu-hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
     .mode-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
       align-items: stretch;
     }
 
@@ -988,6 +996,13 @@
     .team-meter-name.crimson { color: #df7b7f; }
     .team-meter-name.steel { color: #84b4d8; }
 
+    .team-meter-count-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .team-meter-count {
       font-family: var(--font-type);
       font-size: 1.55rem;
@@ -997,9 +1012,16 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .team-meter-unit {
+      font-family: var(--font-type);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
     .team-meter-sub {
       font-size: 0.74rem;
       color: var(--text-muted);
+      line-height: 1.35;
     }
 
     /* Sand Timer */
@@ -1152,6 +1174,54 @@
     .log-entry.assassin { color: #f07d81; font-weight: 700; }
     .log-entry.system { color: var(--brass); }
 
+    .log-entry.summary {
+      padding: 8px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--parchment);
+      font-weight: 700;
+      margin: 2px 0;
+    }
+    .log-entry.summary.crimson {
+      background: rgba(139, 38, 42, 0.24);
+      border-color: rgba(176, 58, 62, 0.65);
+      color: #fae5e5;
+    }
+    .log-entry.summary.steel {
+      background: rgba(44, 82, 110, 0.26);
+      border-color: rgba(70, 115, 148, 0.68);
+      color: #e4f1fb;
+    }
+
+    .codename-card.last-rival-pick {
+      box-shadow: 0 0 0 2px var(--brass), inset 0 0 18px rgba(0, 0, 0, 0.32);
+    }
+
+    .rival-recap-box {
+      display: none;
+      margin-bottom: 10px;
+      padding: 9px 11px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-type);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--parchment);
+    }
+    .rival-recap-box.visible {
+      display: block;
+    }
+    .rival-recap-box.crimson {
+      background: rgba(139, 38, 42, 0.22);
+      border-color: rgba(176, 58, 62, 0.62);
+    }
+    .rival-recap-box.steel {
+      background: rgba(44, 82, 110, 0.24);
+      border-color: rgba(70, 115, 148, 0.65);
+    }
+
     /* Modals & Privacy Curtain */
     .modal-backdrop {
       position: fixed;
@@ -1238,10 +1308,216 @@
       flex-direction: column;
       gap: 8px;
       color: var(--text-secondary);
-      font-size: 0.9rem;
+      font-size: 0.89rem;
+      line-height: 1.52;
     }
     .rules-list strong {
       color: var(--parchment);
+    }
+
+    .rules-section-title {
+      font-family: var(--font-type);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--brass);
+      margin: 10px 0 6px;
+      text-transform: uppercase;
+    }
+
+    /* Interactive Tutorial & Hint Pop-up Styles */
+    .modal-panel.modal-wide {
+      max-width: 640px;
+    }
+
+    .tutorial-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-type);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 10px;
+    }
+
+    .tutorial-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .tutorial-dot {
+      width: 18px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border-strong);
+      transition: background-color 160ms var(--ease-noir);
+    }
+    .tutorial-dot.active {
+      background: var(--brass);
+    }
+    .tutorial-dot.done {
+      background: var(--parchment);
+    }
+
+    .tutorial-stage {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tutorial-mini-board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tutorial-card {
+      font-family: var(--font-type);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 12px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--parchment-edge);
+      background: var(--parchment);
+      color: var(--ink);
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 140ms var(--ease-noir), border-color 140ms var(--ease-noir);
+    }
+    .tutorial-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--brass);
+    }
+    .tutorial-card .t-tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      opacity: 0.82;
+    }
+    .tutorial-card.t-crimson {
+      background: var(--crimson);
+      color: #fff6f2;
+      border-color: var(--crimson-bright);
+    }
+    .tutorial-card.t-steel {
+      background: var(--steel);
+      color: #f0f6fb;
+      border-color: var(--steel-bright);
+    }
+    .tutorial-card.t-bystander {
+      background: var(--bystander);
+      color: #f2efe9;
+      border-color: #8f8a81;
+    }
+    .tutorial-card.t-assassin {
+      background: #050505;
+      color: #f8f2ef;
+      border-color: var(--assassin-border);
+    }
+    .tutorial-card.t-spy-crimson {
+      background: #e3c8c4;
+      border-color: var(--crimson-bright);
+      color: var(--ink);
+    }
+    .tutorial-card.t-spy-steel {
+      background: #cbd8e3;
+      border-color: var(--steel-bright);
+      color: var(--ink);
+    }
+    .tutorial-card.t-spy-assassin {
+      background: #1f1b1d;
+      border-color: var(--assassin-border);
+      color: #f7f1ea;
+    }
+
+    .tutorial-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tutorial-choice-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 10px 14px;
+      color: var(--text-primary);
+      font-family: var(--font-type);
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: border-color 140ms var(--ease-noir), background-color 140ms var(--ease-noir);
+    }
+    .tutorial-choice-btn:hover {
+      border-color: var(--brass);
+      background: #282834;
+    }
+
+    .tutorial-feedback {
+      font-size: 0.86rem;
+      padding: 10px 12px;
+      border-radius: 4px;
+      background: rgba(197, 155, 73, 0.1);
+      border: 1px solid rgba(197, 155, 73, 0.42);
+      color: #f1e3c4;
+      line-height: 1.5;
+    }
+    .tutorial-feedback.good {
+      background: rgba(72, 138, 92, 0.16);
+      border-color: rgba(102, 178, 124, 0.5);
+      color: #d8f2df;
+    }
+    .tutorial-feedback.bad {
+      background: rgba(139, 38, 42, 0.22);
+      border-color: rgba(176, 58, 62, 0.6);
+      color: #f5cdce;
+    }
+
+    .hint-candidate-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hint-candidate-item {
+      background: var(--bg-obsidian);
+      border: 1px solid rgba(197, 155, 73, 0.45);
+      border-radius: 4px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hint-candidate-word {
+      font-family: var(--font-type);
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f3d58e;
+    }
+
+    .hint-candidate-reason {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .hint-card-tag {
+      font-family: var(--font-type);
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: #8a5e08;
+      letter-spacing: 0.08em;
     }
 
     /* Privacy Curtain for Pass & Play (100% opaque so Key Card cannot be glimpsed) */
@@ -1322,7 +1598,8 @@
 
       <div id="topbarCenter" class="topbar-center">
         <nav class="topbar-nav-links" aria-label="Primary">
-          <button id="navRulesBtn" class="nav-text-btn" type="button">How to Play</button>
+          <button id="navTutorialBtn" class="nav-text-btn" type="button">Tutorial</button>
+          <button id="navRulesBtn" class="nav-text-btn" type="button">Rules</button>
         </nav>
       </div>
 
@@ -1341,6 +1618,10 @@
           <p class="menu-subtitle">
             Twenty-five codenames lie across the table. Give one-word clues to contact your field agents, avoid rival networks, and never cross paths with the Assassin.
           </p>
+          <div class="menu-hero-actions">
+            <button id="openTutorialHeroBtn" class="btn btn-brass" type="button">Start Interactive Tutorial</button>
+            <button id="openRulesHeroBtn" class="btn btn-ghost" type="button">Read Complete Rules</button>
+          </div>
         </section>
 
         <section class="mode-grid" aria-label="Game Modes">
@@ -1424,8 +1705,8 @@
             <button id="openCoopHostBtn" class="btn btn-crimson" type="button">Host Co-op Room</button>
           </article>
 
-          <!-- MODE 3: PASS & PLAY LOCAL -->
-          <article class="dossier-card">
+          <!-- MODE 3: PASS & PLAY LOCAL (Hidden from foyer for now) -->
+          <article id="localModeCard" class="dossier-card" hidden style="display:none;">
             <div>
               <div class="dossier-index">03. Same Device Hotseat</div>
               <h2 class="dossier-title">Pass &amp; Play Local</h2>
@@ -1556,13 +1837,19 @@
             <div class="team-score-grid">
               <div id="meterCrimson" class="team-meter crimson">
                 <div class="team-meter-name crimson">◆ CRIMSON</div>
-                <div id="scoreCrimson" class="team-meter-count">9</div>
-                <div id="subCrimson" class="team-meter-sub">Agents left</div>
+                <div class="team-meter-count-row">
+                  <span id="scoreCrimson" class="team-meter-count">9</span>
+                  <span class="team-meter-unit">agents left</span>
+                </div>
+                <div id="subCrimson" class="team-meter-sub">0 of 9 agents uncovered</div>
               </div>
               <div id="meterSteel" class="team-meter steel">
                 <div class="team-meter-name steel">● STEEL</div>
-                <div id="scoreSteel" class="team-meter-count">8</div>
-                <div id="subSteel" class="team-meter-sub">Agents left</div>
+                <div class="team-meter-count-row">
+                  <span id="scoreSteel" class="team-meter-count">8</span>
+                  <span class="team-meter-unit">agents left</span>
+                </div>
+                <div id="subSteel" class="team-meter-sub">0 of 8 agents uncovered</div>
               </div>
             </div>
 
@@ -1592,6 +1879,8 @@
               <span id="turnHeaderLabel">ACTIVE TURN</span>
               <span id="turnNumberLabel">ROUND 1</span>
             </div>
+
+            <div id="rivalRecapBox" class="rival-recap-box" aria-live="polite"></div>
 
             <p id="turnInstruction" style="margin:0 0 12px; font-size:0.9rem; color:var(--text-primary);"></p>
 
@@ -1641,19 +1930,98 @@
     </section>
   </div>
 
-  <!-- MODAL: RULES / FIELD MANUAL -->
+  <!-- MODAL: RULES / COMPLETE FIELD MANUAL -->
   <div id="rulesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
-    <div class="modal-panel">
-      <h2 id="rulesTitle" class="modal-title">Field Manual — Rules of Codewords</h2>
-      <ul class="rules-list">
-        <li><strong>The 5×5 Grid:</strong> 25 codenames hide 9 agents for the starting faction (marked by lit board lamps), 8 agents for the rival faction, 7 innocent bystanders, and 1 deadly Assassin.</li>
-        <li><strong>Spymaster Clues:</strong> Give a single English word and a number (1–9) linking that many of your team's unrevealed codenames. Clues cannot match, contain, be contained by, or share a root word with any unrevealed codename on the board.</li>
-        <li><strong>Field Operative Guesses:</strong> After a clue <em>[WORD : N]</em>, you must make at least 1 guess. Correct contacts let you keep guessing up to <strong>N + 1</strong> total guesses, or end your turn early.</li>
-        <li><strong>Turn-Ending Contacts:</strong> Contacting a Bystander (—) or Rival Agent ends your turn immediately. Contacting the Assassin (✖) loses the mission on the spot.</li>
-        <li><strong>2-Player Co-op Mode:</strong> Work together on the starting team (9 agents) against a simulated enemy (8 agents). After each of your turns, the Spymaster chooses 1 unrevealed enemy codename to cover up. Find all 9 agents before all 8 enemy agents are covered!</li>
-      </ul>
+    <div class="modal-panel modal-wide">
+      <h2 id="rulesTitle" class="modal-title">Field Manual — Complete Rules of Codewords</h2>
+      <p class="modal-text">Adapted from the classic rules of <em>Codenames</em>. Everything you need to play cleanly and strategically:</p>
+
+      <div>
+        <div class="rules-section-title">1. Setup &amp; The 5×5 Grid</div>
+        <ul class="rules-list">
+          <li><strong>25 Codenames:</strong> Each mission deals 25 unique English words onto the table. Hidden underneath are <strong>9 agents</strong> for the Starting Faction, <strong>8 agents</strong> for the Rival Faction, <strong>7 Innocent Bystanders (—)</strong>, and <strong>1 Assassin (✖)</strong>.</li>
+          <li><strong>Starting Faction Lamps:</strong> The 4 glowing colored bars on the edges of the board frame show which faction starts first (and therefore has 9 agents to uncover instead of 8).</li>
+          <li><strong>Victory Goal:</strong> The first faction to have <em>all</em> of its agents uncovered wins immediately — even if the opposing faction accidentally uncovers your last agent on their turn.</li>
+        </ul>
+
+        <div class="rules-section-title">2. Roles &amp; Information Secrecy</div>
+        <ul class="rules-list">
+          <li><strong>Spymaster:</strong> Sees the secret Key Card (colored board overlay and mini reference grid) showing every agent's allegiance. Gives only a one-word clue and a number, keeping a strict poker face with no gestures or extra hints.</li>
+          <li><strong>Field Operative:</strong> Sees only unrevealed codenames and previously revealed stamps. Decodes the Spymaster's clue and clicks cards to make contact.</li>
+        </ul>
+
+        <div class="rules-section-title">3. Strict Clue Rules (Valid vs. Illegal Clues)</div>
+        <ul class="rules-list">
+          <li><strong>One Word + One Number (1–9):</strong> Clues must be a single English word (letters A–Z only; no spaces, hyphens, numbers, or multi-word phrases) paired with a number from <code>1</code> up to your remaining agents (maximum 9). Zero and Unlimited expert clues are not used.</li>
+          <li><strong>No Unrevealed Words or Shared Roots:</strong> Your clue cannot match, contain, be contained by, or share a stem/root word with any currently <em>unrevealed</em> codename on the board (e.g., if <code>BREAK</code> is visible, <em>broken</em> and <em>breakage</em> are blocked; if <code>HORSESHOE</code> is visible, <em>horse</em> and <em>shoe</em> are blocked). Once a codename is revealed, that word is no longer restricted.</li>
+          <li><strong>Meaning Over Spelling:</strong> Clues must connect words by their meaning — never by first letters, word length, rhyming, or grid position.</li>
+          <li><strong>No Repeats &amp; Zero Penalties:</strong> Previously used clue words cannot be repeated. Invalid clues are caught before submission with an inline explanation and carry no turn penalty.</li>
+        </ul>
+
+        <div class="rules-section-title">4. Making Contact &amp; The +1 Bonus Guess</div>
+        <ul class="rules-list">
+          <li><strong>Mandatory First Guess:</strong> After receiving a clue <em>[WORD : N]</em>, the Field Operative must contact at least <strong>1</strong> codename before ending the turn.</li>
+          <li><strong>Chain Guesses (Up to N + 1):</strong> Every correct friendly agent lets you keep guessing up to <strong>N + 1</strong> total contacts in one turn (for instance, <code>OCEAN : 2</code> allows up to 3 guesses). The extra <strong>+1</strong> guess lets you catch a card you missed on an earlier clue.</li>
+          <li><strong>Stopping Early:</strong> After at least 1 correct contact, you may click <strong>End Turn</strong> at any time to avoid risking a wrong card.</li>
+        </ul>
+
+        <div class="rules-section-title">5. Turn-Ending &amp; Instant-Loss Contacts</div>
+        <ul class="rules-list">
+          <li><strong>Innocent Bystander (—):</strong> Stamped grey; your turn ends immediately.</li>
+          <li><strong>Rival Agent (◆ or ●):</strong> Stamped in the opposing faction's color (helping them!); your turn ends immediately. If it was their final agent, they win immediately.</li>
+          <li><strong>The Assassin (✖):</strong> Stamped black with a crimson border; contacting the Assassin causes an <strong>immediate loss</strong> for your team.</li>
+        </ul>
+
+        <div class="rules-section-title">6. Sand Timer, Hints &amp; 2-Player Co-op</div>
+        <ul class="rules-list">
+          <li><strong>Sand Timer:</strong> Optional per-turn countdown (Off / 60s / 90s / 120s). Soft ticks sound during the final 10 seconds; expiring during guessing ends the turn immediately.</li>
+          <li><strong>Tactical Hint (Solo vs. AI Only):</strong> Pops up a briefing highlighting safe clue pairings (for Spymasters) or top candidate codenames (for Field Operatives). Hidden in multiplayer modes.</li>
+          <li><strong>2-Player Co-op Online (PeerJS):</strong> Both players team up on the starting faction (9 agents) against a simulated enemy (8 agents). After each of your turns, the Spymaster selects <strong>1 unrevealed enemy codename</strong> to cover up. Find all 9 friendly agents before all 8 enemy agents are covered to win and earn a rank based on uncovered enemy agents remaining.</li>
+        </ul>
+      </div>
+
       <div class="modal-actions">
+        <button id="rulesLaunchTutorialBtn" class="btn btn-brass" type="button">Try Interactive Tutorial</button>
         <button id="closeRulesBtn" class="btn btn-primary" type="button">Close Manual</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INTERACTIVE TUTORIAL -->
+  <div id="tutorialModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+    <div class="modal-panel modal-wide">
+      <div class="tutorial-progress">
+        <span id="tutorialStepLabel">BRIEFING 1 OF 6</span>
+        <div id="tutorialDots" class="tutorial-dots" aria-hidden="true"></div>
+      </div>
+
+      <h2 id="tutorialTitle" class="modal-title">Welcome to Codewords</h2>
+      <p id="tutorialBody" class="modal-text"></p>
+
+      <div id="tutorialStage" class="tutorial-stage"></div>
+
+      <div class="modal-actions" style="justify-content:space-between;">
+        <button id="tutorialCloseBtn" class="btn btn-ghost" type="button">Exit Tutorial</button>
+        <div style="display:flex; gap:10px;">
+          <button id="tutorialPrevBtn" class="btn btn-ghost" type="button">Back</button>
+          <button id="tutorialNextBtn" class="btn btn-primary" type="button">Next Step</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TACTICAL HINT POP-UP (Solo vs. AI Only) -->
+  <div id="hintModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hintModalTitle">
+    <div class="modal-panel">
+      <p class="menu-kicker" style="margin:0;">SOLO TACTICAL BRIEFING</p>
+      <h2 id="hintModalTitle" class="modal-title">Recommended Next Move</h2>
+      <p id="hintModalIntro" class="modal-text"></p>
+
+      <div id="hintModalBody" class="hint-candidate-list"></div>
+
+      <div class="modal-actions">
+        <button id="hintApplyClueBtn" class="btn btn-brass" type="button" style="display:none;">Fill This Clue</button>
+        <button id="closeHintModalBtn" class="btn btn-primary" type="button">Highlight on Board</button>
       </div>
     </div>
   </div>
@@ -3350,6 +3718,10 @@
       spyOverlayVisible: true,
       hintedIndices: [],
       hintMessage: '',
+      currentTurnGuesses: [], // { index, word, role, outcome }
+      lastOpponentIndices: [],
+      lastOpponentSummary: '',
+      lastOpponentTeam: null,
 
       // Sand Timer
       timerDuration: 90, // 0 = off
@@ -3513,7 +3885,7 @@
       updateTimerUI();
 
       state.timerInterval = setInterval(() => {
-        if (state.timerPaused || state.phase === 'game_over' || isCurtainOpen()) return;
+        if (state.timerPaused || state.phase === 'game_over' || isAnyInfoModalOpen()) return;
         // Pause timer while AI is playing automatically
         if (state.mode === 'solo' && !canLocalUserGiveClue() && !canLocalUserGuess()) return;
 
@@ -3604,6 +3976,10 @@
       state.spyOverlayVisible = true;
       state.hintedIndices = [];
       state.hintMessage = '';
+      state.currentTurnGuesses = [];
+      state.lastOpponentIndices = [];
+      state.lastOpponentSummary = '';
+      state.lastOpponentTeam = null;
 
       if (isCoopMode()) {
         addLog(`Mission opened. Your team (${teamName(state.humanTeam)}) must uncover 9 agents before all 8 enemy agents are covered.`, 'system');
@@ -3641,11 +4017,12 @@
       state.teamClueHistory[state.currentTeam].push(check.word);
       state.guessesMadeThisTurn = 0;
       state.maxGuessesThisTurn = check.count + 1;
+      state.currentTurnGuesses = [];
       state.phase = 'guessing';
       state.hintedIndices = [];
       state.hintMessage = '';
 
-      addLog(`${teamIcon(state.currentTeam)} ${teamName(state.currentTeam)} Spymaster transmitted: ${check.word} : ${check.count}`, state.currentTeam);
+      addLog(`${teamIcon(state.currentTeam)} ${teamName(state.currentTeam)} Spymaster gave clue: ${check.word} : ${check.count}`, state.currentTeam);
       renderAll();
 
       if (state.mode === 'coop_online' && state.isHost) {
@@ -3661,6 +4038,64 @@
         startTurnTimer();
         maybeTriggerAI();
       }
+    }
+
+    function formatWordList(words) {
+      if (words.length === 0) return '';
+      if (words.length === 1) return words[0];
+      if (words.length === 2) return `${words[0]} and ${words[1]}`;
+      return `${words.slice(0, -1).join(', ')}, and ${words[words.length - 1]}`;
+    }
+
+    function buildTurnSummaryText(team, clue, guesses) {
+      const icon = teamIcon(team);
+      const name = teamName(team);
+      const clueTag = clue ? ` (clue: ${clue.word} : ${clue.count})` : '';
+      if (!guesses || guesses.length === 0) {
+        return `${icon} ${name}${clueTag} made no contacts.`;
+      }
+
+      const hits = guesses.filter((g) => g.outcome === 'hit').map((g) => g.word);
+      const last = guesses[guesses.length - 1];
+      let sentence = '';
+
+      if (hits.length > 0) {
+        sentence = `${icon} ${name}${clueTag} identified ${formatWordList(hits)}`;
+        if (last.outcome === 'bystander') {
+          sentence += `, then hit ${last.word} (Innocent Bystander).`;
+        } else if (last.outcome === 'enemy') {
+          sentence += `, then uncovered ${teamName(enemyTeamOf(team))} agent ${last.word}.`;
+        } else if (last.outcome === 'assassin') {
+          sentence += `, then hit THE ASSASSIN (${last.word})!`;
+        } else {
+          sentence += '.';
+        }
+      } else {
+        if (last.outcome === 'bystander') {
+          sentence = `${icon} ${name}${clueTag} guessed ${last.word} (Innocent Bystander).`;
+        } else if (last.outcome === 'enemy') {
+          sentence = `${icon} ${name}${clueTag} accidentally uncovered ${teamName(enemyTeamOf(team))} agent ${last.word}.`;
+        } else if (last.outcome === 'assassin') {
+          sentence = `${icon} ${name}${clueTag} contacted THE ASSASSIN (${last.word})!`;
+        }
+      }
+      return sentence;
+    }
+
+    function commitTurnSummary(team) {
+      if (!state.currentTurnGuesses || state.currentTurnGuesses.length === 0) return;
+      const summary = buildTurnSummaryText(team, state.activeClue, state.currentTurnGuesses);
+      addLog(summary, `summary ${team}`);
+
+      // In Solo mode, highlight the AI opponent's latest turn on the board & sidebar recap
+      if (state.mode === 'solo' && team !== state.humanTeam) {
+        state.lastOpponentIndices = state.currentTurnGuesses.map((g) => g.index);
+        state.lastOpponentSummary = summary;
+        state.lastOpponentTeam = team;
+      } else if (state.mode === 'solo' && team === state.humanTeam) {
+        state.lastOpponentIndices = [];
+      }
+      state.currentTurnGuesses = [];
     }
 
     function applyGuessCard(index) {
@@ -3679,19 +4114,22 @@
       const enemyTeam = enemyTeamOf(guessingTeam);
 
       if (card.role === 'assassin') {
+        state.currentTurnGuesses.push({ index, word: card.word, role: card.role, outcome: 'assassin' });
         audio.playAssassin();
-        addLog(`✖ ${card.word} — THE ASSASSIN! Mission terminated.`, 'assassin');
+        commitTurnSummary(guessingTeam);
         const winner = isCoopMode() ? 'enemy_sim' : enemyTeam;
         finishGame(winner, `${teamName(guessingTeam)} contacted the Assassin (${card.word}). Instant defeat.`);
         return;
       }
 
       if (card.role === guessingTeam) {
+        state.currentTurnGuesses.push({ index, word: card.word, role: card.role, outcome: 'hit' });
         audio.playCorrectGuess();
-        addLog(`${teamIcon(guessingTeam)} Contacted ${card.word} — Friendly Agent.`, guessingTeam);
+        addLog(`${teamIcon(guessingTeam)} ${teamName(guessingTeam)} identified ${card.word}.`, guessingTeam);
 
         // Check immediate victory
         if (countRemaining(guessingTeam) === 0) {
+          commitTurnSummary(guessingTeam);
           audio.playVictory();
           finishGame(guessingTeam, `${teamName(guessingTeam)} uncovered all ${countTotal(guessingTeam)} agents.`);
           return;
@@ -3699,7 +4137,6 @@
 
         // Reached max N + 1 guesses?
         if (state.guessesMadeThisTurn >= state.maxGuessesThisTurn) {
-          addLog(`${teamName(guessingTeam)} used all ${state.maxGuessesThisTurn} contacts.`, 'system');
           endCurrentTurn(false);
           return;
         }
@@ -3711,17 +4148,20 @@
       }
 
       if (card.role === 'bystander') {
+        state.currentTurnGuesses.push({ index, word: card.word, role: card.role, outcome: 'bystander' });
         audio.playBystander();
-        addLog(`— Contacted ${card.word} — Innocent Bystander. Turn ends.`, '');
+        addLog(`— ${teamName(guessingTeam)} guessed ${card.word} — Innocent Bystander. Turn ends.`, '');
         endCurrentTurn(false);
         return;
       }
 
       // Hit Enemy Agent
+      state.currentTurnGuesses.push({ index, word: card.word, role: card.role, outcome: 'enemy' });
       audio.playEnemyAgent();
-      addLog(`${teamIcon(enemyTeam)} Contacted ${card.word} — Rival Agent! Turn ends.`, enemyTeam);
+      addLog(`${teamIcon(enemyTeam)} ${teamName(guessingTeam)} uncovered rival agent ${card.word}! Turn ends.`, enemyTeam);
 
       if (countRemaining(enemyTeam) === 0) {
+        commitTurnSummary(guessingTeam);
         if (isCoopMode()) {
           audio.playAssassin();
           finishGame('enemy_sim', `All 8 enemy agents were covered before your team finished. Mission failed.`);
@@ -3738,6 +4178,9 @@
     function endCurrentTurn(fromTimeout = false) {
       if (state.phase !== 'guessing' && !fromTimeout) return;
       if (!fromTimeout && state.guessesMadeThisTurn < 1) return;
+
+      const finishingTeam = state.currentTeam;
+      commitTurnSummary(finishingTeam);
 
       state.hintedIndices = [];
       state.hintMessage = '';
@@ -3858,7 +4301,7 @@
           if (clue) {
             applySubmitClue(clue.word, clue.count);
           }
-        }, 1050);
+        }, 1200);
         return;
       }
 
@@ -3867,7 +4310,7 @@
         state.aiTimeout = setTimeout(() => {
           if (state.phase !== 'guessing' || !state.activeClue) return;
           runAIOperativeStep();
-        }, 950);
+        }, 1350);
       }
     }
 
@@ -3916,21 +4359,47 @@
     }
 
     /* =========================================================================
-       11. TACTICAL HINT SYSTEM (Strictly Solo vs. AI ONLY)
+       11. TACTICAL HINT SYSTEM (Strictly Solo vs. AI ONLY — with Pop-Up Briefing)
        ========================================================================= */
+    let lastSpymasterHint = null;
+
     function handleTacticalHint() {
       if (state.mode !== 'solo' || state.phase === 'game_over') return;
       audio.playHint();
+
+      const modalTitle = document.getElementById('hintModalTitle');
+      const modalIntro = document.getElementById('hintModalIntro');
+      const modalBody = document.getElementById('hintModalBody');
+      const applyBtn = document.getElementById('hintApplyClueBtn');
+      const closeBtn = document.getElementById('closeHintModalBtn');
+      lastSpymasterHint = null;
+      applyBtn.style.display = 'none';
+      closeBtn.textContent = 'Highlight on Board';
 
       // As Spymaster during own clue phase
       if (state.humanRole === 'spymaster' && state.phase === 'giving_clue' && state.currentTeam === state.humanTeam) {
         const suggestion = generateAISpymasterClue(state.cards, state.humanTeam, state.usedClues, true);
         if (!suggestion) return;
+        lastSpymasterHint = suggestion;
         state.hintedIndices = suggestion.targets.map((c) => c.index);
         const names = suggestion.targets.map((c) => c.word).join(' + ');
-        state.hintMessage = `Tactical Suggestion: Transmit <strong>${suggestion.word} : ${suggestion.count}</strong> to link <strong>${names}</strong> while staying safely clear of the Assassin.`;
+
+        state.hintMessage = `Tactical Suggestion: Transmit <strong>${suggestion.word} : ${suggestion.count}</strong> to link <strong>${names}</strong> while staying clear of the Assassin.`;
+        modalTitle.textContent = `Suggested Clue: ${suggestion.word} : ${suggestion.count}`;
+        modalIntro.textContent = `This one-word clue links ${suggestion.targets.length === 2 ? 'two of your unrevealed agents' : 'your remaining agent'} with strong semantic overlap while staying safely clear of the Assassin.`;
+
+        modalBody.innerHTML = `
+          <div class="hint-candidate-item">
+            <div class="hint-candidate-word">${suggestion.word} : ${suggestion.count}</div>
+            <div class="hint-candidate-reason"><strong>Target cards:</strong> ${escapeHtml(names)}</div>
+            <div class="hint-candidate-reason"><strong>Next step:</strong> Click "Fill This Clue" below to load it into the transmission form, or type your own clue linking these highlighted cards.</div>
+          </div>
+        `;
+        applyBtn.style.display = 'inline-flex';
+
         renderBoard();
         renderHintBox();
+        openModal('hintModal');
         return;
       }
 
@@ -3946,13 +4415,42 @@
           const linkText = p.shared.length > 0
             ? `strong thematic link to ${state.activeClue.word}`
             : `highest relative signal for ${state.activeClue.word}`;
-          return `<strong>${p.card.word}</strong> (${linkText}; lower risk than remaining cards)`;
+          return `<strong>${p.card.word}</strong> (${linkText})`;
         }).join(' · ');
 
         state.hintMessage = `Tactical Analysis: ${detail}.`;
+
+        modalTitle.textContent = `Top Contact${picks.length > 1 ? 's' : ''} for "${state.activeClue.word} : ${state.activeClue.count}"`;
+        const remainingGuesses = Math.max(0, state.maxGuessesThisTurn - state.guessesMadeThisTurn);
+        modalIntro.textContent = state.guessesMadeThisTurn === 0
+          ? `You must contact at least 1 card this turn (up to ${remainingGuesses} total). Here ${picks.length > 1 ? 'are the strongest candidates' : 'is the strongest candidate'} on the table:`
+          : `You have up to ${remainingGuesses} contact(s) remaining this turn, or you may click "End Turn" to play it safe.`;
+
+        modalBody.innerHTML = picks.map((p, idx) => {
+          const themes = p.shared.length > 0
+            ? `Shared concept${p.shared.length > 1 ? 's' : ''}: ${p.shared.slice(0, 2).join(', ').toLowerCase()}.`
+            : `Best semantic match among the remaining unrevealed cards.`;
+          const confidence = p.score >= 0.72 ? 'High confidence' : p.score >= 0.42 ? 'Moderate confidence' : 'Cautious pick';
+          return `
+            <div class="hint-candidate-item">
+              <div class="hint-candidate-word">#${idx + 1} · ${escapeHtml(p.card.word)}</div>
+              <div class="hint-candidate-reason"><strong>${confidence}:</strong> ${escapeHtml(themes)} Lower estimated risk than the rest of the grid.</div>
+            </div>
+          `;
+        }).join('');
+
         renderBoard();
         renderHintBox();
+        openModal('hintModal');
+        return;
       }
+
+      // Fallback if triggered outside active human turn
+      modalTitle.textContent = 'Wait for Your Turn';
+      modalIntro.textContent = 'Tactical hints analyze the board once it is your turn to transmit a clue or contact an agent.';
+      modalBody.innerHTML = '';
+      closeBtn.textContent = 'Got It';
+      openModal('hintModal');
     }
 
     /* =========================================================================
@@ -4263,7 +4761,13 @@
     function renderTopbarCenter() {
       const container = document.getElementById('topbarCenter');
       if (state.view !== 'game') {
-        container.innerHTML = `<nav class="topbar-nav-links" aria-label="Primary"><button id="navRulesBtn" class="nav-text-btn" type="button">How to Play</button></nav>`;
+        container.innerHTML = `
+          <nav class="topbar-nav-links" aria-label="Primary">
+            <button id="navTutorialBtn" class="nav-text-btn" type="button">Tutorial</button>
+            <button id="navRulesBtn" class="nav-text-btn" type="button">Rules</button>
+          </nav>
+        `;
+        document.getElementById('navTutorialBtn').addEventListener('click', openTutorial);
         document.getElementById('navRulesBtn').addEventListener('click', () => openModal('rulesModal'));
         return;
       }
@@ -4280,9 +4784,9 @@
             : `${teamName(state.currentTeam)} Contact`;
 
       container.innerHTML = `
-        <span class="score-inline crimson ${cActive}">◆ ${counts.crimsonRemaining}</span>
+        <span class="score-inline crimson ${cActive}" title="Crimson agents remaining to find">◆ Crimson: ${counts.crimsonRemaining} left</span>
         <span class="topbar-sep">·</span>
-        <span class="score-inline steel ${sActive}">● ${counts.steelRemaining}</span>
+        <span class="score-inline steel ${sActive}" title="Steel agents remaining to find">● Steel: ${counts.steelRemaining} left</span>
         <span class="topbar-sep">·</span>
         <span>${phaseLabel}</span>
         <span class="topbar-sep">·</span>
@@ -4339,7 +4843,8 @@
             else if (card.role === 'assassin') roleMark = '✖ ASSASSIN';
           }
 
-          if (state.hintedIndices.includes(card.index) && state.mode === 'solo') {
+          const isHinted = state.hintedIndices.includes(card.index) && state.mode === 'solo';
+          if (isHinted) {
             btn.classList.add('hint-highlight');
           }
 
@@ -4354,6 +4859,12 @@
           }
         }
 
+        const hintedFlag = !card.revealed && state.hintedIndices.includes(card.index) && state.mode === 'solo';
+        const rivalPickFlag = card.revealed && state.mode === 'solo' && state.lastOpponentIndices.includes(card.index);
+        if (rivalPickFlag) {
+          btn.classList.add('last-rival-pick');
+        }
+
         btn.innerHTML = `
           <div class="card-top-row">
             <span>${numLabel}</span>
@@ -4362,7 +4873,7 @@
           <div class="card-word">${card.word}</div>
           <div class="card-bottom-row">
             <span class="stamp-seal">${stampText}</span>
-            <span>${card.revealed ? 'VERIFIED' : ''}</span>
+            <span class="${hintedFlag ? 'hint-card-tag' : ''}">${rivalPickFlag ? 'RIVAL PICK' : card.revealed ? 'VERIFIED' : hintedFlag ? '★ HINT' : ''}</span>
           </div>
         `;
 
@@ -4416,16 +4927,25 @@
 
     function renderSidebar() {
       const counts = getCounts();
+      const crimsonFound = counts.crimsonTotal - counts.crimsonRemaining;
+      const steelFound = counts.steelTotal - counts.steelRemaining;
 
       document.getElementById('scoreCrimson').textContent = String(counts.crimsonRemaining);
       document.getElementById('scoreSteel').textContent = String(counts.steelRemaining);
 
-      document.getElementById('subCrimson').textContent = isCoopMode()
-        ? (state.humanTeam === 'crimson' ? 'Your team (9)' : 'Enemy (8)')
-        : (state.startingTeam === 'crimson' ? 'Starts first (9)' : 'Second (8)');
-      document.getElementById('subSteel').textContent = isCoopMode()
-        ? (state.humanTeam === 'steel' ? 'Your team (9)' : 'Enemy (8)')
-        : (state.startingTeam === 'steel' ? 'Starts first (9)' : 'Second (8)');
+      const crimsonRoleNote = isCoopMode()
+        ? (state.humanTeam === 'crimson' ? 'Your team' : 'Simulated enemy')
+        : state.mode === 'solo'
+          ? (state.humanTeam === 'crimson' ? 'Your team' : 'AI rival')
+          : (state.startingTeam === 'crimson' ? 'Starts first' : 'Second');
+      const steelRoleNote = isCoopMode()
+        ? (state.humanTeam === 'steel' ? 'Your team' : 'Simulated enemy')
+        : state.mode === 'solo'
+          ? (state.humanTeam === 'steel' ? 'Your team' : 'AI rival')
+          : (state.startingTeam === 'steel' ? 'Starts first' : 'Second');
+
+      document.getElementById('subCrimson').textContent = `${crimsonFound} of ${counts.crimsonTotal} found · ${crimsonRoleNote}`;
+      document.getElementById('subSteel').textContent = `${steelFound} of ${counts.steelTotal} found · ${steelRoleNote}`;
 
       document.getElementById('meterCrimson').classList.toggle('is-turn', state.currentTeam === 'crimson' && state.phase !== 'game_over');
       document.getElementById('meterSteel').classList.toggle('is-turn', state.currentTeam === 'steel' && state.phase !== 'game_over');
@@ -4446,6 +4966,16 @@
 
       document.getElementById('peerLiveBar').style.display = state.mode === 'coop_online' ? 'flex' : 'none';
       document.getElementById('turnNumberLabel').textContent = `TURN ${state.turnCount}`;
+
+      // Opponent Last-Turn Recap (Solo vs. AI clarity)
+      const recapBox = document.getElementById('rivalRecapBox');
+      if (state.mode === 'solo' && state.lastOpponentSummary && state.phase !== 'game_over') {
+        recapBox.textContent = `Last Rival Turn: ${state.lastOpponentSummary}`;
+        recapBox.className = `rival-recap-box visible ${state.lastOpponentTeam || ''}`;
+      } else {
+        recapBox.className = 'rival-recap-box';
+        recapBox.textContent = '';
+      }
 
       // Turn instruction copy
       const instr = document.getElementById('turnInstruction');
@@ -4643,6 +5173,216 @@
     function isCurtainOpen() {
       return document.getElementById('curtainModal').classList.contains('open');
     }
+    function isAnyInfoModalOpen() {
+      return ['curtainModal', 'rulesModal', 'tutorialModal', 'hintModal'].some((id) =>
+        document.getElementById(id).classList.contains('open')
+      );
+    }
+
+    /* =========================================================================
+       15B. INTERACTIVE 6-STEP TUTORIAL (For Beginners)
+       ========================================================================= */
+    const tutorialState = {
+      step: 0,
+      clueQuizResult: null,
+      practiceRevealed: new Set(),
+      practiceMessage: 'Click any codename card above that matches the clue "ROYAL : 2".'
+    };
+
+    const TUTORIAL_STEPS = [
+      {
+        title: '1. The 25-Card Espionage Grid',
+        body: 'Two rival agencies — Crimson Syndicate (◆) and Steel Division (●) — race to contact all of their hidden field agents across 25 codenames. Whichever faction goes first (shown by the glowing edge lamps around the board) has 9 agents to uncover; the other has 8.',
+        render(stage) {
+          stage.innerHTML = `
+            <div class="tutorial-mini-board">
+              <div class="tutorial-card t-crimson">SHARK<span class="t-tag">◆ CRIMSON (9)</span></div>
+              <div class="tutorial-card t-steel">CASTLE<span class="t-tag">● STEEL (8)</span></div>
+              <div class="tutorial-card t-bystander">TOAST<span class="t-tag">— BYSTANDER (7)</span></div>
+              <div class="tutorial-card t-assassin">SHADOW<span class="t-tag">✖ ASSASSIN (1)</span></div>
+              <div class="tutorial-card">ANCHOR<span class="t-tag">UNREVEALED</span></div>
+              <div class="tutorial-card">CROWN<span class="t-tag">UNREVEALED</span></div>
+            </div>
+            <div class="tutorial-feedback">
+              <strong>Reading the scoreboard:</strong> The big numbers in the sidebar (e.g. <em>7 agents left</em>) count how many hidden agents each faction still needs to uncover to win. Reaching <strong>0 agents left</strong> wins immediately!
+            </div>
+          `;
+        }
+      },
+      {
+        title: '2. Spymaster vs. Field Operative',
+        body: 'Each team has two roles. The Spymaster knows the secret Key Card showing who belongs to which faction and sends a single one-word clue + number. The Field Operative sees only plain codenames and clicks cards to make contact.',
+        render(stage) {
+          stage.innerHTML = `
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div style="border:1px solid var(--border-strong); border-radius:4px; padding:12px;">
+                <div class="field-label" style="color:var(--brass);">SPYMASTER SEES</div>
+                <div class="tutorial-mini-board" style="grid-template-columns:1fr 1fr;">
+                  <div class="tutorial-card t-spy-crimson">SHARK<span class="t-tag">◆ CRIMSON</span></div>
+                  <div class="tutorial-card t-spy-crimson">ANCHOR<span class="t-tag">◆ CRIMSON</span></div>
+                  <div class="tutorial-card t-spy-steel">PIANO<span class="t-tag">● STEEL</span></div>
+                  <div class="tutorial-card t-spy-assassin">SHADOW<span class="t-tag">✖ ASSASSIN</span></div>
+                </div>
+              </div>
+              <div style="border:1px solid var(--border-strong); border-radius:4px; padding:12px;">
+                <div class="field-label" style="color:var(--parchment);">OPERATIVE SEES</div>
+                <div class="tutorial-mini-board" style="grid-template-columns:1fr 1fr;">
+                  <div class="tutorial-card">SHARK<span class="t-tag">&nbsp;</span></div>
+                  <div class="tutorial-card">ANCHOR<span class="t-tag">&nbsp;</span></div>
+                  <div class="tutorial-card">PIANO<span class="t-tag">&nbsp;</span></div>
+                  <div class="tutorial-card">SHADOW<span class="t-tag">&nbsp;</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="tutorial-feedback">
+              The Spymaster cannot gesture, speak extra hints, or reference letter counts/positions — only a single meaning-based word and a number from 1 to 9.
+            </div>
+          `;
+        }
+      },
+      {
+        title: '3. Practice: Choose a Legal & Safe Clue',
+        body: 'Imagine you are the Crimson Spymaster. You want your Field Operative to pick SHARK and ANCHOR (both ◆ Crimson) while avoiding SHADOW (✖ Assassin). Which clue should you transmit?',
+        render(stage) {
+          stage.innerHTML = `
+            <div class="tutorial-mini-board">
+              <div class="tutorial-card t-spy-crimson">SHARK<span class="t-tag">◆ CRIMSON</span></div>
+              <div class="tutorial-card t-spy-crimson">ANCHOR<span class="t-tag">◆ CRIMSON</span></div>
+              <div class="tutorial-card t-spy-steel">CASTLE<span class="t-tag">● STEEL</span></div>
+              <div class="tutorial-card t-spy-assassin">SHADOW<span class="t-tag">✖ ASSASSIN</span></div>
+              <div class="tutorial-card">BREAD<span class="t-tag">— CIVILIAN</span></div>
+              <div class="tutorial-card">CLOCK<span class="t-tag">— CIVILIAN</span></div>
+            </div>
+            <div class="tutorial-choices">
+              <button type="button" class="tutorial-choice-btn" data-quiz="illegal">A) SHARKS : 2</button>
+              <button type="button" class="tutorial-choice-btn" data-quiz="valid">B) OCEAN : 2</button>
+              <button type="button" class="tutorial-choice-btn" data-quiz="risky">C) DARK : 2</button>
+            </div>
+            <div id="tutorialQuizFb" class="tutorial-feedback ${tutorialState.clueQuizResult === 'valid' ? 'good' : tutorialState.clueQuizResult ? 'bad' : ''}">
+              ${tutorialState.clueQuizResult === 'illegal'
+                ? '<strong>Blocked!</strong> "SHARKS" shares a root word with unrevealed codename SHARK. Clues can never match or share a root/substring with any unrevealed card.'
+                : tutorialState.clueQuizResult === 'risky'
+                  ? '<strong>Too dangerous!</strong> "DARK" could easily lead your Operative straight into SHADOW — the Assassin — losing the game on the spot.'
+                  : tutorialState.clueQuizResult === 'valid'
+                    ? '<strong>Spot on!</strong> "OCEAN : 2" is a single legal word that cleanly connects SHARK and ANCHOR while staying miles away from SHADOW.'
+                    : 'Select one of the three clues above to test your instincts.'}
+            </div>
+          `;
+          stage.querySelectorAll('[data-quiz]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const choice = btn.getAttribute('data-quiz');
+              tutorialState.clueQuizResult = choice;
+              if (choice === 'valid') audio.playCorrectGuess();
+              else audio.playBystander();
+              renderTutorialStep();
+            });
+          });
+        }
+      },
+      {
+        title: '4. Practice: Make Field Contact',
+        body: 'Now switch seats to the Crimson Field Operative. Your Spymaster just transmitted "ROYAL : 2". Click the codenames below to see how different contacts behave!',
+        render(stage) {
+          const sample = [
+            { word: 'CROWN', role: 'crimson', msg: 'Direct hit! CROWN is a ◆ Crimson agent. You may keep guessing or click End Turn.' },
+            { word: 'QUEEN', role: 'crimson', msg: 'Direct hit! QUEEN is a ◆ Crimson agent. Both targets found!' },
+            { word: 'TOAST', role: 'bystander', msg: 'Innocent Bystander (—)! In a real match, hitting a Bystander ends your turn immediately.' },
+            { word: 'ANCHOR', role: 'steel', msg: 'Rival Agent (●)! That belongs to Steel Division — helping them and ending your turn immediately!' },
+            { word: 'BOMB', role: 'assassin', msg: '✖ THE ASSASSIN! Contacting the Assassin loses the mission instantly. Always tread carefully!' },
+            { word: 'CLOCK', role: 'bystander', msg: 'Innocent Bystander (—)! Harmless, but it ends your turn right away.' }
+          ];
+          const fbClass = tutorialState.practiceMessage.includes('Direct hit') ? 'good'
+            : (tutorialState.practiceMessage.includes('ASSASSIN') || tutorialState.practiceMessage.includes('Rival')) ? 'bad' : '';
+
+          stage.innerHTML = `
+            <div style="font-family:var(--font-type); font-size:0.86rem; color:var(--brass);">ACTIVE CLUE: ROYAL : 2</div>
+            <div class="tutorial-mini-board">
+              ${sample.map((c, idx) => {
+                const rev = tutorialState.practiceRevealed.has(idx);
+                const cls = rev ? `t-${c.role}` : '';
+                const tag = rev ? (c.role === 'crimson' ? '◆ CRIMSON' : c.role === 'steel' ? '● STEEL' : c.role === 'assassin' ? '✖ ASSASSIN' : '— CIVILIAN') : 'CLICK TO CONTACT';
+                return `<button type="button" class="tutorial-card ${cls}" data-practice="${idx}">${c.word}<span class="t-tag">${tag}</span></button>`;
+              }).join('')}
+            </div>
+            <div class="tutorial-feedback ${fbClass}">${tutorialState.practiceMessage}</div>
+          `;
+          stage.querySelectorAll('[data-practice]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.getAttribute('data-practice'));
+              const item = sample[idx];
+              tutorialState.practiceRevealed.add(idx);
+              tutorialState.practiceMessage = item.msg;
+              if (item.role === 'crimson') audio.playCorrectGuess();
+              else if (item.role === 'assassin') audio.playAssassin();
+              else if (item.role === 'steel') audio.playEnemyAgent();
+              else audio.playBystander();
+              renderTutorialStep();
+            });
+          });
+        }
+      },
+      {
+        title: '5. The +1 Bonus Guess & Turn Rules',
+        body: 'Two classic Codenames rules give turns extra strategy: the mandatory first guess and the +1 bonus guess.',
+        render(stage) {
+          stage.innerHTML = `
+            <ul class="rules-list">
+              <li><strong>At least 1 guess:</strong> After receiving a clue, you must contact at least one codename before you can click <em>End Turn</em>.</li>
+              <li><strong>Up to N + 1 guesses:</strong> If the clue is <code>MUSIC : 2</code> and you guess two friendly agents correctly, you earn one extra <strong>+1 bonus guess</strong> (3 total) to go back and catch a word you missed from an earlier turn!</li>
+              <li><strong>Play it safe:</strong> You never have to use all your guesses. After 1+ correct contact, click <strong>End Turn</strong> anytime you feel uncertain.</li>
+              <li><strong>Root-word protection:</strong> Words sharing stems or substrings with unrevealed cards (like <em>broken</em> for <code>BREAK</code>, or <em>horse</em> for <code>HORSESHOE</code>) are rejected before submission with no penalty.</li>
+            </ul>
+          `;
+        }
+      },
+      {
+        title: '6. Solo Hints & 2-Player Co-op',
+        body: 'You are cleared for field duty! Here is how the two modes work:',
+        render(stage) {
+          stage.innerHTML = `
+            <ul class="rules-list">
+              <li><strong>Solo vs. AI:</strong> Choose Field Operative or Spymaster and team up with an offline semantic AI partner. Stuck on a clue? Click the gold <strong>Hint</strong> button at any time on your turn for a tactical pop-up briefing and highlighted cards!</li>
+              <li><strong>2-Player Co-op Online (PeerJS):</strong> Share a 6-character room code with a friend to play as Spymaster and Field Operative on the same team (9 agents to uncover). At the end of every turn, the Spymaster picks <strong>1 unrevealed enemy codename</strong> to cover up. Uncover all 9 of your agents before all 8 enemy agents are covered!</li>
+            </ul>
+            <div class="tutorial-feedback good">
+              Ready to try your first live mission? Click <strong>Start Solo Mission</strong> below to jump straight onto the table as a Field Operative!
+            </div>
+          `;
+        }
+      }
+    ];
+
+    function openTutorial() {
+      audio.playTypeClack();
+      tutorialState.step = 0;
+      tutorialState.clueQuizResult = null;
+      tutorialState.practiceRevealed = new Set();
+      tutorialState.practiceMessage = 'Click any codename card above that matches the clue "ROYAL : 2".';
+      closeModal('rulesModal');
+      renderTutorialStep();
+      openModal('tutorialModal');
+    }
+
+    function renderTutorialStep() {
+      const idx = tutorialState.step;
+      const total = TUTORIAL_STEPS.length;
+      const spec = TUTORIAL_STEPS[idx];
+
+      document.getElementById('tutorialStepLabel').textContent = `BRIEFING ${idx + 1} OF ${total}`;
+      document.getElementById('tutorialTitle').textContent = spec.title;
+      document.getElementById('tutorialBody').textContent = spec.body;
+
+      const dotsEl = document.getElementById('tutorialDots');
+      dotsEl.innerHTML = TUTORIAL_STEPS.map((_, i) =>
+        `<span class="tutorial-dot ${i === idx ? 'active' : i < idx ? 'done' : ''}"></span>`
+      ).join('');
+
+      const stage = document.getElementById('tutorialStage');
+      spec.render(stage);
+
+      document.getElementById('tutorialPrevBtn').style.display = idx === 0 ? 'none' : 'inline-flex';
+      document.getElementById('tutorialNextBtn').textContent = idx === total - 1 ? 'Start Solo Mission' : 'Next Step';
+    }
 
     function showPrivacyCurtain(title, desc) {
       document.getElementById('curtainTitle').textContent = title;
@@ -4741,8 +5481,52 @@
       if (state.view !== 'menu') returnToMenu();
     });
     document.getElementById('topMenuBtn').addEventListener('click', returnToMenu);
+    document.getElementById('navTutorialBtn').addEventListener('click', openTutorial);
+    document.getElementById('openTutorialHeroBtn').addEventListener('click', openTutorial);
+    document.getElementById('openRulesHeroBtn').addEventListener('click', () => {
+      audio.playTypeClack();
+      openModal('rulesModal');
+    });
     document.getElementById('navRulesBtn').addEventListener('click', () => openModal('rulesModal'));
     document.getElementById('closeRulesBtn').addEventListener('click', () => closeModal('rulesModal'));
+    document.getElementById('rulesLaunchTutorialBtn').addEventListener('click', openTutorial);
+
+    document.getElementById('tutorialCloseBtn').addEventListener('click', () => closeModal('tutorialModal'));
+    document.getElementById('tutorialPrevBtn').addEventListener('click', () => {
+      if (tutorialState.step > 0) {
+        audio.playTypeClack();
+        tutorialState.step -= 1;
+        renderTutorialStep();
+      }
+    });
+    document.getElementById('tutorialNextBtn').addEventListener('click', () => {
+      if (tutorialState.step < TUTORIAL_STEPS.length - 1) {
+        audio.playTypeClack();
+        tutorialState.step += 1;
+        renderTutorialStep();
+      } else {
+        closeModal('tutorialModal');
+        audio.playTypeReturn();
+        startMission('solo', { role: 'operative', team: menuPrefs.soloTeam, timer: Number(menuPrefs.soloTimer) });
+      }
+    });
+
+    document.getElementById('closeHintModalBtn').addEventListener('click', () => {
+      audio.playTypeClack();
+      closeModal('hintModal');
+    });
+    document.getElementById('hintApplyClueBtn').addEventListener('click', () => {
+      if (lastSpymasterHint) {
+        audio.playTypeClack();
+        const wordEl = document.getElementById('clueWordInput');
+        const numEl = document.getElementById('clueNumSelect');
+        if (wordEl) wordEl.value = lastSpymasterHint.word;
+        if (numEl) numEl.value = String(lastSpymasterHint.count);
+        document.getElementById('clueErrorBox').classList.remove('visible');
+        closeModal('hintModal');
+        if (wordEl) wordEl.focus();
+      }
+    });
 
     document.getElementById('startSoloBtn').addEventListener('click', () => {
       audio.playTypeReturn();
@@ -4838,12 +5622,18 @@
     document.getElementById('playAgainBtn').addEventListener('click', () => replayCurrentMode(false));
     document.getElementById('swapPlayAgainBtn').addEventListener('click', () => replayCurrentMode(true));
 
-    // Close rules modal on Escape or backdrop click
-    document.getElementById('rulesModal').addEventListener('click', (e) => {
-      if (e.target.id === 'rulesModal') closeModal('rulesModal');
+    // Close info modals on Escape or backdrop click
+    ['rulesModal', 'tutorialModal', 'hintModal'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
     });
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal('rulesModal');
+      if (e.key === 'Escape') {
+        closeModal('rulesModal');
+        closeModal('tutorialModal');
+        closeModal('hintModal');
+      }
     });
   })();
   </script>
