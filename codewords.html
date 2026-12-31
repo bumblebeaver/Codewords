@@ -898,6 +898,12 @@
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
+      transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+    .clue-strip.is-your-turn {
+      background: linear-gradient(180deg, rgba(28, 76, 50, 0.28), var(--bg-dossier));
+      border-color: #48b074;
+      box-shadow: 0 0 0 1px rgba(72, 176, 116, 0.2);
     }
 
     .active-clue-display {
@@ -912,6 +918,10 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       letter-spacing: 0.05em;
+    }
+    .clue-strip.is-your-turn .clue-label {
+      color: #6ee09e;
+      font-weight: 700;
     }
 
     .clue-word-big {
@@ -1198,28 +1208,135 @@
       box-shadow: 0 0 0 2px var(--brass), inset 0 0 18px rgba(0, 0, 0, 0.32);
     }
 
+    .active-turn-card {
+      padding: 12px 13px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .active-turn-card.is-go {
+      background: rgba(28, 76, 50, 0.34);
+      border-color: #48b074;
+      box-shadow: 0 0 0 1px rgba(72, 176, 116, 0.22), inset 0 1px 0 rgba(126, 224, 168, 0.14);
+    }
+    .active-turn-card.is-rival {
+      background: rgba(197, 155, 73, 0.08);
+      border-color: rgba(197, 155, 73, 0.48);
+    }
+    .active-turn-kicker {
+      font-family: var(--font-type);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .active-turn-card.is-go .active-turn-kicker {
+      color: #6ee09e;
+    }
+    .active-turn-card.is-rival .active-turn-kicker {
+      color: #e4c17a;
+    }
+    .active-turn-clue {
+      display: none;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-type);
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .active-turn-clue.visible {
+      display: flex;
+    }
+    .active-turn-clue-word {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+    .active-turn-clue-count {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--brass);
+      font-variant-numeric: tabular-nums;
+    }
+    .active-turn-card.is-go .active-turn-clue-count {
+      color: #82ebb0;
+    }
+    .active-turn-clue-team {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+    .active-turn-guesses {
+      display: none;
+      font-family: var(--font-type);
+      font-size: 0.8rem;
+      line-height: 1.42;
+      color: #c5f3d8;
+    }
+    .active-turn-guesses.visible {
+      display: block;
+    }
+    .active-turn-card.is-rival .active-turn-guesses {
+      color: var(--parchment);
+    }
+    .active-turn-instruction {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+    .active-turn-card.is-go .active-turn-instruction {
+      color: #f1fbf4;
+      font-weight: 500;
+    }
+    .rival-wait-row {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .rival-wait-row.visible {
+      display: flex;
+    }
+    .rival-wait-countdown {
+      font-family: var(--font-type);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f3d58e;
+      font-variant-numeric: tabular-nums;
+    }
+
     .rival-recap-box {
       display: none;
-      margin-bottom: 10px;
-      padding: 9px 11px;
+      margin-top: 12px;
+      padding: 8px 10px;
       border-radius: 4px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-hairline);
       font-family: var(--font-type);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       line-height: 1.45;
-      color: var(--parchment);
+      color: var(--text-secondary);
     }
     .rival-recap-box.visible {
       display: block;
     }
     .rival-recap-box.crimson {
-      background: rgba(139, 38, 42, 0.22);
-      border-color: rgba(176, 58, 62, 0.62);
+      background: rgba(139, 38, 42, 0.12);
+      border-color: rgba(176, 58, 62, 0.36);
+      color: #e4c6c7;
     }
     .rival-recap-box.steel {
-      background: rgba(44, 82, 110, 0.24);
-      border-color: rgba(70, 115, 148, 0.65);
+      background: rgba(44, 82, 110, 0.14);
+      border-color: rgba(70, 115, 148, 0.4);
+      color: #c9ddeb;
     }
 
     /* Modals & Privacy Curtain */
@@ -1880,29 +1997,44 @@
               <span id="turnNumberLabel">ROUND 1</span>
             </div>
 
-            <div id="rivalRecapBox" class="rival-recap-box" aria-live="polite"></div>
-
-            <p id="turnInstruction" style="margin:0 0 12px; font-size:0.9rem; color:var(--text-primary);"></p>
-
-            <!-- Spymaster Clue Input Form -->
-            <form id="clueForm" class="clue-form" style="display:none;" novalidate>
-              <div class="clue-input-row">
-                <input id="clueWordInput" class="text-input" type="text" maxlength="24" placeholder="One-word clue" autocomplete="off" spellcheck="false" />
-                <select id="clueNumSelect" class="select-input" aria-label="Number of linked cards">
-                  <option value="1">1</option>
-                  <option value="2" selected>2</option>
-                  <option value="3">3</option>
-                  <option value="4">4</option>
-                  <option value="5">5</option>
-                  <option value="6">6</option>
-                  <option value="7">7</option>
-                  <option value="8">8</option>
-                  <option value="9">9</option>
-                </select>
+            <div id="activeTurnCard" class="active-turn-card">
+              <div id="activeTurnKicker" class="active-turn-kicker">ACTIVE MOVE</div>
+              <div id="activeTurnClueRow" class="active-turn-clue">
+                <span id="activeTurnClueWord" class="active-turn-clue-word"></span>
+                <span id="activeTurnClueCount" class="active-turn-clue-count"></span>
+                <span id="activeTurnClueTeam" class="active-turn-clue-team"></span>
               </div>
-              <div id="clueErrorBox" class="inline-error" role="alert"></div>
-              <button id="submitClueBtn" class="btn btn-primary" type="submit">Transmit Clue</button>
-            </form>
+              <div id="activeTurnGuessesRow" class="active-turn-guesses"></div>
+              <p id="turnInstruction" class="active-turn-instruction"></p>
+
+              <div id="rivalWaitRow" class="rival-wait-row" aria-live="polite">
+                <span id="rivalWaitText" class="rival-wait-countdown">Rival acts in 10s</span>
+                <button id="skipWaitBtn" class="btn btn-ghost btn-sm" type="button">Skip Wait</button>
+              </div>
+
+              <!-- Spymaster Clue Input Form -->
+              <form id="clueForm" class="clue-form" style="display:none;" novalidate>
+                <div class="clue-input-row">
+                  <input id="clueWordInput" class="text-input" type="text" maxlength="24" placeholder="One-word clue" autocomplete="off" spellcheck="false" />
+                  <select id="clueNumSelect" class="select-input" aria-label="Number of linked cards">
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                  </select>
+                </div>
+                <div id="clueErrorBox" class="inline-error" role="alert"></div>
+                <button id="submitClueBtn" class="btn btn-primary" type="submit">Transmit Clue</button>
+              </form>
+            </div>
+
+            <!-- Last Rival Turn Recap (Positioned below active move so current play stays #1) -->
+            <div id="rivalRecapBox" class="rival-recap-box" aria-live="polite"></div>
 
             <!-- Tactical Hint Display (Solo vs AI Only) -->
             <div id="hintOutputBox" class="hint-box" aria-live="polite"></div>
@@ -2065,6 +2197,19 @@
         <button id="gameOverMenuBtn" class="btn btn-ghost" type="button">Main Menu</button>
         <button id="swapPlayAgainBtn" class="btn btn-brass" type="button" style="display:none;">Swap Roles &amp; Replay</button>
         <button id="playAgainBtn" class="btn btn-primary" type="button">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRM LEAVE ACTIVE MISSION -->
+  <div id="leaveConfirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="leaveConfirmTitle">
+    <div class="modal-panel">
+      <p class="menu-kicker" style="margin:0;">MISSION IN PROGRESS</p>
+      <h2 id="leaveConfirmTitle" class="modal-title">Return to Main Menu?</h2>
+      <p class="modal-text">Your current mission is still active. Leaving now will close this board and return you to the foyer.</p>
+      <div class="modal-actions">
+        <button id="cancelLeaveBtn" class="btn btn-primary" type="button">Keep Playing</button>
+        <button id="confirmLeaveBtn" class="btn btn-ghost" type="button">Leave Mission</button>
       </div>
     </div>
   </div>
@@ -3695,6 +3840,7 @@
        5. GAME STATE & CORE ENGINE
        ========================================================================= */
     const STORAGE_KEY = 'codewords_noir_prefs_v1';
+    const SOLO_AUTOSAVE_KEY = 'codewords_solo_autosave_v1';
 
     const state = {
       view: 'menu', // 'menu' | 'lobby' | 'game'
@@ -3731,6 +3877,8 @@
 
       // AI timers
       aiTimeout: null,
+      aiWaitInterval: null,
+      aiWaitRemaining: 0,
 
       // Pass & Play Privacy Curtain
       curtainPending: null,
@@ -3816,6 +3964,110 @@
       if (state.aiTimeout) {
         clearTimeout(state.aiTimeout);
         state.aiTimeout = null;
+      }
+      if (state.aiWaitInterval) {
+        clearInterval(state.aiWaitInterval);
+        state.aiWaitInterval = null;
+      }
+      state.aiWaitRemaining = 0;
+    }
+
+    function saveSoloSnapshot() {
+      if (state.mode !== 'solo' || state.view !== 'game' || state.phase === 'game_over' || state.cards.length !== 25) {
+        return;
+      }
+      try {
+        const snapshot = {
+          version: 1,
+          humanRole: state.humanRole,
+          humanTeam: state.humanTeam,
+          startingTeam: state.startingTeam,
+          currentTeam: state.currentTeam,
+          phase: state.phase,
+          cards: state.cards,
+          activeClue: state.activeClue,
+          guessesMadeThisTurn: state.guessesMadeThisTurn,
+          maxGuessesThisTurn: state.maxGuessesThisTurn,
+          usedClues: state.usedClues,
+          teamClueHistory: state.teamClueHistory,
+          turnCount: state.turnCount,
+          log: state.log,
+          spyOverlayVisible: state.spyOverlayVisible,
+          currentTurnGuesses: state.currentTurnGuesses,
+          lastOpponentIndices: state.lastOpponentIndices,
+          lastOpponentSummary: state.lastOpponentSummary,
+          lastOpponentTeam: state.lastOpponentTeam,
+          timerDuration: state.timerDuration,
+          timerRemaining: state.timerRemaining,
+          timerPaused: state.timerPaused
+        };
+        localStorage.setItem(SOLO_AUTOSAVE_KEY, JSON.stringify(snapshot));
+      } catch (_) {}
+    }
+
+    function clearSoloSnapshot() {
+      try {
+        localStorage.removeItem(SOLO_AUTOSAVE_KEY);
+      } catch (_) {}
+    }
+
+    function tryResumeSoloSnapshot() {
+      try {
+        const raw = localStorage.getItem(SOLO_AUTOSAVE_KEY);
+        if (!raw) return false;
+        const snap = JSON.parse(raw);
+        if (!snap || snap.version !== 1 || !Array.isArray(snap.cards) || snap.cards.length !== 25) {
+          clearSoloSnapshot();
+          return false;
+        }
+        if (snap.phase === 'game_over') {
+          clearSoloSnapshot();
+          return false;
+        }
+        clearTimersAndAI();
+        state.mode = 'solo';
+        state.humanRole = snap.humanRole === 'spymaster' ? 'spymaster' : 'operative';
+        state.humanTeam = snap.humanTeam === 'steel' ? 'steel' : 'crimson';
+        state.startingTeam = snap.startingTeam === 'steel' ? 'steel' : 'crimson';
+        state.currentTeam = snap.currentTeam === 'steel' ? 'steel' : 'crimson';
+        state.phase = snap.phase === 'guessing' ? 'guessing' : 'giving_clue';
+        state.cards = snap.cards;
+        state.activeClue = snap.activeClue || null;
+        state.guessesMadeThisTurn = Number(snap.guessesMadeThisTurn) || 0;
+        state.maxGuessesThisTurn = Number(snap.maxGuessesThisTurn) || 0;
+        state.usedClues = Array.isArray(snap.usedClues) ? snap.usedClues : [];
+        state.teamClueHistory = snap.teamClueHistory || { crimson: [], steel: [] };
+        state.turnCount = Number(snap.turnCount) || 1;
+        state.log = Array.isArray(snap.log) ? snap.log : [];
+        state.winner = null;
+        state.winReason = '';
+        state.coopRating = '';
+        state.spyOverlayVisible = snap.spyOverlayVisible !== false;
+        state.hintedIndices = [];
+        state.hintMessage = '';
+        state.currentTurnGuesses = Array.isArray(snap.currentTurnGuesses) ? snap.currentTurnGuesses : [];
+        state.lastOpponentIndices = Array.isArray(snap.lastOpponentIndices) ? snap.lastOpponentIndices : [];
+        state.lastOpponentSummary = snap.lastOpponentSummary || '';
+        state.lastOpponentTeam = snap.lastOpponentTeam || null;
+        state.timerDuration = Number(snap.timerDuration) || 0;
+        state.timerRemaining = Number(snap.timerRemaining) || state.timerDuration;
+        state.timerPaused = Boolean(snap.timerPaused);
+
+        switchView('game');
+        renderAll();
+        if (state.timerDuration > 0) {
+          const savedRem = state.timerRemaining;
+          const savedPaused = state.timerPaused;
+          startTurnTimer();
+          state.timerRemaining = savedRem;
+          state.timerPaused = savedPaused;
+          updateTimerUI();
+        }
+        maybeTriggerAI();
+        return true;
+      } catch (_) {
+        clearSoloSnapshot();
+        return false;
       }
     }
 
@@ -4269,6 +4521,7 @@
 
     function finishGame(winner, reason) {
       clearTimersAndAI();
+      clearSoloSnapshot();
       state.phase = 'game_over';
       state.winner = winner;
       state.winReason = reason;
@@ -4284,12 +4537,32 @@
     /* =========================================================================
        10. AI TURN ORCHESTRATION (Solo vs. AI Only)
        ========================================================================= */
+    function clearAIWait() {
+      if (state.aiWaitInterval) {
+        clearInterval(state.aiWaitInterval);
+        state.aiWaitInterval = null;
+      }
+      state.aiWaitRemaining = 0;
+    }
+
+    function skipRivalWait() {
+      if (state.mode !== 'solo' || state.phase !== 'guessing' || !state.activeClue) return;
+      if (state.currentTeam === state.humanTeam) return;
+      if (state.aiWaitRemaining <= 0) return;
+      audio.playTypeClack();
+      clearAIWait();
+      renderClueStrip();
+      renderSidebar();
+      runAIOperativeStep();
+    }
+
     function maybeTriggerAI() {
       if (state.mode !== 'solo' || state.phase === 'game_over') return;
       if (state.aiTimeout) {
         clearTimeout(state.aiTimeout);
         state.aiTimeout = null;
       }
+      clearAIWait();
 
       const isHumanTurn = state.currentTeam === state.humanTeam;
 
@@ -4305,12 +4578,38 @@
         return;
       }
 
-      // Case B: AI Operative needs to guess (either human's AI partner OR opposing AI team)
+      // Case B: Opposing AI Operative just received a clue — pause 10 seconds so human can play along
+      if (state.phase === 'guessing' && !isHumanTurn && state.guessesMadeThisTurn === 0) {
+        state.aiWaitRemaining = 10;
+        renderClueStrip();
+        renderSidebar();
+        state.aiWaitInterval = setInterval(() => {
+          if (state.phase !== 'guessing' || !state.activeClue || state.currentTeam === state.humanTeam) {
+            clearAIWait();
+            return;
+          }
+          if (isAnyInfoModalOpen()) return;
+          state.aiWaitRemaining = Math.max(0, state.aiWaitRemaining - 1);
+          if (state.aiWaitRemaining <= 0) {
+            clearAIWait();
+            renderClueStrip();
+            renderSidebar();
+            runAIOperativeStep();
+          } else {
+            renderClueStrip();
+            renderSidebar();
+          }
+        }, 1000);
+        return;
+      }
+
+      // Case C: AI Operative making a subsequent guess (or human's AI partner guessing)
       if (state.phase === 'guessing' && (!isHumanTurn || state.humanRole === 'spymaster')) {
+        const delayMs = isHumanTurn ? 1250 : 1650;
         state.aiTimeout = setTimeout(() => {
           if (state.phase !== 'guessing' || !state.activeClue) return;
           runAIOperativeStep();
-        }, 1350);
+        }, delayMs);
       }
     }
 
@@ -4882,6 +5181,7 @@
     }
 
     function renderClueStrip() {
+      const stripEl = document.querySelector('.clue-strip');
       const labelEl = document.getElementById('clueStripLabel');
       const wordEl = document.getElementById('clueStripWord');
       const numEl = document.getElementById('clueStripNumber');
@@ -4889,29 +5189,38 @@
       const endBtn = document.getElementById('endTurnBtn');
       const hintBtn = document.getElementById('hintBtn');
 
+      const humanCanAct = state.phase !== 'game_over' && (canLocalUserGiveClue() || canLocalUserGuess() || canLocalUserCoverEnemy());
+      if (stripEl) stripEl.classList.toggle('is-your-turn', humanCanAct);
+
       if (state.phase === 'game_over') {
         labelEl.textContent = 'MISSION CLOSED';
         wordEl.textContent = state.winner === 'enemy_sim' ? 'DEFEAT' : `${teamName(state.winner).toUpperCase()} WINS`;
         numEl.textContent = '';
         metaEl.textContent = state.coopRating || '';
       } else if (state.phase === 'cover_enemy') {
-        labelEl.textContent = 'ENEMY COVER PHASE';
+        labelEl.textContent = humanCanAct ? 'YOUR TURN · ENEMY COVER PHASE' : 'ENEMY COVER PHASE';
         wordEl.textContent = 'SELECT 1 ENEMY CODENAME';
         numEl.textContent = '';
         metaEl.textContent = canLocalUserCoverEnemy()
           ? 'Click an unrevealed enemy card on the grid to cover it.'
           : 'Waiting for Spymaster to cover 1 enemy agent...';
       } else if (state.activeClue) {
-        labelEl.textContent = `${teamIcon(state.activeClue.team)} ${teamName(state.activeClue.team).toUpperCase()} CLUE`;
+        const prefix = humanCanAct ? 'YOUR TURN · ' : '';
+        labelEl.textContent = `${prefix}${teamIcon(state.activeClue.team)} ${teamName(state.activeClue.team).toUpperCase()} CLUE`;
         wordEl.textContent = state.activeClue.word;
         numEl.textContent = `: ${state.activeClue.count}`;
         const left = Math.max(0, state.maxGuessesThisTurn - state.guessesMadeThisTurn);
-        metaEl.textContent = `${state.guessesMadeThisTurn} made · up to ${left} left`;
+        if (state.mode === 'solo' && state.currentTeam !== state.humanTeam && state.aiWaitRemaining > 0) {
+          metaEl.textContent = `Play along · rival picks in ${state.aiWaitRemaining}s`;
+        } else {
+          metaEl.textContent = `${state.guessesMadeThisTurn} made · up to ${left} left`;
+        }
       } else {
-        labelEl.textContent = `${teamIcon(state.currentTeam)} ${teamName(state.currentTeam).toUpperCase()}`;
+        const prefix = humanCanAct ? 'YOUR TURN · ' : '';
+        labelEl.textContent = `${prefix}${teamIcon(state.currentTeam)} ${teamName(state.currentTeam).toUpperCase()}`;
         wordEl.textContent = 'AWAITING CLUE';
         numEl.textContent = '';
-        metaEl.textContent = canLocalUserGiveClue() ? 'Use the dossier panel to transmit your clue.' : 'Spymaster is analyzing the board...';
+        metaEl.textContent = canLocalUserGiveClue() ? 'Use the green dossier panel to transmit your clue.' : 'Spymaster is analyzing the board...';
       }
 
       // End Turn button: strictly enabled only for Field Operative after >= 1 guess
@@ -4967,7 +5276,95 @@
       document.getElementById('peerLiveBar').style.display = state.mode === 'coop_online' ? 'flex' : 'none';
       document.getElementById('turnNumberLabel').textContent = `TURN ${state.turnCount}`;
 
-      // Opponent Last-Turn Recap (Solo vs. AI clarity)
+      // Active Move Card (Prominent #1 element; green for "go" when human can act)
+      const activeCard = document.getElementById('activeTurnCard');
+      const kickerEl = document.getElementById('activeTurnKicker');
+      const clueRowEl = document.getElementById('activeTurnClueRow');
+      const clueWordEl = document.getElementById('activeTurnClueWord');
+      const clueCountEl = document.getElementById('activeTurnClueCount');
+      const clueTeamEl = document.getElementById('activeTurnClueTeam');
+      const guessesRowEl = document.getElementById('activeTurnGuessesRow');
+      const waitRowEl = document.getElementById('rivalWaitRow');
+      const waitTextEl = document.getElementById('rivalWaitText');
+      const instr = document.getElementById('turnInstruction');
+      const clueForm = document.getElementById('clueForm');
+
+      const humanCanAct = state.phase !== 'game_over' && (canLocalUserGiveClue() || canLocalUserGuess() || canLocalUserCoverEnemy());
+      const isRivalTurnSolo = state.mode === 'solo' && state.phase !== 'game_over' && state.currentTeam !== state.humanTeam;
+
+      activeCard.className = 'active-turn-card' + (humanCanAct ? ' is-go' : isRivalTurnSolo ? ' is-rival' : '');
+
+      // Show current clue directly inside Active Turn Card when available
+      if (state.phase !== 'game_over' && state.activeClue) {
+        clueRowEl.classList.add('visible');
+        clueWordEl.textContent = state.activeClue.word;
+        clueCountEl.textContent = `: ${state.activeClue.count}`;
+        clueTeamEl.textContent = `· ${teamIcon(state.activeClue.team)} ${teamName(state.activeClue.team)}`;
+      } else {
+        clueRowEl.classList.remove('visible');
+        clueWordEl.textContent = '';
+        clueCountEl.textContent = '';
+        clueTeamEl.textContent = '';
+      }
+
+      // Show cards already contacted during this active turn
+      if (state.phase === 'guessing' && state.currentTurnGuesses.length > 0) {
+        const pickedWords = state.currentTurnGuesses.map((g) => g.word);
+        guessesRowEl.textContent = `Contacted this turn: ${formatWordList(pickedWords)}`;
+        guessesRowEl.classList.add('visible');
+      } else {
+        guessesRowEl.textContent = '';
+        guessesRowEl.classList.remove('visible');
+      }
+
+      // Show 10-second rival play-along wait bar when active
+      if (isRivalTurnSolo && state.phase === 'guessing' && state.aiWaitRemaining > 0) {
+        waitRowEl.classList.add('visible');
+        waitTextEl.textContent = `Rival identifies cards in ${state.aiWaitRemaining}s`;
+      } else {
+        waitRowEl.classList.remove('visible');
+      }
+
+      if (state.phase === 'game_over') {
+        kickerEl.textContent = 'MISSION CLOSED';
+        instr.textContent = state.winReason;
+        clueForm.style.display = 'none';
+      } else if (canLocalUserGiveClue()) {
+        kickerEl.textContent = 'YOUR TURN · GO (SPYMASTER)';
+        instr.textContent = `Transmit a one-word clue and number (1–${Math.min(9, countRemaining(state.currentTeam))}) for ${teamName(state.currentTeam)}.`;
+        clueForm.style.display = 'flex';
+        updateClueNumberOptions();
+      } else if (canLocalUserGuess()) {
+        kickerEl.textContent = 'YOUR TURN · GO (FIELD OPERATIVE)';
+        instr.textContent = state.guessesMadeThisTurn === 0
+          ? `Click at least 1 codename on the board matching "${state.activeClue.word}".`
+          : `You may contact up to ${state.maxGuessesThisTurn - state.guessesMadeThisTurn} more card(s), or click End Turn below the grid.`;
+        clueForm.style.display = 'none';
+      } else if (canLocalUserCoverEnemy()) {
+        kickerEl.textContent = 'YOUR TURN · GO (COVER ENEMY)';
+        instr.textContent = `Choose 1 unrevealed ${teamName(enemyTeamOf(state.humanTeam))} codename on the board to cover up.`;
+        clueForm.style.display = 'none';
+      } else {
+        clueForm.style.display = 'none';
+        if (state.mode === 'coop_online') {
+          kickerEl.textContent = 'PARTNER TURN';
+          instr.textContent = state.phase === 'giving_clue'
+            ? 'Waiting for your Spymaster partner to transmit a clue...'
+            : state.phase === 'cover_enemy'
+              ? 'Waiting for your Spymaster partner to cover 1 enemy agent...'
+              : 'Waiting for your Field Operative partner to make contact...';
+        } else if (isRivalTurnSolo && state.phase === 'guessing' && state.aiWaitRemaining > 0) {
+          kickerEl.textContent = 'RIVAL CLUE · PLAY ALONG';
+          instr.textContent = `Can you spot which ${state.activeClue.count === 1 ? 'card' : `${state.activeClue.count} cards`} ${teamName(state.currentTeam)} will pick for "${state.activeClue.word} : ${state.activeClue.count}"?`;
+        } else {
+          kickerEl.textContent = isRivalTurnSolo ? 'RIVAL TURN' : 'AI PARTNER TURN';
+          instr.textContent = state.phase === 'giving_clue'
+            ? `${teamName(state.currentTeam)} AI Spymaster is formulating a clue...`
+            : `${teamName(state.currentTeam)} AI Operative is identifying cards on the grid...`;
+        }
+      }
+
+      // Opponent Last-Turn Recap (Positioned BELOW Active Move card)
       const recapBox = document.getElementById('rivalRecapBox');
       if (state.mode === 'solo' && state.lastOpponentSummary && state.phase !== 'game_over') {
         recapBox.textContent = `Last Rival Turn: ${state.lastOpponentSummary}`;
@@ -4975,40 +5372,6 @@
       } else {
         recapBox.className = 'rival-recap-box';
         recapBox.textContent = '';
-      }
-
-      // Turn instruction copy
-      const instr = document.getElementById('turnInstruction');
-      const clueForm = document.getElementById('clueForm');
-
-      if (state.phase === 'game_over') {
-        instr.textContent = state.winReason;
-        clueForm.style.display = 'none';
-      } else if (canLocalUserGiveClue()) {
-        instr.textContent = `Transmit a one-word clue and number (1–${Math.min(9, countRemaining(state.currentTeam))}) for ${teamName(state.currentTeam)}.`;
-        clueForm.style.display = 'flex';
-        updateClueNumberOptions();
-      } else if (canLocalUserGuess()) {
-        instr.textContent = state.guessesMadeThisTurn === 0
-          ? `Click at least 1 codename matching "${state.activeClue.word}".`
-          : `You may contact up to ${state.maxGuessesThisTurn - state.guessesMadeThisTurn} more card(s) or end your turn.`;
-        clueForm.style.display = 'none';
-      } else if (canLocalUserCoverEnemy()) {
-        instr.textContent = `Choose 1 unrevealed ${teamName(enemyTeamOf(state.humanTeam))} codename on the board to cover up.`;
-        clueForm.style.display = 'none';
-      } else {
-        clueForm.style.display = 'none';
-        if (state.mode === 'coop_online') {
-          instr.textContent = state.phase === 'giving_clue'
-            ? 'Waiting for your Spymaster partner to transmit a clue...'
-            : state.phase === 'cover_enemy'
-              ? 'Waiting for your Spymaster partner to cover 1 enemy agent...'
-              : 'Waiting for your Field Operative partner to make contact...';
-        } else {
-          instr.textContent = state.phase === 'giving_clue'
-            ? `${teamName(state.currentTeam)} AI Spymaster is formulating a clue...`
-            : `${teamName(state.currentTeam)} AI Operative is evaluating the grid...`;
-        }
       }
 
       // Mini Key Card for Spymaster
@@ -5089,6 +5452,7 @@
       renderBoard();
       renderClueStrip();
       renderSidebar();
+      saveSoloSnapshot();
     }
 
     function escapeHtml(str) {
@@ -5174,7 +5538,7 @@
       return document.getElementById('curtainModal').classList.contains('open');
     }
     function isAnyInfoModalOpen() {
-      return ['curtainModal', 'rulesModal', 'tutorialModal', 'hintModal'].some((id) =>
+      return ['curtainModal', 'rulesModal', 'tutorialModal', 'hintModal', 'leaveConfirmModal'].some((id) =>
         document.getElementById(id).classList.contains('open')
       );
     }
@@ -5441,10 +5805,21 @@
 
     function returnToMenu() {
       clearTimersAndAI();
+      clearSoloSnapshot();
       destroyPeer();
       closeModal('gameOverModal');
       closeModal('curtainModal');
+      closeModal('leaveConfirmModal');
       switchView('menu');
+    }
+
+    function requestReturnToMenu() {
+      if (state.view === 'game' && state.phase !== 'game_over') {
+        audio.playTypeClack();
+        openModal('leaveConfirmModal');
+        return;
+      }
+      returnToMenu();
     }
 
     function replayCurrentMode(swapRoles = false) {
@@ -5477,10 +5852,23 @@
       updateSoundButton();
     });
 
-    document.getElementById('brandBtn').addEventListener('click', () => {
-      if (state.view !== 'menu') returnToMenu();
+    document.getElementById('brandBtn').addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      if (state.view !== 'menu') requestReturnToMenu();
     });
-    document.getElementById('topMenuBtn').addEventListener('click', returnToMenu);
+    document.getElementById('topMenuBtn').addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      requestReturnToMenu();
+    });
+    document.getElementById('cancelLeaveBtn').addEventListener('click', () => {
+      audio.playTypeClack();
+      closeModal('leaveConfirmModal');
+    });
+    document.getElementById('confirmLeaveBtn').addEventListener('click', () => {
+      audio.playTypeClack();
+      returnToMenu();
+    });
+    document.getElementById('skipWaitBtn').addEventListener('click', skipRivalWait);
     document.getElementById('navTutorialBtn').addEventListener('click', openTutorial);
     document.getElementById('openTutorialHeroBtn').addEventListener('click', openTutorial);
     document.getElementById('openRulesHeroBtn').addEventListener('click', () => {
@@ -5623,7 +6011,7 @@
     document.getElementById('swapPlayAgainBtn').addEventListener('click', () => replayCurrentMode(true));
 
     // Close info modals on Escape or backdrop click
-    ['rulesModal', 'tutorialModal', 'hintModal'].forEach((id) => {
+    ['rulesModal', 'tutorialModal', 'hintModal', 'leaveConfirmModal'].forEach((id) => {
       document.getElementById(id).addEventListener('click', (e) => {
         if (e.target.id === id) closeModal(id);
       });
@@ -5633,8 +6021,12 @@
         closeModal('rulesModal');
         closeModal('tutorialModal');
         closeModal('hintModal');
+        closeModal('leaveConfirmModal');
       }
     });
+
+    // Automatically restore an active Solo mission if the page/iframe reloaded unexpectedly
+    tryResumeSoloSnapshot();
   })();
   </script>
 </body>
