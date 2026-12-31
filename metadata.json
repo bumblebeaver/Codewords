@@ -1,0 +1,6 @@
+{
+  "name": "CODEWORDS",
+  "description": "1940s Film Noir word-espionage game adapted from Codenames with Solo AI, PeerJS 2-Player Co-op, and Pass & Play.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,17 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+export default function App() {
+  return (
+    <main className="w-screen h-screen overflow-hidden bg-[#0d0d0f]">
+      <iframe
+        src="/codewords.html"
+        title="CODEWORDS — Noir Word Espionage"
+        className="w-full h-full border-0 block"
+        allow="clipboard-write"
+      />
+    </main>
+  );
+}

@@ -1,0 +1,4851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CODEWORDS — Noir Word Espionage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
+  <style>
+    :root {
+      --bg-obsidian: #0d0d0f;
+      --bg-charcoal: #141418;
+      --bg-dossier: #19191f;
+      --bg-elevated: #212129;
+      --border-hairline: #2b2b34;
+      --border-strong: #3d3d4a;
+
+      --parchment: #e8e2d5;
+      --parchment-hover: #f2ece0;
+      --parchment-edge: #cfc6b4;
+      --ink: #141414;
+      --ink-muted: #554f46;
+
+      --text-primary: #ece7dc;
+      --text-secondary: #a8a296;
+      --text-muted: #767168;
+
+      --crimson: #8b262a;
+      --crimson-bright: #b03a3e;
+      --crimson-glow: rgba(176, 58, 62, 0.45);
+      --crimson-tint: rgba(139, 38, 42, 0.2);
+
+      --steel: #2c526e;
+      --steel-bright: #467394;
+      --steel-glow: rgba(70, 115, 148, 0.45);
+      --steel-tint: rgba(44, 82, 110, 0.22);
+
+      --bystander: #6e6a63;
+      --bystander-dark: #54504a;
+      --bystander-tint: rgba(110, 106, 99, 0.2);
+
+      --assassin: #050505;
+      --assassin-border: #a32c31;
+
+      --brass: #c59b49;
+      --brass-dim: #8a6c30;
+
+      --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-type: 'Courier Prime', 'Courier New', Courier, monospace;
+      --font-ui: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --ease-noir: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Atmospheric 1940s Film Noir Desk Backdrop */
+    body {
+      background-image:
+        radial-gradient(ellipse 72% 58% at 48% 18%, rgba(212, 184, 134, 0.065) 0%, rgba(22, 22, 26, 0.35) 55%, rgba(9, 9, 11, 0.96) 100%),
+        linear-gradient(180deg, #131317 0%, #0d0d0f 100%);
+      position: relative;
+    }
+
+    /* Venetian Blind Shadows + Rain-Streaked Glass Vignette */
+    .noir-blinds {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        repeating-linear-gradient(
+          -14deg,
+          rgba(0, 0, 0, 0) 0px,
+          rgba(0, 0, 0, 0) 34px,
+          rgba(0, 0, 0, 0.22) 34px,
+          rgba(0, 0, 0, 0.22) 56px
+        );
+      mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.95) 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.95) 100%);
+    }
+
+    .noir-rain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.26;
+      background-image:
+        repeating-linear-gradient(
+          104deg,
+          transparent 0px,
+          transparent 44px,
+          rgba(220, 228, 238, 0.045) 44px,
+          rgba(220, 228, 238, 0.045) 45px,
+          transparent 45px,
+          transparent 118px
+        ),
+        repeating-linear-gradient(
+          104deg,
+          transparent 0px,
+          transparent 81px,
+          rgba(220, 228, 238, 0.03) 81px,
+          rgba(220, 228, 238, 0.03) 82px,
+          transparent 82px,
+          transparent 173px
+        );
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, transparent 45%, rgba(0,0,0,1) 100%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, transparent 45%, rgba(0,0,0,1) 100%);
+    }
+
+    .noir-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.048;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .noir-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      background: radial-gradient(ellipse 80% 78% at 50% 48%, transparent 55%, rgba(0, 0, 0, 0.72) 100%);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar — Strict 3-Zone Contract */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 24px;
+      background: rgba(16, 16, 20, 0.92);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--parchment);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+    .brand-wordmark:hover {
+      color: #ffffff;
+    }
+
+    .topbar-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-family: var(--font-type);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      min-width: 0;
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topbar-sep {
+      color: var(--border-strong);
+      user-select: none;
+    }
+
+    .score-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .score-inline.crimson { color: #df7b7f; }
+    .score-inline.steel { color: #84b4d8; }
+    .score-inline.active-turn {
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .topbar-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-text-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 150ms var(--ease-noir);
+    }
+    .nav-text-btn:hover {
+      color: var(--parchment);
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      min-height: 38px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 150ms var(--ease-noir), background-color 150ms var(--ease-noir), border-color 150ms var(--ease-noir), color 150ms var(--ease-noir);
+    }
+    .btn:hover:not(:disabled) {
+      background: #2a2a35;
+      border-color: #545466;
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .btn:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--parchment);
+      color: var(--ink);
+      border-color: var(--parchment);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .btn-crimson {
+      background: var(--crimson);
+      color: #f9f3ee;
+      border-color: var(--crimson-bright);
+    }
+    .btn-crimson:hover:not(:disabled) {
+      background: var(--crimson-bright);
+    }
+
+    .btn-steel {
+      background: var(--steel);
+      color: #f0f6fb;
+      border-color: var(--steel-bright);
+    }
+    .btn-steel:hover:not(:disabled) {
+      background: var(--steel-bright);
+    }
+
+    .btn-brass {
+      background: rgba(197, 155, 73, 0.14);
+      color: #e6c681;
+      border-color: var(--brass-dim);
+    }
+    .btn-brass:hover:not(:disabled) {
+      background: rgba(197, 155, 73, 0.24);
+      border-color: var(--brass);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border-hairline);
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .btn-sm {
+      min-height: 32px;
+      padding: 5px 12px;
+      font-size: 0.8125rem;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      flex: 1;
+    }
+    .view.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* MAIN MENU VIEW */
+    .menu-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .menu-hero {
+      max-width: 680px;
+    }
+
+    .menu-kicker {
+      font-family: var(--font-type);
+      font-size: 0.8125rem;
+      color: var(--brass);
+      letter-spacing: 0.08em;
+      margin: 0 0 10px;
+    }
+
+    .menu-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.6vw, 3.75rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: 0.04em;
+      color: var(--parchment);
+      margin: 0 0 14px;
+      text-wrap: balance;
+    }
+
+    .menu-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin: 0;
+      max-width: 58ch;
+      line-height: 1.6;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .dossier-card {
+      background: var(--bg-dossier);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: border-color 160ms var(--ease-noir), transform 160ms var(--ease-noir);
+    }
+    .dossier-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .dossier-index {
+      font-family: var(--font-type);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .dossier-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--parchment);
+      margin: 0 0 8px;
+    }
+
+    .dossier-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin: 0 0 18px;
+      line-height: 1.55;
+    }
+
+    .setup-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--bg-obsidian);
+      padding: 4px;
+      border-radius: 5px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .segmented.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms var(--ease-noir), color 140ms var(--ease-noir);
+    }
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+    .seg-btn.active {
+      background: var(--bg-elevated);
+      color: var(--parchment);
+      border-color: var(--border-strong);
+    }
+    .seg-btn.active.crimson {
+      background: var(--crimson);
+      color: #fdf6f2;
+      border-color: var(--crimson-bright);
+    }
+    .seg-btn.active.steel {
+      background: var(--steel);
+      color: #f1f7fc;
+      border-color: var(--steel-bright);
+    }
+
+    .text-input {
+      width: 100%;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--parchment);
+      font-family: var(--font-type);
+      font-size: 0.95rem;
+      padding: 9px 12px;
+      min-height: 40px;
+      transition: border-color 150ms var(--ease-noir);
+    }
+    .text-input:focus {
+      border-color: var(--brass);
+      outline: none;
+    }
+    .text-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .menu-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .legend-inline {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-type);
+      font-size: 0.8rem;
+    }
+
+    /* PEERJS LOBBY PANEL */
+    .lobby-container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .lobby-card {
+      background: var(--bg-dossier);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .room-code-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-obsidian);
+      border: 1px dashed var(--brass-dim);
+      border-radius: 5px;
+      padding: 16px 20px;
+    }
+
+    .room-code-val {
+      font-family: var(--font-type);
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--parchment);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .peer-status-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-type);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .live-dot.connecting { background: var(--brass); }
+    .live-dot.connected { background: #5ea373; }
+    .live-dot.error { background: var(--crimson-bright); }
+
+    /* GAMEPLAY VIEW */
+    .game-layout {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 24px 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 356px;
+      gap: 22px;
+      flex: 1;
+      align-items: start;
+    }
+
+    /* Board Frame with Lit Starting-Team Edge Lamps */
+    .board-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .board-frame {
+      position: relative;
+      padding: 18px;
+      background: #111115;
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    .edge-lamp {
+      position: absolute;
+      border-radius: 2px;
+      transition: background-color 250ms var(--ease-noir), box-shadow 250ms var(--ease-noir);
+    }
+    .edge-lamp.top { top: 5px; left: 50%; transform: translateX(-50%); width: 96px; height: 4px; }
+    .edge-lamp.bottom { bottom: 5px; left: 50%; transform: translateX(-50%); width: 96px; height: 4px; }
+    .edge-lamp.left { left: 5px; top: 50%; transform: translateY(-50%); width: 4px; height: 78px; }
+    .edge-lamp.right { right: 5px; top: 50%; transform: translateY(-50%); width: 4px; height: 78px; }
+
+    .board-frame.start-crimson .edge-lamp {
+      background-color: var(--crimson-bright);
+      box-shadow: 0 0 12px var(--crimson-glow);
+    }
+    .board-frame.start-steel .edge-lamp {
+      background-color: var(--steel-bright);
+      box-shadow: 0 0 12px var(--steel-glow);
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    /* Codename Card */
+    .codename-card {
+      position: relative;
+      aspect-ratio: 1.48 / 1;
+      min-height: 86px;
+      border-radius: 4px;
+      border: 1px solid var(--parchment-edge);
+      background:
+        linear-gradient(165deg, #efeae0 0%, #e4ddce 100%);
+      color: var(--ink);
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      cursor: default;
+      user-select: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+      transition: transform 150ms var(--ease-noir), box-shadow 150ms var(--ease-noir), border-color 150ms var(--ease-noir), opacity 180ms var(--ease-noir);
+    }
+
+    .codename-card::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(20, 20, 20, 0.14);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .codename-card.clickable {
+      cursor: pointer;
+    }
+    .codename-card.clickable:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(165deg, #f6f1e7 0%, #eae3d4 100%);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--brass);
+    }
+    .codename-card.clickable:active {
+      transform: translateY(-1px);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-type);
+      font-size: 0.66rem;
+      color: var(--ink-muted);
+      line-height: 1;
+      z-index: 1;
+    }
+
+    .card-word {
+      font-family: var(--font-type);
+      font-size: clamp(0.76rem, 1.15vw, 0.98rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-align: center;
+      color: var(--ink);
+      line-height: 1.15;
+      padding: 4px 2px;
+      word-break: break-word;
+      z-index: 1;
+    }
+
+    .card-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-type);
+      font-size: 0.64rem;
+      color: var(--ink-muted);
+      min-height: 12px;
+      z-index: 1;
+    }
+
+    /* Spymaster Secret Key Overlay (Unrevealed Cards) */
+    .codename-card.spy-crimson {
+      background: linear-gradient(165deg, #ead5d1 0%, #dcc1bd 100%);
+      border-color: var(--crimson-bright);
+      box-shadow: inset 0 0 0 2px rgba(139, 38, 42, 0.52), 0 2px 6px rgba(0,0,0,0.38);
+    }
+    .codename-card.spy-crimson .card-role-mark {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .codename-card.spy-steel {
+      background: linear-gradient(165deg, #d6e0e7 0%, #c4d3de 100%);
+      border-color: var(--steel-bright);
+      box-shadow: inset 0 0 0 2px rgba(44, 82, 110, 0.55), 0 2px 6px rgba(0,0,0,0.38);
+    }
+    .codename-card.spy-steel .card-role-mark {
+      color: var(--steel);
+      font-weight: 700;
+    }
+
+    .codename-card.spy-bystander {
+      background: linear-gradient(165deg, #e5e0d6 0%, #d8d2c6 100%);
+      border-color: #9b958b;
+    }
+    .codename-card.spy-bystander .card-role-mark {
+      color: #5c574f;
+      font-weight: 700;
+    }
+
+    .codename-card.spy-assassin {
+      background: linear-gradient(165deg, #272224 0%, #161315 100%);
+      border-color: var(--assassin-border);
+      color: #f0e9e2;
+      box-shadow: inset 0 0 0 2px rgba(176, 58, 62, 0.65), 0 3px 10px rgba(0,0,0,0.65);
+    }
+    .codename-card.spy-assassin::before {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .codename-card.spy-assassin .card-word {
+      color: #f7f1ea;
+    }
+    .codename-card.spy-assassin .card-top-row,
+    .codename-card.spy-assassin .card-bottom-row,
+    .codename-card.spy-assassin .card-role-mark {
+      color: #e68a8d;
+    }
+
+    /* Tactical Hint Highlight (Solo vs. AI Only) */
+    .codename-card.hint-highlight {
+      box-shadow: 0 0 0 2px var(--brass), 0 0 18px rgba(197, 155, 73, 0.48);
+      border-color: var(--brass);
+    }
+
+    /* Enemy Cover Mode Target Highlight (2P Co-op Spymaster) */
+    .codename-card.cover-target {
+      cursor: pointer;
+      box-shadow: 0 0 0 2px var(--brass), 0 4px 14px rgba(197, 155, 73, 0.35);
+    }
+    .codename-card.cover-target:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Revealed / Stamped Cards */
+    @keyframes stampReveal {
+      0% { transform: scale(1.06) rotate(-1.2deg); opacity: 0.65; }
+      60% { transform: scale(0.985) rotate(0.3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .codename-card.revealed {
+      cursor: default;
+      animation: stampReveal 220ms var(--ease-noir);
+    }
+    .codename-card.revealed::before {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .codename-card.revealed-crimson {
+      background: linear-gradient(155deg, #982b30 0%, #741e22 100%);
+      border-color: #bc4b4f;
+      color: #f9efe9;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.32);
+    }
+    .codename-card.revealed-crimson .card-word {
+      color: #fff6f2;
+      text-decoration: line-through;
+      text-decoration-color: rgba(255, 246, 242, 0.4);
+    }
+    .codename-card.revealed-crimson .card-top-row,
+    .codename-card.revealed-crimson .card-bottom-row {
+      color: rgba(255, 232, 224, 0.85);
+    }
+
+    .codename-card.revealed-steel {
+      background: linear-gradient(155deg, #345f7f 0%, #23425a 100%);
+      border-color: #5a89ac;
+      color: #eef5fb;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.32);
+    }
+    .codename-card.revealed-steel .card-word {
+      color: #f5fafe;
+      text-decoration: line-through;
+      text-decoration-color: rgba(245, 250, 254, 0.4);
+    }
+    .codename-card.revealed-steel .card-top-row,
+    .codename-card.revealed-steel .card-bottom-row {
+      color: rgba(220, 238, 252, 0.85);
+    }
+
+    .codename-card.revealed-bystander {
+      background: linear-gradient(155deg, #747068 0%, #59554e 100%);
+      border-color: #8f8a81;
+      color: #f0ede7;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.28);
+    }
+    .codename-card.revealed-bystander .card-word {
+      color: #f2efe9;
+      opacity: 0.82;
+    }
+    .codename-card.revealed-bystander .card-top-row,
+    .codename-card.revealed-bystander .card-bottom-row {
+      color: rgba(240, 237, 231, 0.78);
+    }
+
+    .codename-card.revealed-assassin {
+      background: radial-gradient(circle at 50% 40%, #171416 0%, #050505 100%);
+      border: 2px solid var(--assassin-border);
+      color: #f2f2f2;
+      box-shadow: 0 0 24px rgba(176, 58, 62, 0.55), inset 0 0 20px rgba(139, 38, 42, 0.35);
+    }
+    .codename-card.revealed-assassin .card-word {
+      color: #ffffff;
+    }
+    .codename-card.revealed-assassin .card-top-row,
+    .codename-card.revealed-assassin .card-bottom-row {
+      color: #e2787c;
+    }
+
+    .stamp-seal {
+      font-family: var(--font-type);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Board Action Bar Below Grid */
+    .clue-strip {
+      background: var(--bg-dossier);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .active-clue-display {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .clue-label {
+      font-family: var(--font-type);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .clue-word-big {
+      font-family: var(--font-type);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--parchment);
+    }
+
+    .clue-count-big {
+      font-family: var(--font-type);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--brass);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clue-submeta {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Right Dossier Sidebar */
+    .sidebar {
+      background: var(--bg-dossier);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-section {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .sidebar-section:last-child {
+      border-bottom: none;
+    }
+
+    .section-heading {
+      font-family: var(--font-type);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Scoreboard Rows (Unboxed, Clean Tabular) */
+    .team-score-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .team-meter {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .team-meter.is-turn.crimson { border-color: var(--crimson-bright); }
+    .team-meter.is-turn.steel { border-color: var(--steel-bright); }
+
+    .team-meter-name {
+      font-family: var(--font-type);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .team-meter-name.crimson { color: #df7b7f; }
+    .team-meter-name.steel { color: #84b4d8; }
+
+    .team-meter-count {
+      font-family: var(--font-type);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--parchment);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .team-meter-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Sand Timer */
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .timer-readout {
+      font-family: var(--font-type);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--parchment);
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-readout.urgent {
+      color: #e26d71;
+    }
+
+    .sand-bar-track {
+      width: 100%;
+      height: 5px;
+      background: var(--bg-obsidian);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .sand-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--brass);
+      transform-origin: left center;
+      transition: transform 250ms linear, background-color 200ms ease;
+    }
+    .sand-bar-fill.urgent {
+      background: var(--crimson-bright);
+    }
+
+    /* Spymaster Clue Form */
+    .clue-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .clue-input-row {
+      display: grid;
+      grid-template-columns: 1fr 78px;
+      gap: 8px;
+    }
+
+    .select-input {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--parchment);
+      font-family: var(--font-type);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      min-height: 40px;
+      cursor: pointer;
+    }
+
+    .inline-error {
+      font-family: var(--font-type);
+      font-size: 0.78rem;
+      color: #eb8a8d;
+      background: rgba(139, 38, 42, 0.18);
+      border: 1px solid rgba(176, 58, 62, 0.55);
+      border-radius: 4px;
+      padding: 8px 10px;
+      line-height: 1.4;
+      display: none;
+    }
+    .inline-error.visible {
+      display: block;
+    }
+
+    /* Tactical Hint Output */
+    .hint-box {
+      margin-top: 10px;
+      background: rgba(197, 155, 73, 0.09);
+      border: 1px solid rgba(197, 155, 73, 0.42);
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: #ece0c2;
+      line-height: 1.48;
+      display: none;
+    }
+    .hint-box.visible {
+      display: block;
+    }
+    .hint-box strong {
+      font-family: var(--font-type);
+      color: #f3d58e;
+    }
+
+    /* Mini Key Card Reference (Spymaster) */
+    .mini-key-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      max-width: 150px;
+    }
+    .mini-key-cell {
+      aspect-ratio: 1;
+      border-radius: 2px;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.55rem;
+      font-family: var(--font-type);
+    }
+    .mini-key-cell.crimson { background: var(--crimson); color: #fff; }
+    .mini-key-cell.steel { background: var(--steel); color: #fff; }
+    .mini-key-cell.bystander { background: #54504a; color: #ddd; }
+    .mini-key-cell.assassin { background: #050505; border-color: var(--assassin-border); color: #e2787c; }
+    .mini-key-cell.is-revealed { opacity: 0.35; }
+
+    /* Case Log */
+    .case-log {
+      max-height: 225px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--font-type);
+      font-size: 0.78rem;
+      padding-right: 4px;
+    }
+    .case-log::-webkit-scrollbar { width: 5px; }
+    .case-log::-webkit-scrollbar-track { background: transparent; }
+    .case-log::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+    .log-entry {
+      color: var(--text-secondary);
+      line-height: 1.42;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .log-entry:last-child { border-bottom: none; }
+    .log-entry.crimson { color: #e29194; }
+    .log-entry.steel { color: #90bde0; }
+    .log-entry.assassin { color: #f07d81; font-weight: 700; }
+    .log-entry.system { color: var(--brass); }
+
+    /* Modals & Privacy Curtain */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(7, 7, 9, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-dossier);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 28px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--parchment);
+      margin: 0;
+    }
+
+    .modal-text {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .modal-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      padding: 14px;
+      text-align: center;
+      font-family: var(--font-type);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--parchment);
+    }
+    .stat-lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .rules-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    .rules-list strong {
+      color: var(--parchment);
+    }
+
+    /* Privacy Curtain for Pass & Play (100% opaque so Key Card cannot be glimpsed) */
+    #curtainModal {
+      background: #0b0b0e;
+      backdrop-filter: none;
+    }
+    .curtain-panel {
+      text-align: center;
+      max-width: 460px;
+      align-items: center;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1060px) {
+      .game-layout {
+        grid-template-columns: 1fr;
+      }
+      .mode-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        order: 2;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        padding: 10px 14px;
+        gap: 10px;
+      }
+      .topbar-center {
+        display: none;
+      }
+      .game-layout {
+        padding: 12px;
+        gap: 14px;
+      }
+      .board-frame {
+        padding: 12px;
+      }
+      .board-grid {
+        gap: 6px;
+      }
+      .codename-card {
+        min-height: 64px;
+        padding: 5px;
+      }
+      .card-top-row, .card-bottom-row {
+        font-size: 0.56rem;
+      }
+      .card-word {
+        font-size: 0.68rem;
+      }
+      .menu-container {
+        padding: 24px 16px 40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="noir-blinds" aria-hidden="true"></div>
+  <div class="noir-rain" aria-hidden="true"></div>
+  <div class="noir-grain" aria-hidden="true"></div>
+  <div class="noir-vignette" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- TOP BAR (3 Zones) -->
+    <header class="topbar">
+      <button id="brandBtn" class="brand-wordmark" type="button" title="Return to Main Menu">CODEWORDS</button>
+
+      <div id="topbarCenter" class="topbar-center">
+        <nav class="topbar-nav-links" aria-label="Primary">
+          <button id="navRulesBtn" class="nav-text-btn" type="button">How to Play</button>
+        </nav>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="soundToggleBtn" class="btn btn-ghost btn-sm" type="button" aria-pressed="true">Sound: On</button>
+        <button id="topMenuBtn" class="btn btn-ghost btn-sm" type="button" style="display:none;">Main Menu</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: MAIN MENU -->
+    <main id="viewMenu" class="view active">
+      <div class="menu-container">
+        <section class="menu-hero">
+          <p class="menu-kicker">DOSSIER NO. 47 · WORD ESPIONAGE</p>
+          <h1 class="menu-title">Read between the lines before the shadows close in.</h1>
+          <p class="menu-subtitle">
+            Twenty-five codenames lie across the table. Give one-word clues to contact your field agents, avoid rival networks, and never cross paths with the Assassin.
+          </p>
+        </section>
+
+        <section class="mode-grid" aria-label="Game Modes">
+          <!-- MODE 1: SOLO VS AI -->
+          <article class="dossier-card">
+            <div>
+              <div class="dossier-index">01. Single Operative</div>
+              <h2 class="dossier-title">Solo vs. AI</h2>
+              <p class="dossier-desc">
+                Pair with an offline semantic AI partner against a rival syndicate. Includes tactical hints when you need a second pair of eyes.
+              </p>
+
+              <div class="setup-group">
+                <div>
+                  <span class="field-label">Your Role</span>
+                  <div class="segmented" data-group="soloRole">
+                    <button type="button" class="seg-btn active" data-val="operative">Field Operative</button>
+                    <button type="button" class="seg-btn" data-val="spymaster">Spymaster</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="field-label">Your Faction</span>
+                  <div class="segmented" data-group="soloTeam">
+                    <button type="button" class="seg-btn active crimson" data-val="crimson">◆ Crimson</button>
+                    <button type="button" class="seg-btn steel" data-val="steel">● Steel</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="field-label">Sand Timer</span>
+                  <div class="segmented cols-4" data-group="soloTimer">
+                    <button type="button" class="seg-btn" data-val="0">Off</button>
+                    <button type="button" class="seg-btn" data-val="60">60s</button>
+                    <button type="button" class="seg-btn active" data-val="90">90s</button>
+                    <button type="button" class="seg-btn" data-val="120">120s</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button id="startSoloBtn" class="btn btn-primary" type="button">Start Solo Mission</button>
+          </article>
+
+          <!-- MODE 2: 2-PLAYER CO-OP (PEERJS) -->
+          <article class="dossier-card">
+            <div>
+              <div class="dossier-index">02. Remote Peer-to-Peer</div>
+              <h2 class="dossier-title">2-Player Co-op Online</h2>
+              <p class="dossier-desc">
+                Team up remotely over PeerJS as Spymaster and Field Operative. Uncover all 9 agents together while neutralizing the simulated enemy.
+              </p>
+
+              <div class="setup-group">
+                <div>
+                  <span class="field-label">Host Role</span>
+                  <div class="segmented" data-group="coopHostRole">
+                    <button type="button" class="seg-btn active" data-val="spymaster">Spymaster</button>
+                    <button type="button" class="seg-btn" data-val="operative">Field Operative</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="field-label">Your Faction</span>
+                  <div class="segmented" data-group="coopTeam">
+                    <button type="button" class="seg-btn active crimson" data-val="crimson">◆ Crimson</button>
+                    <button type="button" class="seg-btn steel" data-val="steel">● Steel</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="field-label">Join Existing Code</span>
+                  <div style="display:flex; gap:8px;">
+                    <input id="quickJoinCodeInput" class="text-input" type="text" maxlength="8" placeholder="6-char code" autocomplete="off" />
+                    <button id="quickJoinBtn" class="btn btn-ghost" type="button">Join</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button id="openCoopHostBtn" class="btn btn-crimson" type="button">Host Co-op Room</button>
+          </article>
+
+          <!-- MODE 3: PASS & PLAY LOCAL -->
+          <article class="dossier-card">
+            <div>
+              <div class="dossier-index">03. Same Device Hotseat</div>
+              <h2 class="dossier-title">Pass &amp; Play Local</h2>
+              <p class="dossier-desc">
+                Play face-to-face on one screen with privacy handoff curtains between Spymaster and Field Operative turns.
+              </p>
+
+              <div class="setup-group">
+                <div>
+                  <span class="field-label">Match Format</span>
+                  <div class="segmented" data-group="localFormat">
+                    <button type="button" class="seg-btn active" data-val="competitive">2 Teams (Vs.)</button>
+                    <button type="button" class="seg-btn" data-val="coop">2-Player Co-op</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="field-label">Sand Timer</span>
+                  <div class="segmented cols-4" data-group="localTimer">
+                    <button type="button" class="seg-btn active" data-val="0">Off</button>
+                    <button type="button" class="seg-btn" data-val="60">60s</button>
+                    <button type="button" class="seg-btn" data-val="90">90s</button>
+                    <button type="button" class="seg-btn" data-val="120">120s</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button id="startLocalBtn" class="btn btn-steel" type="button">Start Pass &amp; Play</button>
+          </article>
+        </section>
+
+        <footer class="menu-footer-row">
+          <div class="legend-inline">
+            <span style="color:#df7b7f;">◆ Crimson Syndicate</span>
+            <span aria-hidden="true">·</span>
+            <span style="color:#84b4d8;">● Steel Division</span>
+            <span aria-hidden="true">·</span>
+            <span style="color:#a8a296;">— Innocent Bystander</span>
+            <span aria-hidden="true">·</span>
+            <span style="color:#e2787c;">✖ The Assassin</span>
+          </div>
+          <span>660+ word lexicon · Zero API keys required</span>
+        </footer>
+      </div>
+    </main>
+
+    <!-- VIEW 2: PEERJS CO-OP LOBBY -->
+    <section id="viewLobby" class="view">
+      <div class="lobby-container">
+        <div class="lobby-card">
+          <div>
+            <p class="menu-kicker" style="margin-bottom:6px;">ENCRYPTED PEER-TO-PEER CHANNEL</p>
+            <h2 id="lobbyHeading" class="modal-title">Hosting 2-Player Co-op Room</h2>
+            <p id="lobbySubtext" class="modal-text" style="margin-top:6px;">
+              Share this room code with your partner. Once connected, your mission begins automatically.
+            </p>
+          </div>
+
+          <div id="lobbyCodeSection" class="room-code-box">
+            <div>
+              <div class="field-label" style="margin-bottom:2px;">Room Code</div>
+              <div id="lobbyRoomCode" class="room-code-val">------</div>
+            </div>
+            <button id="copyRoomCodeBtn" class="btn btn-brass" type="button">Copy Code</button>
+          </div>
+
+          <div id="lobbyJoinSection" style="display:none;">
+            <label class="field-label" for="lobbyJoinInput">Enter Host Room Code</label>
+            <div style="display:flex; gap:10px;">
+              <input id="lobbyJoinInput" class="text-input" type="text" maxlength="8" placeholder="e.g. K7M9P2" autocomplete="off" />
+              <button id="lobbyConnectBtn" class="btn btn-primary" type="button">Connect</button>
+            </div>
+          </div>
+
+          <div class="peer-status-line">
+            <span id="peerStatusDot" class="live-dot connecting"></span>
+            <span id="peerStatusText">Initializing PeerJS channel...</span>
+          </div>
+
+          <div id="lobbyError" class="inline-error"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top:8px; border-top:1px solid var(--border-hairline);">
+            <button id="lobbyBackBtn" class="btn btn-ghost" type="button">Back to Menu</button>
+            <button id="lobbyRetryBtn" class="btn btn-ghost" type="button" style="display:none;">Retry Connection</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ACTIVE GAME BOARD -->
+    <section id="viewGame" class="view">
+      <div class="game-layout">
+        <!-- LEFT/MAIN: 5x5 BOARD + CLUE BAR -->
+        <div class="board-stage">
+          <div id="boardFrame" class="board-frame start-crimson">
+            <div class="edge-lamp top" aria-hidden="true"></div>
+            <div class="edge-lamp bottom" aria-hidden="true"></div>
+            <div class="edge-lamp left" aria-hidden="true"></div>
+            <div class="edge-lamp right" aria-hidden="true"></div>
+            <div id="boardGrid" class="board-grid" role="grid" aria-label="Codewords 5 by 5 board"></div>
+          </div>
+
+          <div class="clue-strip">
+            <div class="active-clue-display">
+              <span id="clueStripLabel" class="clue-label">CURRENT CLUE</span>
+              <span id="clueStripWord" class="clue-word-big">AWAITING TRANSMISSION</span>
+              <span id="clueStripNumber" class="clue-count-big"></span>
+              <span id="clueStripMeta" class="clue-submeta"></span>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <button id="hintBtn" class="btn btn-brass" type="button" style="display:none;">Hint</button>
+              <button id="endTurnBtn" class="btn btn-primary" type="button" style="display:none;">End Turn</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: DOSSIER CONTROL PANEL & LOG -->
+        <aside class="sidebar">
+          <!-- Scoreboard & Status -->
+          <div class="sidebar-section">
+            <div class="section-heading">
+              <span id="modeBadgeText">SOLO VS. AI</span>
+              <span id="yourRoleBadge">FIELD OPERATIVE</span>
+            </div>
+
+            <div class="team-score-grid">
+              <div id="meterCrimson" class="team-meter crimson">
+                <div class="team-meter-name crimson">◆ CRIMSON</div>
+                <div id="scoreCrimson" class="team-meter-count">9</div>
+                <div id="subCrimson" class="team-meter-sub">Agents left</div>
+              </div>
+              <div id="meterSteel" class="team-meter steel">
+                <div class="team-meter-name steel">● STEEL</div>
+                <div id="scoreSteel" class="team-meter-count">8</div>
+                <div id="subSteel" class="team-meter-sub">Agents left</div>
+              </div>
+            </div>
+
+            <div id="peerLiveBar" class="peer-status-line" style="display:none; margin-top:12px;">
+              <span id="gamePeerDot" class="live-dot connected"></span>
+              <span id="gamePeerText">Connected · Room ------</span>
+            </div>
+          </div>
+
+          <!-- Sand Timer (Shown if enabled) -->
+          <div id="timerSection" class="sidebar-section" style="display:none;">
+            <div class="timer-row">
+              <span class="section-heading" style="margin:0;">SAND TIMER</span>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span id="timerReadout" class="timer-readout">01:30</span>
+                <button id="timerPauseBtn" class="btn btn-ghost btn-sm" type="button">Pause</button>
+              </div>
+            </div>
+            <div class="sand-bar-track">
+              <div id="sandBarFill" class="sand-bar-fill"></div>
+            </div>
+          </div>
+
+          <!-- Turn Action Controls -->
+          <div class="sidebar-section">
+            <div class="section-heading">
+              <span id="turnHeaderLabel">ACTIVE TURN</span>
+              <span id="turnNumberLabel">ROUND 1</span>
+            </div>
+
+            <p id="turnInstruction" style="margin:0 0 12px; font-size:0.9rem; color:var(--text-primary);"></p>
+
+            <!-- Spymaster Clue Input Form -->
+            <form id="clueForm" class="clue-form" style="display:none;" novalidate>
+              <div class="clue-input-row">
+                <input id="clueWordInput" class="text-input" type="text" maxlength="24" placeholder="One-word clue" autocomplete="off" spellcheck="false" />
+                <select id="clueNumSelect" class="select-input" aria-label="Number of linked cards">
+                  <option value="1">1</option>
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                </select>
+              </div>
+              <div id="clueErrorBox" class="inline-error" role="alert"></div>
+              <button id="submitClueBtn" class="btn btn-primary" type="submit">Transmit Clue</button>
+            </form>
+
+            <!-- Tactical Hint Display (Solo vs AI Only) -->
+            <div id="hintOutputBox" class="hint-box" aria-live="polite"></div>
+
+            <!-- Spymaster Mini Key Card Toggle -->
+            <div id="miniKeyWrapper" style="display:none; margin-top:14px; padding-top:12px; border-top:1px solid var(--border-hairline);">
+              <div class="section-heading" style="margin-bottom:8px;">
+                <span>KEY CARD REFERENCE</span>
+                <button id="toggleSpyOverlayBtn" class="nav-text-btn" type="button" style="font-size:0.78rem;">Hide Board Tint</button>
+              </div>
+              <div id="miniKeyGrid" class="mini-key-grid" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Case Log -->
+          <div class="sidebar-section" style="flex:1;">
+            <div class="section-heading">
+              <span>CASE LOG</span>
+              <button id="newMissionBtn" class="nav-text-btn" type="button" style="font-size:0.78rem;">New Mission</button>
+            </div>
+            <div id="caseLog" class="case-log" aria-live="polite"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: RULES / FIELD MANUAL -->
+  <div id="rulesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="modal-panel">
+      <h2 id="rulesTitle" class="modal-title">Field Manual — Rules of Codewords</h2>
+      <ul class="rules-list">
+        <li><strong>The 5×5 Grid:</strong> 25 codenames hide 9 agents for the starting faction (marked by lit board lamps), 8 agents for the rival faction, 7 innocent bystanders, and 1 deadly Assassin.</li>
+        <li><strong>Spymaster Clues:</strong> Give a single English word and a number (1–9) linking that many of your team's unrevealed codenames. Clues cannot match, contain, be contained by, or share a root word with any unrevealed codename on the board.</li>
+        <li><strong>Field Operative Guesses:</strong> After a clue <em>[WORD : N]</em>, you must make at least 1 guess. Correct contacts let you keep guessing up to <strong>N + 1</strong> total guesses, or end your turn early.</li>
+        <li><strong>Turn-Ending Contacts:</strong> Contacting a Bystander (—) or Rival Agent ends your turn immediately. Contacting the Assassin (✖) loses the mission on the spot.</li>
+        <li><strong>2-Player Co-op Mode:</strong> Work together on the starting team (9 agents) against a simulated enemy (8 agents). After each of your turns, the Spymaster chooses 1 unrevealed enemy codename to cover up. Find all 9 agents before all 8 enemy agents are covered!</li>
+      </ul>
+      <div class="modal-actions">
+        <button id="closeRulesBtn" class="btn btn-primary" type="button">Close Manual</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PASS & PLAY PRIVACY CURTAIN -->
+  <div id="curtainModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="curtainTitle">
+    <div class="modal-panel curtain-panel">
+      <p id="curtainKicker" class="menu-kicker" style="margin:0;">EYES ONLY · PRIVACY HANDOFF</p>
+      <h2 id="curtainTitle" class="modal-title">Pass Device to Spymaster</h2>
+      <p id="curtainDesc" class="modal-text">
+        Ensure the Field Operative cannot see the screen before revealing the secret Key Card.
+      </p>
+      <button id="curtainConfirmBtn" class="btn btn-primary" type="button" style="min-width:210px;">I Am Ready — Reveal</button>
+    </div>
+  </div>
+
+  <!-- MODAL: GAME OVER DOSSIER -->
+  <div id="gameOverModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+    <div class="modal-panel">
+      <p id="gameOverKicker" class="menu-kicker" style="margin:0;">MISSION CLOSED</p>
+      <h2 id="gameOverTitle" class="modal-title">Crimson Syndicate Prevails</h2>
+      <p id="gameOverDesc" class="modal-text"></p>
+
+      <div class="modal-stats">
+        <div>
+          <div id="statCrimson" class="stat-num">9/9</div>
+          <div class="stat-lbl">Crimson Found</div>
+        </div>
+        <div>
+          <div id="statSteel" class="stat-num">5/8</div>
+          <div class="stat-lbl">Steel Found</div>
+        </div>
+        <div>
+          <div id="statTurns" class="stat-num">4</div>
+          <div class="stat-lbl">Turns Taken</div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="inspectBoardBtn" class="btn btn-ghost" type="button">Inspect Board</button>
+        <button id="gameOverMenuBtn" class="btn btn-ghost" type="button">Main Menu</button>
+        <button id="swapPlayAgainBtn" class="btn btn-brass" type="button" style="display:none;">Swap Roles &amp; Replay</button>
+        <button id="playAgainBtn" class="btn btn-primary" type="button">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* =========================================================================
+       1. SYNTHESIZED FILM NOIR WEB AUDIO ENGINE (No external audio files)
+       ========================================================================= */
+    class NoirAudio {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+        try {
+          const saved = localStorage.getItem('codewords_sound');
+          if (saved === 'off') this.enabled = false;
+        } catch (_) {}
+      }
+
+      unlock() {
+        if (!this.enabled) return null;
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          this.ctx = new AC();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      }
+
+      toggle() {
+        this.enabled = !this.enabled;
+        try {
+          localStorage.setItem('codewords_sound', this.enabled ? 'on' : 'off');
+        } catch (_) {}
+        if (this.enabled) {
+          this.unlock();
+          this.playTypeClack();
+        }
+        return this.enabled;
+      }
+
+      _noiseBuffer(ctx, duration) {
+        const len = Math.floor(ctx.sampleRate * duration);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
+        }
+        return buf;
+      }
+
+      playTypeClack() {
+        const ctx = this.unlock();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const src = ctx.createBufferSource();
+        src.buffer = this._noiseBuffer(ctx, 0.035);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1750 + Math.random() * 450;
+        filter.Q.value = 2.2;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+        src.connect(filter).connect(gain).connect(ctx.destination);
+        src.start(now);
+      }
+
+      playTypeReturn() {
+        const ctx = this.unlock();
+        if (!ctx) return;
+        this.playTypeClack();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(2180, now + 0.02);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.075, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.42);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now + 0.02);
+        osc.stop(now + 0.45);
+      }
+
+      playCardFlip() {
+        const ctx = this.unlock();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        // Paper snap
+        const src = ctx.createBufferSource();
+        src.buffer = this._noiseBuffer(ctx, 0.07);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 1100;
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.13, now);
+        ng.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+        src.connect(filter).connect(ng).connect(ctx.destination);
+        src.start(now);
+
+        // Rubber stamp thud
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(145, now);
+        osc.frequency.exponentialRampToValueAtTime(52, now + 0.11);
+        g.gain.setValueAtTime(0.18, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(g).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      }
+
+      playCorrectGuess() {
+        const ctx = this.unlock();
+        if (!ctx) return;
+        const now = ctx.currentTime + 0.06;
+        // Muted noir jazz minor-9th chime (D4, F4, A4, E5)
+        const notes = [293.66, 349.23, 440.0, 659.25];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = idx === 3 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.045);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1250, now);
+          g.gain.setValueAtTime(0.0001, now + idx * 0.045);
+          g.gain.linearRampToValueAtTime(0.065, now + idx * 0.045 + 0.025);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.045 + 0.55);
+          osc.connect(filter).connect(g).connect(ctx.destination);
+          osc.start(now + idx * 0.045);
+          osc.stop(now + idx * 0.045 + 0.58);
+        });
+      }
+
+      playBystander() {
+        const ctx = this.unlock();
+        if (!ctx) return;
+        const now = ctx.currentTime + 0.05;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(118, now);
+        osc.frequency.exponentialRampToValueAtTime(68, now + 0.24);
+        g.gain.setValueAtTime(0.16, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        osc.connect(g).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      }
+
+      playEnemyAgent() {
+        const ctx = this.unlock();
+        if (!ctx) return;
+        const now = ctx.currentTime + 0.06;
+        // Tense descending minor 2nd horn sting
+        [311.13, 293.66].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now + i * 0.13);
+          filter.type = 'lowpass';
+          filter.frequency.value = 680;
+          g.gain.setValueAtTime(0.001, now + i * 0.13);
+          g.gain.linearRampToValueAtTime(0.07, now + i * 0.13 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.13 + 0.34);
+          osc.connect(filter).connect(g).connect(ctx.destination);
+          osc.start(now + i * 0.13);
+          osc.stop(now + i * 0.13 + 0.36);
+        });
+      }
+
+      playAssassin() {
+        const ctx = this.unlock();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        // Dramatic noir minor/tritone brass swell + sub boom
+        const chord = [65.41, 130.81, 155.56, 185.0, 246.94];
+        chord.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = i === 0 ? 'sine' : 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.96, now + 1.4);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(920, now);
+          filter.frequency.exponentialRampToValueAtTime(220, now + 1.35);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(i === 0 ? 0.22 : 0.065, now + 0.06);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 1.45);
+          osc.connect(filter).connect(g).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 1.5);
+        });
+      }
+
+      playVictory() {
+        const ctx = this.unlock();
+        if (!ctx) return;
+        const now = ctx.currentTime + 0.05;
+        const chord = [261.63, 329.63, 392.0, 493.88, 587.33];
+        chord.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.07);
+          filter.type = 'lowpass';
+          filter.frequency.value = 1400;
+          g.gain.setValueAtTime(0.001, now + i * 0.07);
+          g.gain.linearRampToValueAtTime(0.07, now + i * 0.07 + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.07 + 0.9);
+          osc.connect(filter).connect(g).connect(ctx.destination);
+          osc.start(now + i * 0.07);
+          osc.stop(now + i * 0.07 + 0.95);
+        });
+      }
+
+      playTimerTick(urgent) {
+        const ctx = this.unlock();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(urgent ? 1320 : 940, now);
+        g.gain.setValueAtTime(urgent ? 0.065 : 0.04, now);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + 0.045);
+        osc.connect(g).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      }
+
+      playTimerExpire() {
+        const ctx = this.unlock();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [0, 0.16].forEach((offset) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(880, now + offset);
+          g.gain.setValueAtTime(0.08, now + offset);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + offset + 0.25);
+          osc.connect(g).connect(ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.27);
+        });
+      }
+
+      playHint() {
+        const ctx = this.unlock();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [523.25, 659.25].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.09);
+          g.gain.setValueAtTime(0.055, now + i * 0.09);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.09 + 0.18);
+          osc.connect(g).connect(ctx.destination);
+          osc.start(now + i * 0.09);
+          osc.stop(now + i * 0.09 + 0.2);
+        });
+      }
+    }
+
+    const audio = new NoirAudio();
+
+    /* =========================================================================
+       2. 360-WORD LEXICON & SEMANTIC ASSOCIATION GRAPH (Zero API Keys)
+       Each word maps to ordered semantic concepts (first tag highest weight).
+       ========================================================================= */
+    const WORD_LEXICON = {
+      // Espionage, Crime & Noir
+      AGENT: ['SPY', 'SECRET', 'CRIME', 'GOV'],
+      ALIBI: ['CRIME', 'LAW', 'SECRET', 'NOIR'],
+      AMBUSH: ['WAR', 'TRAP', 'SECRET', 'CRIME'],
+      BADGE: ['LAW', 'CRIME', 'METAL', 'GOV'],
+      BANDIT: ['CRIME', 'WESTERN', 'MONEY', 'WEAPON'],
+      BANK: ['MONEY', 'CITY', 'RIVER', 'CRIME'],
+      BLACKMAIL: ['CRIME', 'SECRET', 'MONEY', 'NOIR'],
+      BOMB: ['WAR', 'FIRE', 'WEAPON', 'EXPLODE'],
+      BOUNTY: ['MONEY', 'WESTERN', 'CRIME', 'PIRATE'],
+      BRIBE: ['CRIME', 'MONEY', 'GOV', 'SECRET'],
+      BUG: ['INSECT', 'SPY', 'TECH', 'SMALL'],
+      BULLET: ['WEAPON', 'WAR', 'METAL', 'SPEED'],
+      BUNK: ['SLEEP', 'WAR', 'HOUSE', 'SECRET'],
+      CAGE: ['TRAP', 'CRIME', 'ANIMAL', 'METAL'],
+      CASE: ['CRIME', 'LAW', 'TRAVEL', 'NOIR'],
+      CELL: ['CRIME', 'SCIENCE', 'TECH', 'TRAP'],
+      CIPHER: ['SECRET', 'SPY', 'WRITING', 'MATH'],
+      CLUE: ['CRIME', 'NOIR', 'SECRET', 'GAME'],
+      CODE: ['SECRET', 'SPY', 'TECH', 'LAW'],
+      CONTRABAND: ['CRIME', 'SECRET', 'TRAVEL', 'PIRATE'],
+      COVER: ['SPY', 'SECRET', 'WRITING', 'CLOTHING'],
+      CROOK: ['CRIME', 'MONEY', 'NOIR', 'LAW'],
+      DAGGER: ['WEAPON', 'SHARP', 'CRIME', 'ANCIENT'],
+      DECOY: ['TRAP', 'SPY', 'BIRD', 'SECRET'],
+      DOSSIER: ['SPY', 'PAPER', 'SECRET', 'NOIR'],
+      EVIDENCE: ['CRIME', 'LAW', 'NOIR', 'SCIENCE'],
+      FEDORA: ['CLOTHING', 'NOIR', 'CRIME', 'HEAD'],
+      FORGERY: ['CRIME', 'ART', 'MONEY', 'WRITING'],
+      FUGITIVE: ['CRIME', 'LAW', 'SPEED', 'NOIR'],
+      GANGSTER: ['CRIME', 'NOIR', 'WEAPON', 'CITY'],
+      HEIST: ['CRIME', 'MONEY', 'SECRET', 'NOIR'],
+      HIDE: ['SECRET', 'TRAP', 'ANIMAL', 'CLOTHING'],
+      HOSTAGE: ['CRIME', 'WAR', 'TRAP', 'FEAR'],
+      INFORMANT: ['SPY', 'CRIME', 'SECRET', 'NOIR'],
+      JAIL: ['CRIME', 'LAW', 'TRAP', 'CITY'],
+      JUDGE: ['LAW', 'CRIME', 'GOV', 'PEOPLE'],
+      KEY: ['METAL', 'SECRET', 'HOUSE', 'MUSIC'],
+      LAWYER: ['LAW', 'CRIME', 'PEOPLE', 'MONEY'],
+      LOCK: ['METAL', 'HOUSE', 'SECRET', 'HAIR'],
+      MASK: ['SECRET', 'STAGE', 'FACE', 'CRIME'],
+      MOLE: ['SPY', 'ANIMAL', 'SECRET', 'EARTH'],
+      MOTIVE: ['CRIME', 'NOIR', 'LAW', 'MIND'],
+      PASSPORT: ['TRAVEL', 'PAPER', 'SPY', 'GOV'],
+      PISTOL: ['WEAPON', 'CRIME', 'NOIR', 'METAL'],
+      POISON: ['DEATH', 'CRIME', 'SCIENCE', 'MAGIC'],
+      RANSOM: ['CRIME', 'MONEY', 'NOIR', 'SECRET'],
+      SAFE: ['MONEY', 'METAL', 'SECRET', 'HOUSE'],
+      SHADOW: ['DARK', 'NOIR', 'LIGHT', 'SPY'],
+      SILENCER: ['WEAPON', 'SPY', 'SOUND', 'CRIME'],
+      SMUGGLER: ['CRIME', 'OCEAN', 'PIRATE', 'SECRET'],
+      SNIPER: ['WAR', 'WEAPON', 'SPY', 'SIGHT'],
+      SPY: ['SPY', 'SECRET', 'NOIR', 'WAR'],
+      SUSPECT: ['CRIME', 'NOIR', 'LAW', 'PEOPLE'],
+      SYNDICATE: ['CRIME', 'NOIR', 'MONEY', 'SECRET'],
+      TARGET: ['WAR', 'WEAPON', 'SPORT', 'ROUND'],
+      THIEF: ['CRIME', 'MONEY', 'DARK', 'PEOPLE'],
+      TRENCH: ['WAR', 'CLOTHING', 'NOIR', 'EARTH'],
+      VAULT: ['MONEY', 'METAL', 'SPORT', 'SECRET'],
+      VERDICT: ['LAW', 'CRIME', 'PEOPLE', 'WRITING'],
+      WITNESS: ['LAW', 'CRIME', 'SIGHT', 'PEOPLE'],
+
+      // Ocean, Maritime & Water
+      ANCHOR: ['OCEAN', 'METAL', 'HEAVY', 'VEHICLE'],
+      BAY: ['OCEAN', 'BEACH', 'NATURE', 'WATER'],
+      BEACH: ['BEACH', 'OCEAN', 'SUMMER', 'SAND'],
+      BOAT: ['OCEAN', 'VEHICLE', 'WOOD', 'TRAVEL'],
+      BUOY: ['OCEAN', 'WATER', 'LIGHT', 'SOUND'],
+      CANAL: ['WATER', 'RIVER', 'CITY', 'TRAVEL'],
+      CAPTAIN: ['OCEAN', 'PIRATE', 'WAR', 'PEOPLE'],
+      CORAL: ['OCEAN', 'NATURE', 'COLOR', 'ANIMAL'],
+      CRAB: ['OCEAN', 'ANIMAL', 'FOOD', 'BEACH'],
+      CREW: ['OCEAN', 'FLIGHT', 'PEOPLE', 'WORK'],
+      CRUISE: ['OCEAN', 'TRAVEL', 'VEHICLE', 'SUMMER'],
+      CURRENT: ['WATER', 'OCEAN', 'POWER', 'TIME'],
+      DECK: ['OCEAN', 'GAME', 'WOOD', 'HOUSE'],
+      DEEP: ['OCEAN', 'DARK', 'SPACE', 'WATER'],
+      DOCK: ['OCEAN', 'WOOD', 'CITY', 'VEHICLE'],
+      DOLPHIN: ['OCEAN', 'ANIMAL', 'WATER', 'SMART'],
+      FERRY: ['OCEAN', 'VEHICLE', 'TRAVEL', 'RIVER'],
+      FLOOD: ['WATER', 'WEATHER', 'STORM', 'NATURE'],
+      HARBOR: ['OCEAN', 'CITY', 'VEHICLE', 'WATER'],
+      ISLAND: ['OCEAN', 'BEACH', 'NATURE', 'TRAVEL'],
+      KRAKEN: ['OCEAN', 'MYTH', 'ANIMAL', 'FEAR'],
+      LIGHTHOUSE: ['OCEAN', 'LIGHT', 'TALL', 'BUILDING'],
+      LOBSTER: ['OCEAN', 'ANIMAL', 'FOOD', 'RED'],
+      MERMAID: ['OCEAN', 'MYTH', 'MAGIC', 'WATER'],
+      NAVY: ['OCEAN', 'WAR', 'COLOR', 'GOV'],
+      OCTOPUS: ['OCEAN', 'ANIMAL', 'WATER', 'DARK'],
+      PEARL: ['OCEAN', 'GOLD', 'ROUND', 'WHITE'],
+      PIER: ['OCEAN', 'BEACH', 'WOOD', 'CITY'],
+      PIRATE: ['PIRATE', 'OCEAN', 'CRIME', 'GOLD'],
+      PORT: ['OCEAN', 'DRINK', 'CITY', 'TRAVEL'],
+      REEF: ['OCEAN', 'STONE', 'NATURE', 'BEACH'],
+      SAIL: ['OCEAN', 'WEATHER', 'VEHICLE', 'TRAVEL'],
+      SEAL: ['OCEAN', 'ANIMAL', 'SECRET', 'STAMP'],
+      SHARK: ['OCEAN', 'ANIMAL', 'SHARP', 'FEAR'],
+      SHIP: ['OCEAN', 'VEHICLE', 'TRAVEL', 'SPACE'],
+      SHORE: ['BEACH', 'OCEAN', 'WATER', 'NATURE'],
+      SINK: ['WATER', 'OCEAN', 'KITCHEN', 'HEAVY'],
+      SUB: ['OCEAN', 'WAR', 'FOOD', 'VEHICLE'],
+      SURF: ['OCEAN', 'BEACH', 'SPORT', 'SUMMER'],
+      TIDE: ['OCEAN', 'WATER', 'MOON', 'TIME'],
+      WAVE: ['OCEAN', 'WATER', 'HAND', 'SOUND'],
+      WHALE: ['OCEAN', 'ANIMAL', 'HEAVY', 'WATER'],
+
+      // Royalty, Myth, History & Fantasy
+      ANGEL: ['CHURCH', 'MYTH', 'FLIGHT', 'LIGHT'],
+      ARMOR: ['WAR', 'METAL', 'ANCIENT', 'CLOTHING'],
+      ARROW: ['WEAPON', 'SHARP', 'ANCIENT', 'SPORT'],
+      ATLAS: ['MYTH', 'TRAVEL', 'WRITING', 'EARTH'],
+      CASTLE: ['ROYAL', 'BUILDING', 'ANCIENT', 'STONE'],
+      CENTAUR: ['MYTH', 'ANIMAL', 'ANCIENT', 'WEAPON'],
+      CROWN: ['ROYAL', 'GOLD', 'HEAD', 'POWER'],
+      CURSE: ['MAGIC', 'MYTH', 'FEAR', 'DARK'],
+      DEMON: ['MYTH', 'DARK', 'FIRE', 'FEAR'],
+      DRAGON: ['MYTH', 'FIRE', 'FLIGHT', 'ANIMAL'],
+      DUCHESS: ['ROYAL', 'PEOPLE', 'EUROPE', 'RICH'],
+      DWARF: ['MYTH', 'SMALL', 'ANCIENT', 'EARTH'],
+      ELF: ['MYTH', 'MAGIC', 'WINTER', 'FOREST'],
+      EMPIRE: ['ROYAL', 'ANCIENT', 'WAR', 'GOV'],
+      FAIRY: ['MYTH', 'MAGIC', 'FLIGHT', 'SMALL'],
+      FOSSIL: ['ANCIENT', 'STONE', 'SCIENCE', 'EARTH'],
+      GHOST: ['DEATH', 'MYTH', 'FEAR', 'WHITE'],
+      GIANT: ['MYTH', 'TALL', 'HEAVY', 'SPACE'],
+      GOBLIN: ['MYTH', 'MAGIC', 'DARK', 'GOLD'],
+      GRAIL: ['MYTH', 'ROYAL', 'CHURCH', 'GOLD'],
+      GRIFFIN: ['MYTH', 'BIRD', 'ANIMAL', 'ROYAL'],
+      HERO: ['MYTH', 'FILM', 'PEOPLE', 'WAR'],
+      KING: ['ROYAL', 'GAME', 'PEOPLE', 'POWER'],
+      KNIGHT: ['ROYAL', 'WAR', 'GAME', 'ANCIENT'],
+      LEGEND: ['MYTH', 'ANCIENT', 'WRITING', 'TRAVEL'],
+      MUMMY: ['ANCIENT', 'AFRICA', 'DEATH', 'FEAR'],
+      ORACLE: ['MYTH', 'ANCIENT', 'MAGIC', 'MIND'],
+      PALACE: ['ROYAL', 'BUILDING', 'GOLD', 'HOUSE'],
+      PHARAOH: ['ANCIENT', 'ROYAL', 'AFRICA', 'GOLD'],
+      PHOENIX: ['MYTH', 'FIRE', 'BIRD', 'MAGIC'],
+      PRINCE: ['ROYAL', 'PEOPLE', 'GOLD', 'MYTH'],
+      PYRAMID: ['ANCIENT', 'AFRICA', 'DESERT', 'SHAPE'],
+      QUEEN: ['ROYAL', 'GAME', 'PEOPLE', 'INSECT'],
+      RELIC: ['ANCIENT', 'CHURCH', 'GOLD', 'MYTH'],
+      SCEPTER: ['ROYAL', 'GOLD', 'POWER', 'MAGIC'],
+      SCROLL: ['ANCIENT', 'PAPER', 'WRITING', 'MAGIC'],
+      SHIELD: ['WAR', 'METAL', 'LAW', 'ANCIENT'],
+      SPHINX: ['ANCIENT', 'AFRICA', 'MYTH', 'STONE'],
+      SWORD: ['WEAPON', 'SHARP', 'ANCIENT', 'METAL'],
+      TEMPLE: ['CHURCH', 'ANCIENT', 'BUILDING', 'HEAD'],
+      THRONE: ['ROYAL', 'HOUSE', 'POWER', 'GOLD'],
+      TITAN: ['MYTH', 'TALL', 'SPACE', 'ANCIENT'],
+      UNICORN: ['MYTH', 'MAGIC', 'ANIMAL', 'WHITE'],
+      VAMPIRE: ['MYTH', 'DARK', 'DEATH', 'FEAR'],
+      WITCH: ['MAGIC', 'MYTH', 'DARK', 'AUTUMN'],
+      WIZARD: ['MAGIC', 'MYTH', 'MIND', 'ANCIENT'],
+
+      // Space, Science & Tech
+      ALIEN: ['SPACE', 'FILM', 'MYTH', 'SCIENCE'],
+      ASTEROID: ['SPACE', 'STONE', 'SPEED', 'DARK'],
+      ATOM: ['SCIENCE', 'SMALL', 'POWER', 'PHYSICS'],
+      BATTERY: ['POWER', 'TECH', 'METAL', 'SPORT'],
+      BEAKER: ['SCIENCE', 'GLASS', 'KITCHEN', 'WATER'],
+      CIRCUIT: ['TECH', 'POWER', 'SPORT', 'ROUND'],
+      COMET: ['SPACE', 'ICE', 'LIGHT', 'SPEED'],
+      COMPASS: ['TRAVEL', 'SCIENCE', 'METAL', 'OCEAN'],
+      CRATER: ['SPACE', 'MOON', 'STONE', 'EARTH'],
+      ECLIPSE: ['SPACE', 'DARK', 'MOON', 'LIGHT'],
+      ENGINE: ['MACHINE', 'VEHICLE', 'POWER', 'METAL'],
+      GALAXY: ['SPACE', 'DARK', 'LIGHT', 'SWEET'],
+      GEAR: ['MACHINE', 'METAL', 'ROUND', 'VEHICLE'],
+      GRAVITY: ['SPACE', 'SCIENCE', 'HEAVY', 'EARTH'],
+      LASER: ['TECH', 'LIGHT', 'SCIENCE', 'WEAPON'],
+      LENS: ['GLASS', 'SIGHT', 'SCIENCE', 'FILM'],
+      MAGNET: ['SCIENCE', 'METAL', 'POWER', 'TOOL'],
+      MARS: ['SPACE', 'RED', 'SWEET', 'MYTH'],
+      MERCURY: ['SPACE', 'METAL', 'SCIENCE', 'WEATHER'],
+      METEOR: ['SPACE', 'FIRE', 'STONE', 'SPEED'],
+      MICROSCOPE: ['SCIENCE', 'SIGHT', 'SMALL', 'GLASS'],
+      MOON: ['SPACE', 'MOON', 'DARK', 'ROUND'],
+      NEBULA: ['SPACE', 'COLOR', 'LIGHT', 'DARK'],
+      ORBIT: ['SPACE', 'ROUND', 'SPEED', 'SCIENCE'],
+      PLANET: ['SPACE', 'ROUND', 'EARTH', 'SCIENCE'],
+      PRISM: ['LIGHT', 'GLASS', 'COLOR', 'SCIENCE'],
+      RADAR: ['TECH', 'FLIGHT', 'SPY', 'SOUND'],
+      RADIO: ['TECH', 'SOUND', 'MUSIC', 'NOIR'],
+      ROBOT: ['TECH', 'MACHINE', 'METAL', 'FILM'],
+      ROCKET: ['SPACE', 'FLIGHT', 'FIRE', 'SPEED'],
+      SATELLITE: ['SPACE', 'TECH', 'SPY', 'ROUND'],
+      SATURN: ['SPACE', 'RING', 'ROUND', 'MYTH'],
+      SIGNAL: ['TECH', 'SPY', 'LIGHT', 'SOUND'],
+      SOLAR: ['SPACE', 'LIGHT', 'HOT', 'POWER'],
+      STAR: ['SPACE', 'LIGHT', 'FILM', 'SHAPE'],
+      TELESCOPE: ['SPACE', 'SIGHT', 'SCIENCE', 'GLASS'],
+      VACCINE: ['MEDICINE', 'SCIENCE', 'SHARP', 'BODY'],
+      VIRUS: ['MEDICINE', 'TECH', 'SMALL', 'SCIENCE'],
+      WIRE: ['METAL', 'TECH', 'POWER', 'ROPE'],
+
+      // Nature, Animals & Weather
+      ANT: ['INSECT', 'SMALL', 'NATURE', 'WORK'],
+      AUTUMN: ['AUTUMN', 'NATURE', 'WEATHER', 'PLANT'],
+      AVALANCHE: ['ICE', 'MOUNTAIN', 'WEATHER', 'HEAVY'],
+      BAT: ['ANIMAL', 'DARK', 'SPORT', 'FLIGHT'],
+      BEAR: ['ANIMAL', 'FOREST', 'HEAVY', 'WINTER'],
+      BEE: ['INSECT', 'SWEET', 'FLIGHT', 'SHARP'],
+      BLIZZARD: ['ICE', 'WINTER', 'STORM', 'WEATHER'],
+      CACTUS: ['DESERT', 'PLANT', 'SHARP', 'HOT'],
+      CAMEL: ['DESERT', 'ANIMAL', 'AFRICA', 'TRAVEL'],
+      CANYON: ['DESERT', 'MOUNTAIN', 'EARTH', 'RIVER'],
+      CAVE: ['DARK', 'STONE', 'MOUNTAIN', 'ANIMAL'],
+      CLOUD: ['WEATHER', 'FLIGHT', 'WHITE', 'TECH'],
+      COBRA: ['ANIMAL', 'ASIA', 'POISON', 'FEAR'],
+      CROW: ['BIRD', 'DARK', 'SOUND', 'AUTUMN'],
+      DEER: ['ANIMAL', 'FOREST', 'NATURE', 'SPEED'],
+      DESERT: ['DESERT', 'HOT', 'SAND', 'NATURE'],
+      EAGLE: ['BIRD', 'FLIGHT', 'AMERICA', 'SIGHT'],
+      EARTHQUAKE: ['EARTH', 'STORM', 'HEAVY', 'FEAR'],
+      ELEPHANT: ['ANIMAL', 'AFRICA', 'HEAVY', 'CIRCUS'],
+      FALCON: ['BIRD', 'FLIGHT', 'SPEED', 'ROYAL'],
+      FEATHER: ['BIRD', 'SOFT', 'FLIGHT', 'WRITING'],
+      FLAME: ['FIRE', 'HOT', 'LIGHT', 'RED'],
+      FOG: ['WEATHER', 'NOIR', 'WHITE', 'WATER'],
+      FOREST: ['FOREST', 'PLANT', 'WOOD', 'NATURE'],
+      FOX: ['ANIMAL', 'FOREST', 'SMART', 'RED'],
+      FROST: ['ICE', 'WINTER', 'COLD', 'WHITE'],
+      GLACIER: ['ICE', 'MOUNTAIN', 'COLD', 'WATER'],
+      HAWK: ['BIRD', 'FLIGHT', 'SIGHT', 'SHARP'],
+      HORSE: ['ANIMAL', 'FARM', 'WESTERN', 'SPEED'],
+      HURRICANE: ['STORM', 'WEATHER', 'OCEAN', 'POWER'],
+      IVY: ['PLANT', 'SCHOOL', 'NATURE', 'BUILDING'],
+      JAGUAR: ['ANIMAL', 'SPEED', 'VEHICLE', 'FOREST'],
+      JUNGLE: ['FOREST', 'NATURE', 'ANIMAL', 'HOT'],
+      KANGAROO: ['ANIMAL', 'NATURE', 'SPEED', 'SPORT'],
+      LEAF: ['PLANT', 'FOREST', 'AUTUMN', 'PAPER'],
+      LIGHTNING: ['STORM', 'LIGHT', 'POWER', 'SPEED'],
+      LION: ['ANIMAL', 'AFRICA', 'ROYAL', 'CIRCUS'],
+      LOTUS: ['PLANT', 'ASIA', 'WATER', 'COLOR'],
+      MAMMOTH: ['ANCIENT', 'ICE', 'ANIMAL', 'HEAVY'],
+      MONKEY: ['ANIMAL', 'FOREST', 'SMART', 'CIRCUS'],
+      MOSS: ['PLANT', 'FOREST', 'STONE', 'SOFT'],
+      MOUNTAIN: ['MOUNTAIN', 'TALL', 'STONE', 'NATURE'],
+      OASIS: ['DESERT', 'WATER', 'PLANT', 'AFRICA'],
+      ORCHID: ['PLANT', 'COLOR', 'NATURE', 'ART'],
+      OWL: ['BIRD', 'DARK', 'SMART', 'FOREST'],
+      PALM: ['PLANT', 'BEACH', 'HAND', 'SUMMER'],
+      PANDA: ['ANIMAL', 'ASIA', 'WHITE', 'FOREST'],
+      PANTHER: ['ANIMAL', 'DARK', 'FOREST', 'SPEED'],
+      PEACOCK: ['BIRD', 'COLOR', 'ROYAL', 'NATURE'],
+      PENGUIN: ['BIRD', 'ICE', 'WINTER', 'COLD'],
+      PETAL: ['PLANT', 'SPRING', 'SOFT', 'COLOR'],
+      PINE: ['PLANT', 'FOREST', 'WOOD', 'WINTER'],
+      RAIN: ['WEATHER', 'WATER', 'NOIR', 'STORM'],
+      RAINBOW: ['WEATHER', 'COLOR', 'LIGHT', 'SPRING'],
+      RAVEN: ['BIRD', 'DARK', 'WRITING', 'NOIR'],
+      RHINO: ['ANIMAL', 'AFRICA', 'HEAVY', 'SHARP'],
+      RIVER: ['RIVER', 'WATER', 'NATURE', 'TRAVEL'],
+      ROSE: ['PLANT', 'LOVE', 'RED', 'SHARP'],
+      SCORPION: ['INSECT', 'DESERT', 'POISON', 'SHARP'],
+      SNOW: ['ICE', 'WINTER', 'COLD', 'WHITE'],
+      SPIDER: ['INSECT', 'TRAP', 'DARK', 'FEAR'],
+      SPRING: ['SPRING', 'WATER', 'METAL', 'NATURE'],
+      SQUIRREL: ['ANIMAL', 'FOREST', 'AUTUMN', 'SMALL'],
+      STORM: ['STORM', 'WEATHER', 'DARK', 'POWER'],
+      SUMMIT: ['MOUNTAIN', 'TALL', 'GOV', 'ICE'],
+      SWAN: ['BIRD', 'WATER', 'WHITE', 'LOVE'],
+      THORN: ['PLANT', 'SHARP', 'NATURE', 'RED'],
+      THUNDER: ['STORM', 'SOUND', 'WEATHER', 'POWER'],
+      TIGER: ['ANIMAL', 'ASIA', 'FOREST', 'SHARP'],
+      TORNADO: ['STORM', 'WEATHER', 'SPEED', 'FARM'],
+      VOLCANO: ['FIRE', 'MOUNTAIN', 'HOT', 'STONE'],
+      WILLOW: ['PLANT', 'RIVER', 'WOOD', 'NATURE'],
+      WOLF: ['ANIMAL', 'FOREST', 'DARK', 'MOON'],
+
+      // Arts, Stage, Film, Music & Writing
+      ACTOR: ['FILM', 'STAGE', 'PEOPLE', 'ART'],
+      ANTHEM: ['MUSIC', 'GOV', 'SOUND', 'SPORT'],
+      BALLAD: ['MUSIC', 'WRITING', 'LOVE', 'STAGE'],
+      BALLET: ['DANCE', 'STAGE', 'ART', 'MUSIC'],
+      BANJO: ['MUSIC', 'WESTERN', 'WOOD', 'SOUND'],
+      BRUSH: ['ART', 'HAIR', 'TOOL', 'WOOD'],
+      CAMERA: ['FILM', 'SIGHT', 'TECH', 'NOIR'],
+      CANVAS: ['ART', 'CLOTHING', 'OCEAN', 'SPORT'],
+      CELLO: ['MUSIC', 'WOOD', 'SOUND', 'STAGE'],
+      CHORUS: ['MUSIC', 'SOUND', 'STAGE', 'PEOPLE'],
+      CINEMA: ['FILM', 'BUILDING', 'DARK', 'NOIR'],
+      CIRCUS: ['CIRCUS', 'STAGE', 'ANIMAL', 'COLOR'],
+      COMIC: ['WRITING', 'ART', 'FILM', 'PAPER'],
+      CONCERT: ['MUSIC', 'STAGE', 'SOUND', 'CITY'],
+      CRITIC: ['FILM', 'ART', 'WRITING', 'PEOPLE'],
+      CURTAIN: ['STAGE', 'HOUSE', 'CLOTHING', 'SECRET'],
+      DIRECTOR: ['FILM', 'STAGE', 'PEOPLE', 'ART'],
+      DRAMA: ['STAGE', 'FILM', 'NOIR', 'WRITING'],
+      DRUM: ['MUSIC', 'SOUND', 'ROUND', 'WAR'],
+      ENCORE: ['STAGE', 'MUSIC', 'SOUND', 'PEOPLE'],
+      FLUTE: ['MUSIC', 'SOUND', 'GLASS', 'DRINK'],
+      GALLERY: ['ART', 'BUILDING', 'SIGHT', 'CITY'],
+      GUITAR: ['MUSIC', 'WOOD', 'SOUND', 'STAGE'],
+      HARP: ['MUSIC', 'GOLD', 'CHURCH', 'SOUND'],
+      INK: ['WRITING', 'DARK', 'OCEAN', 'NOIR'],
+      JAZZ: ['MUSIC', 'NOIR', 'AMERICA', 'SOUND'],
+      JOURNAL: ['WRITING', 'PAPER', 'SECRET', 'NOIR'],
+      LYRIC: ['MUSIC', 'WRITING', 'LOVE', 'SOUND'],
+      MARBLE: ['STONE', 'ART', 'GAME', 'ROUND'],
+      MELODY: ['MUSIC', 'SOUND', 'ART', 'SWEET'],
+      MIME: ['STAGE', 'CIRCUS', 'ART', 'EUROPE'],
+      MUSEUM: ['ART', 'ANCIENT', 'BUILDING', 'CITY'],
+      NOVEL: ['WRITING', 'PAPER', 'NOIR', 'ART'],
+      OPERA: ['MUSIC', 'STAGE', 'EUROPE', 'SOUND'],
+      ORGAN: ['MUSIC', 'CHURCH', 'BODY', 'SOUND'],
+      PAINT: ['ART', 'COLOR', 'HOUSE', 'TOOL'],
+      PIANO: ['MUSIC', 'KEY', 'SOUND', 'WOOD'],
+      PLAY: ['STAGE', 'GAME', 'WRITING', 'SPORT'],
+      POET: ['WRITING', 'ART', 'LOVE', 'PEOPLE'],
+      PORTRAIT: ['ART', 'FACE', 'ROYAL', 'SIGHT'],
+      PUPPET: ['STAGE', 'WOOD', 'ROPE', 'CIRCUS'],
+      QUARTET: ['MUSIC', 'STAGE', 'SOUND', 'PEOPLE'],
+      QUILL: ['WRITING', 'BIRD', 'ANCIENT', 'SHARP'],
+      REEL: ['FILM', 'OCEAN', 'DANCE', 'ROUND'],
+      RHYTHM: ['MUSIC', 'DANCE', 'SOUND', 'TIME'],
+      SAXOPHONE: ['MUSIC', 'NOIR', 'METAL', 'SOUND'],
+      SCENE: ['FILM', 'STAGE', 'CRIME', 'SIGHT'],
+      SCREEN: ['FILM', 'TECH', 'HOUSE', 'SIGHT'],
+      SCRIPT: ['FILM', 'WRITING', 'STAGE', 'PAPER'],
+      SCULPTURE: ['ART', 'STONE', 'ANCIENT', 'CITY'],
+      SONATA: ['MUSIC', 'ART', 'EUROPE', 'SOUND'],
+      SPOTLIGHT: ['STAGE', 'LIGHT', 'FILM', 'NOIR'],
+      STAGE: ['STAGE', 'FILM', 'WESTERN', 'WOOD'],
+      STATUE: ['ART', 'STONE', 'CITY', 'ANCIENT'],
+      SYMPHONY: ['MUSIC', 'SOUND', 'STAGE', 'ART'],
+      TANGO: ['DANCE', 'MUSIC', 'LOVE', 'NOIR'],
+      THEATER: ['STAGE', 'FILM', 'BUILDING', 'CITY'],
+      TRUMPET: ['MUSIC', 'METAL', 'SOUND', 'ROYAL'],
+      VIOLIN: ['MUSIC', 'WOOD', 'SOUND', 'ART'],
+      WALTZ: ['DANCE', 'MUSIC', 'ROYAL', 'EUROPE'],
+
+      // Food, Drink & Kitchen
+      ALMOND: ['FOOD', 'PLANT', 'SWEET', 'FARM'],
+      APPLE: ['FOOD', 'PLANT', 'SCHOOL', 'TECH'],
+      BACON: ['FOOD', 'FARM', 'KITCHEN', 'HOT'],
+      BAGEL: ['FOOD', 'ROUND', 'CITY', 'KITCHEN'],
+      BANANA: ['FOOD', 'PLANT', 'COLOR', 'SWEET'],
+      BERRY: ['FOOD', 'PLANT', 'SWEET', 'RED'],
+      BREAD: ['FOOD', 'KITCHEN', 'FARM', 'MONEY'],
+      BUTTER: ['FOOD', 'FARM', 'KITCHEN', 'SOFT'],
+      CAKE: ['FOOD', 'SWEET', 'KITCHEN', 'ROUND'],
+      CANDY: ['FOOD', 'SWEET', 'COLOR', 'CIRCUS'],
+      CARROT: ['FOOD', 'PLANT', 'FARM', 'COLOR'],
+      CHEESE: ['FOOD', 'FARM', 'EUROPE', 'KITCHEN'],
+      CHERRY: ['FOOD', 'RED', 'SWEET', 'PLANT'],
+      CHOCOLATE: ['FOOD', 'SWEET', 'DARK', 'HOT'],
+      CIDER: ['DRINK', 'AUTUMN', 'FOOD', 'FARM'],
+      CINNAMON: ['FOOD', 'SWEET', 'HOT', 'PLANT'],
+      COFFEE: ['DRINK', 'DARK', 'HOT', 'NOIR'],
+      COOKIE: ['FOOD', 'SWEET', 'KITCHEN', 'TECH'],
+      CORN: ['FOOD', 'FARM', 'PLANT', 'AMERICA'],
+      CREAM: ['FOOD', 'DRINK', 'SOFT', 'WHITE'],
+      CURRY: ['FOOD', 'ASIA', 'HOT', 'KITCHEN'],
+      DONUT: ['FOOD', 'SWEET', 'ROUND', 'LAW'],
+      ESPRESSO: ['DRINK', 'DARK', 'HOT', 'EUROPE'],
+      FEAST: ['FOOD', 'ROYAL', 'AUTUMN', 'PEOPLE'],
+      GARLIC: ['FOOD', 'PLANT', 'KITCHEN', 'MYTH'],
+      GINGER: ['FOOD', 'PLANT', 'HOT', 'COLOR'],
+      GRAPE: ['FOOD', 'DRINK', 'PLANT', 'SWEET'],
+      HONEY: ['FOOD', 'SWEET', 'INSECT', 'LOVE'],
+      JAM: ['FOOD', 'SWEET', 'MUSIC', 'VEHICLE'],
+      KETCHUP: ['FOOD', 'RED', 'AMERICA', 'KITCHEN'],
+      LEMON: ['FOOD', 'COLOR', 'DRINK', 'VEHICLE'],
+      MANGO: ['FOOD', 'SWEET', 'SUMMER', 'PLANT'],
+      MAPLE: ['PLANT', 'SWEET', 'AUTUMN', 'WOOD'],
+      MILK: ['DRINK', 'FARM', 'WHITE', 'SPACE'],
+      MINT: ['PLANT', 'FOOD', 'MONEY', 'COLD'],
+      MUFFIN: ['FOOD', 'SWEET', 'KITCHEN', 'SOFT'],
+      MUSTARD: ['FOOD', 'COLOR', 'GAME', 'KITCHEN'],
+      NOODLE: ['FOOD', 'ASIA', 'KITCHEN', 'SOFT'],
+      OLIVE: ['FOOD', 'PLANT', 'EUROPE', 'DRINK'],
+      ONION: ['FOOD', 'PLANT', 'KITCHEN', 'ROUND'],
+      ORANGE: ['FOOD', 'COLOR', 'PLANT', 'ROUND'],
+      PANCAKE: ['FOOD', 'SWEET', 'KITCHEN', 'ROUND'],
+      PASTA: ['FOOD', 'EUROPE', 'KITCHEN', 'FARM'],
+      PEACH: ['FOOD', 'SWEET', 'SUMMER', 'SOFT'],
+      PEPPER: ['FOOD', 'HOT', 'KITCHEN', 'PLANT'],
+      PICKLE: ['FOOD', 'KITCHEN', 'TRAP', 'PLANT'],
+      PIE: ['FOOD', 'SWEET', 'ROUND', 'MATH'],
+      PIZZA: ['FOOD', 'EUROPE', 'ROUND', 'HOT'],
+      PLUM: ['FOOD', 'COLOR', 'SWEET', 'GAME'],
+      POPCORN: ['FOOD', 'FILM', 'CIRCUS', 'WHITE'],
+      PRETZEL: ['FOOD', 'EUROPE', 'KITCHEN', 'ROPE'],
+      PUMPKIN: ['FOOD', 'AUTUMN', 'ORANGE', 'ROUND'],
+      SALMON: ['FOOD', 'RIVER', 'OCEAN', 'ANIMAL'],
+      SALT: ['FOOD', 'OCEAN', 'WHITE', 'KITCHEN'],
+      SOUP: ['FOOD', 'HOT', 'KITCHEN', 'WINTER'],
+      SPICE: ['FOOD', 'HOT', 'ASIA', 'TRAVEL'],
+      STEAK: ['FOOD', 'KITCHEN', 'FARM', 'HOT'],
+      SUGAR: ['FOOD', 'SWEET', 'WHITE', 'KITCHEN'],
+      SUSHI: ['FOOD', 'ASIA', 'OCEAN', 'KITCHEN'],
+      SYRUP: ['FOOD', 'SWEET', 'DRINK', 'PLANT'],
+      TACO: ['FOOD', 'HOT', 'AMERICA', 'KITCHEN'],
+      TEA: ['DRINK', 'ASIA', 'HOT', 'PLANT'],
+      TOAST: ['FOOD', 'DRINK', 'KITCHEN', 'HOT'],
+      TOMATO: ['FOOD', 'RED', 'PLANT', 'ROUND'],
+      TRUFFLE: ['FOOD', 'FOREST', 'SWEET', 'RICH'],
+      VANILLA: ['FOOD', 'SWEET', 'WHITE', 'PLANT'],
+      WAFFLE: ['FOOD', 'SWEET', 'KITCHEN', 'HOT'],
+      WHISKEY: ['DRINK', 'NOIR', 'WESTERN', 'WOOD'],
+      WINE: ['DRINK', 'EUROPE', 'RED', 'LOVE'],
+
+      // City, Travel, Architecture & World
+      AIRPORT: ['FLIGHT', 'TRAVEL', 'BUILDING', 'CITY'],
+      ALLEY: ['CITY', 'NOIR', 'DARK', 'SPORT'],
+      ALPS: ['MOUNTAIN', 'EUROPE', 'ICE', 'TRAVEL'],
+      AMAZON: ['RIVER', 'FOREST', 'AMERICA', 'MYTH'],
+      ARCH: ['BUILDING', 'STONE', 'ANCIENT', 'SHAPE'],
+      AVENUE: ['CITY', 'TRAVEL', 'BUILDING', 'GAME'],
+      BALCONY: ['BUILDING', 'HOUSE', 'STAGE', 'LOVE'],
+      BARN: ['FARM', 'BUILDING', 'WOOD', 'RED'],
+      BERLIN: ['EUROPE', 'CITY', 'SPY', 'WAR'],
+      BRIDGE: ['CITY', 'RIVER', 'GAME', 'TRAVEL'],
+      BROADWAY: ['STAGE', 'CITY', 'AMERICA', 'MUSIC'],
+      CABIN: ['WOOD', 'FOREST', 'HOUSE', 'FLIGHT'],
+      CAFE: ['CITY', 'DRINK', 'EUROPE', 'NOIR'],
+      CAIRO: ['AFRICA', 'CITY', 'ANCIENT', 'DESERT'],
+      CAMP: ['FOREST', 'SUMMER', 'WAR', 'TRAVEL'],
+      CASINO: ['GAME', 'MONEY', 'CITY', 'NOIR'],
+      CATHEDRAL: ['CHURCH', 'BUILDING', 'EUROPE', 'TALL'],
+      CELLAR: ['HOUSE', 'DARK', 'DRINK', 'EARTH'],
+      CHAPEL: ['CHURCH', 'LOVE', 'BUILDING', 'CITY'],
+      CHIMNEY: ['HOUSE', 'FIRE', 'WINTER', 'TALL'],
+      COLOSSEUM: ['ANCIENT', 'EUROPE', 'BUILDING', 'WAR'],
+      COTTAGE: ['HOUSE', 'FOREST', 'FARM', 'WOOD'],
+      EMBASSY: ['GOV', 'SPY', 'BUILDING', 'TRAVEL'],
+      FACTORY: ['BUILDING', 'MACHINE', 'CITY', 'WORK'],
+      FARM: ['FARM', 'NATURE', 'ANIMAL', 'FOOD'],
+      FORTRESS: ['WAR', 'BUILDING', 'STONE', 'ROYAL'],
+      FRONTIER: ['WESTERN', 'TRAVEL', 'SPACE', 'AMERICA'],
+      GARAGE: ['HOUSE', 'VEHICLE', 'TOOL', 'BUILDING'],
+      GARDEN: ['PLANT', 'HOUSE', 'SPRING', 'NATURE'],
+      GATE: ['HOUSE', 'CITY', 'FLIGHT', 'METAL'],
+      GONDOLA: ['EUROPE', 'WATER', 'VEHICLE', 'LOVE'],
+      HIGHWAY: ['TRAVEL', 'VEHICLE', 'CITY', 'SPEED'],
+      HOLLYWOOD: ['FILM', 'AMERICA', 'CITY', 'STAR'],
+      HOSPITAL: ['MEDICINE', 'BUILDING', 'CITY', 'WORK'],
+      HOTEL: ['TRAVEL', 'BUILDING', 'CITY', 'NOIR'],
+      KYOTO: ['ASIA', 'CITY', 'ANCIENT', 'CHURCH'],
+      LIBRARY: ['WRITING', 'SCHOOL', 'BUILDING', 'PAPER'],
+      LONDON: ['EUROPE', 'CITY', 'RAIN', 'ROYAL'],
+      LOUNGE: ['NOIR', 'DRINK', 'MUSIC', 'CITY'],
+      MANSION: ['HOUSE', 'RICH', 'BUILDING', 'CRIME'],
+      MARKET: ['MONEY', 'CITY', 'FOOD', 'WORK'],
+      METRO: ['CITY', 'VEHICLE', 'TRAVEL', 'DARK'],
+      MILL: ['FARM', 'BUILDING', 'WOOD', 'RIVER'],
+      MOSCOW: ['EUROPE', 'CITY', 'WINTER', 'SPY'],
+      MOTEL: ['TRAVEL', 'NOIR', 'BUILDING', 'AMERICA'],
+      OLYMPUS: ['MOUNTAIN', 'MYTH', 'ANCIENT', 'EUROPE'],
+      PARIS: ['EUROPE', 'CITY', 'LOVE', 'ART'],
+      PENTHOUSE: ['CITY', 'RICH', 'TALL', 'BUILDING'],
+      PLAZA: ['CITY', 'BUILDING', 'EUROPE', 'TRAVEL'],
+      PRAGUE: ['EUROPE', 'CITY', 'ANCIENT', 'SPY'],
+      RAILWAY: ['TRAVEL', 'VEHICLE', 'METAL', 'CITY'],
+      RANCH: ['WESTERN', 'FARM', 'ANIMAL', 'AMERICA'],
+      ROME: ['EUROPE', 'ANCIENT', 'CITY', 'CHURCH'],
+      RUNWAY: ['FLIGHT', 'TRAVEL', 'CLOTHING', 'SPEED'],
+      SAHARA: ['DESERT', 'AFRICA', 'HOT', 'SAND'],
+      SALOON: ['WESTERN', 'DRINK', 'WOOD', 'BUILDING'],
+      SCHOOL: ['SCHOOL', 'BUILDING', 'OCEAN', 'PEOPLE'],
+      SKYSCRAPER: ['CITY', 'TALL', 'BUILDING', 'GLASS'],
+      STADIUM: ['SPORT', 'BUILDING', 'CITY', 'PEOPLE'],
+      STATION: ['TRAVEL', 'CITY', 'LAW', 'SPACE'],
+      STUDIO: ['ART', 'FILM', 'MUSIC', 'BUILDING'],
+      SUBWAY: ['CITY', 'VEHICLE', 'DARK', 'TRAVEL'],
+      TAVERN: ['DRINK', 'ANCIENT', 'WOOD', 'BUILDING'],
+      TAXI: ['VEHICLE', 'CITY', 'COLOR', 'TRAVEL'],
+      TOKYO: ['ASIA', 'CITY', 'TECH', 'LIGHT'],
+      TOWER: ['TALL', 'BUILDING', 'ROYAL', 'STONE'],
+      TRAIN: ['VEHICLE', 'TRAVEL', 'METAL', 'SPORT'],
+      TUNNEL: ['DARK', 'EARTH', 'TRAVEL', 'CITY'],
+      VENICE: ['EUROPE', 'CITY', 'WATER', 'LOVE'],
+      VIENNA: ['EUROPE', 'CITY', 'MUSIC', 'SPY'],
+
+      // Objects, Tools, Games, Sports, Clothing & Body
+      ACE: ['GAME', 'FLIGHT', 'SPORT', 'SMART'],
+      AMBER: ['STONE', 'ANCIENT', 'COLOR', 'INSECT'],
+      ANVIL: ['METAL', 'HEAVY', 'TOOL', 'FIRE'],
+      AXE: ['TOOL', 'WOOD', 'WEAPON', 'SHARP'],
+      BALLOON: ['FLIGHT', 'CIRCUS', 'ROUND', 'COLOR'],
+      BELL: ['SOUND', 'CHURCH', 'METAL', 'SCHOOL'],
+      BELT: ['CLOTHING', 'SPORT', 'SPACE', 'TOOL'],
+      BISHOP: ['CHURCH', 'GAME', 'ROYAL', 'PEOPLE'],
+      BLADE: ['SHARP', 'WEAPON', 'METAL', 'PLANT'],
+      BLANKET: ['SLEEP', 'SOFT', 'HOUSE', 'WINTER'],
+      BOLT: ['METAL', 'STORM', 'SPEED', 'TOOL'],
+      BONE: ['BODY', 'DEATH', 'ANIMAL', 'WHITE'],
+      BOOK: ['WRITING', 'PAPER', 'SCHOOL', 'HOUSE'],
+      BOOT: ['CLOTHING', 'WESTERN', 'TRAVEL', 'FOOT'],
+      BOTTLE: ['GLASS', 'DRINK', 'OCEAN', 'KITCHEN'],
+      BOW: ['WEAPON', 'MUSIC', 'CLOTHING', 'OCEAN'],
+      BOXING: ['SPORT', 'HAND', 'RING', 'WAR'],
+      BRACELET: ['GOLD', 'HAND', 'CLOTHING', 'RING'],
+      BRICK: ['BUILDING', 'RED', 'HEAVY', 'STONE'],
+      BROOM: ['MAGIC', 'HOUSE', 'WOOD', 'TOOL'],
+      BUCKET: ['WATER', 'TOOL', 'METAL', 'BEACH'],
+      BUTTON: ['CLOTHING', 'ROUND', 'TECH', 'SMALL'],
+      CANDLE: ['FIRE', 'LIGHT', 'HOUSE', 'CHURCH'],
+      CANNON: ['WAR', 'PIRATE', 'WEAPON', 'METAL'],
+      CAPE: ['CLOTHING', 'FILM', 'OCEAN', 'MAGIC'],
+      CARD: ['GAME', 'PAPER', 'MAGIC', 'MONEY'],
+      CARPET: ['HOUSE', 'MAGIC', 'SOFT', 'CLOTHING'],
+      CHAIN: ['METAL', 'ROPE', 'TRAP', 'HEAVY'],
+      CHALK: ['SCHOOL', 'WHITE', 'STONE', 'CRIME'],
+      CHECK: ['GAME', 'MONEY', 'LAW', 'PAPER'],
+      CHESS: ['GAME', 'ROYAL', 'SMART', 'WAR'],
+      CHEST: ['BODY', 'GOLD', 'PIRATE', 'WOOD'],
+      CIGAR: ['NOIR', 'FIRE', 'RICH', 'PLANT'],
+      CLOAK: ['CLOTHING', 'SPY', 'MAGIC', 'DARK'],
+      CLOCK: ['TIME', 'ROUND', 'HOUSE', 'SOUND'],
+      COIN: ['MONEY', 'METAL', 'ROUND', 'GOLD'],
+      COLLAR: ['CLOTHING', 'ANIMAL', 'LAW', 'NOIR'],
+      COMB: ['HAIR', 'TOOL', 'INSECT', 'SMALL'],
+      COPPER: ['METAL', 'LAW', 'MONEY', 'RED'],
+      CORD: ['ROPE', 'POWER', 'SOUND', 'WOOD'],
+      CORK: ['DRINK', 'WOOD', 'OCEAN', 'BOTTLE'],
+      COTTON: ['CLOTHING', 'SOFT', 'PLANT', 'WHITE'],
+      CRANE: ['BIRD', 'MACHINE', 'TALL', 'BUILDING'],
+      CRYSTAL: ['GLASS', 'MAGIC', 'STONE', 'LIGHT'],
+      CUP: ['DRINK', 'SPORT', 'KITCHEN', 'GOLD'],
+      DART: ['GAME', 'SHARP', 'SPEED', 'WEAPON'],
+      DIAMOND: ['GOLD', 'GAME', 'STONE', 'SPORT'],
+      DICE: ['GAME', 'FORTUNE', 'NOIR', 'SHAPE'],
+      DOCTOR: ['MEDICINE', 'PEOPLE', 'SCHOOL', 'WORK'],
+      DOMINO: ['GAME', 'DARK', 'WHITE', 'NOIR'],
+      DRESS: ['CLOTHING', 'ROYAL', 'DANCE', 'STAGE'],
+      DRILL: ['TOOL', 'MACHINE', 'WAR', 'SOUND'],
+      DUST: ['EARTH', 'HOUSE', 'DESERT', 'TIME'],
+      EMERALD: ['STONE', 'COLOR', 'GOLD', 'ROYAL'],
+      ENVELOPE: ['PAPER', 'WRITING', 'SECRET', 'TRAVEL'],
+      EYE: ['FACE', 'SIGHT', 'STORM', 'BODY'],
+      FAN: ['WEATHER', 'SPORT', 'STAGE', 'ASIA'],
+      FENCE: ['HOUSE', 'FARM', 'SPORT', 'CRIME'],
+      FEVER: ['MEDICINE', 'HOT', 'BODY', 'MUSIC'],
+      FILE: ['PAPER', 'TOOL', 'NOIR', 'TECH'],
+      FINGER: ['HAND', 'BODY', 'RING', 'CRIME'],
+      FLASH: ['LIGHT', 'CAMERA', 'SPEED', 'FILM'],
+      FLASK: ['DRINK', 'SCIENCE', 'NOIR', 'METAL'],
+      FOIL: ['METAL', 'SPORT', 'KITCHEN', 'SHARP'],
+      FORK: ['KITCHEN', 'METAL', 'TRAVEL', 'SHARP'],
+      FRAME: ['ART', 'GLASS', 'CRIME', 'NOIR'],
+      FUSE: ['FIRE', 'POWER', 'EXPLODE', 'ROPE'],
+      GAVEL: ['LAW', 'WOOD', 'SOUND', 'PEOPLE'],
+      GLOVE: ['CLOTHING', 'HAND', 'SPORT', 'WINTER'],
+      GOLD: ['GOLD', 'MONEY', 'METAL', 'ROYAL'],
+      GOLF: ['SPORT', 'GAME', 'NATURE', 'BALL'],
+      HAMMER: ['TOOL', 'METAL', 'HEAVY', 'LAW'],
+      HAND: ['HAND', 'BODY', 'GAME', 'TIME'],
+      HAT: ['CLOTHING', 'HEAD', 'MAGIC', 'NOIR'],
+      HEART: ['BODY', 'LOVE', 'GAME', 'RED'],
+      HELMET: ['WAR', 'SPORT', 'HEAD', 'METAL'],
+      HORSESHOE: ['FORTUNE', 'ANIMAL', 'METAL', 'WESTERN'],
+      HOURGLASS: ['TIME', 'SAND', 'GLASS', 'GAME'],
+      IRON: ['METAL', 'HOUSE', 'SPORT', 'HEAVY'],
+      IVORY: ['ANIMAL', 'WHITE', 'MUSIC', 'AFRICA'],
+      JACKET: ['CLOTHING', 'WINTER', 'BOOK', 'NOIR'],
+      JADE: ['STONE', 'ASIA', 'COLOR', 'GOLD'],
+      JET: ['FLIGHT', 'SPEED', 'DARK', 'VEHICLE'],
+      JOKER: ['GAME', 'CIRCUS', 'FILM', 'CRIME'],
+      KETTLE: ['KITCHEN', 'HOT', 'DRINK', 'METAL'],
+      KITE: ['FLIGHT', 'WEATHER', 'SPRING', 'PAPER'],
+      KNIFE: ['WEAPON', 'KITCHEN', 'SHARP', 'METAL'],
+      KNOT: ['ROPE', 'OCEAN', 'WOOD', 'TRAP'],
+      LADDER: ['TOOL', 'TALL', 'BUILDING', 'FIRE'],
+      LAMP: ['LIGHT', 'HOUSE', 'MAGIC', 'NOIR'],
+      LANTERN: ['LIGHT', 'DARK', 'AUTUMN', 'CAMP'],
+      LASSO: ['WESTERN', 'ROPE', 'TRAP', 'ANIMAL'],
+      LEATHER: ['CLOTHING', 'ANIMAL', 'WESTERN', 'NOIR'],
+      LETTER: ['WRITING', 'PAPER', 'LOVE', 'SCHOOL'],
+      LEVER: ['MACHINE', 'TOOL', 'POWER', 'GAME'],
+      LOOM: ['CLOTHING', 'MACHINE', 'WOOD', 'WORK'],
+      LUGGAGE: ['TRAVEL', 'HOUSE', 'CLOTHING', 'HEAVY'],
+      MATCH: ['FIRE', 'SPORT', 'GAME', 'LOVE'],
+      MEDAL: ['GOLD', 'WAR', 'SPORT', 'METAL'],
+      MIRROR: ['GLASS', 'SIGHT', 'HOUSE', 'MAGIC'],
+      NAIL: ['METAL', 'TOOL', 'HAND', 'SHARP'],
+      NEEDLE: ['SHARP', 'MEDICINE', 'CLOTHING', 'COMPASS'],
+      NET: ['TRAP', 'OCEAN', 'SPORT', 'TECH'],
+      NEWSPAPER: ['PAPER', 'WRITING', 'NOIR', 'CITY'],
+      NOTE: ['MUSIC', 'WRITING', 'MONEY', 'PAPER'],
+      NURSE: ['MEDICINE', 'PEOPLE', 'WORK', 'WHITE'],
+      OAR: ['OCEAN', 'RIVER', 'WOOD', 'SPORT'],
+      OPAL: ['STONE', 'COLOR', 'GOLD', 'LIGHT'],
+      PADLOCK: ['METAL', 'SECRET', 'HOUSE', 'TRAP'],
+      PADDLE: ['RIVER', 'SPORT', 'WOOD', 'WATER'],
+      PARACHUTE: ['FLIGHT', 'WAR', 'SPORT', 'CLOTHING'],
+      PAWN: ['GAME', 'MONEY', 'CRIME', 'SMALL'],
+      PEN: ['WRITING', 'INK', 'FARM', 'CRIME'],
+      PENDULUM: ['TIME', 'METAL', 'MAGIC', 'SCIENCE'],
+      PENNY: ['MONEY', 'METAL', 'FORTUNE', 'SMALL'],
+      PILLOW: ['SLEEP', 'SOFT', 'HOUSE', 'WHITE'],
+      PILOT: ['FLIGHT', 'PEOPLE', 'VEHICLE', 'FILM'],
+      PIN: ['SHARP', 'SPORT', 'CLOTHING', 'SMALL'],
+      PIPE: ['NOIR', 'WATER', 'MUSIC', 'METAL'],
+      PITCH: ['MUSIC', 'SPORT', 'DARK', 'CAMP'],
+      PLATE: ['KITCHEN', 'SPORT', 'EARTH', 'ROUND'],
+      POCKET: ['CLOTHING', 'MONEY', 'GAME', 'SMALL'],
+      POKER: ['GAME', 'MONEY', 'NOIR', 'FIRE'],
+      POOL: ['WATER', 'GAME', 'SUMMER', 'SPORT'],
+      POST: ['WRITING', 'WOOD', 'WAR', 'SPORT'],
+      POTION: ['MAGIC', 'DRINK', 'GLASS', 'MEDICINE'],
+      POUCH: ['ANIMAL', 'CLOTHING', 'MONEY', 'SMALL'],
+      PULSE: ['BODY', 'MEDICINE', 'TIME', 'POWER'],
+      PUZZLE: ['GAME', 'SMART', 'PAPER', 'SECRET'],
+      QUARTZ: ['STONE', 'TIME', 'GLASS', 'SCIENCE'],
+      QUIVER: ['WEAPON', 'FEAR', 'ANCIENT', 'LEATHER'],
+      RACKET: ['SPORT', 'SOUND', 'CRIME', 'NOIR'],
+      RAZOR: ['SHARP', 'FACE', 'METAL', 'NOIR'],
+      RIBBON: ['CLOTHING', 'COLOR', 'SPORT', 'WRITING'],
+      RIFLE: ['WEAPON', 'WAR', 'WESTERN', 'METAL'],
+      RING: ['RING', 'GOLD', 'SOUND', 'SPORT'],
+      ROBE: ['CLOTHING', 'ROYAL', 'LAW', 'MAGIC'],
+      ROPE: ['ROPE', 'OCEAN', 'WESTERN', 'TRAP'],
+      ROULETTE: ['GAME', 'MONEY', 'ROUND', 'FORTUNE'],
+      RUBY: ['STONE', 'RED', 'GOLD', 'ROYAL'],
+      RULER: ['ROYAL', 'SCHOOL', 'TOOL', 'WOOD'],
+      SADDLE: ['WESTERN', 'ANIMAL', 'LEATHER', 'TRAVEL'],
+      SAPPHIRE: ['STONE', 'COLOR', 'GOLD', 'ROYAL'],
+      SAW: ['TOOL', 'WOOD', 'SHARP', 'SIGHT'],
+      SCALE: ['LAW', 'MUSIC', 'ANIMAL', 'WEIGHT'],
+      SCARF: ['CLOTHING', 'WINTER', 'SOFT', 'COLOR'],
+      SCISSORS: ['SHARP', 'TOOL', 'PAPER', 'GAME'],
+      SEAT: ['HOUSE', 'VEHICLE', 'STAGE', 'GOV'],
+      SHOVEL: ['TOOL', 'EARTH', 'FARM', 'SNOW'],
+      SILK: ['CLOTHING', 'SOFT', 'ASIA', 'INSECT'],
+      SILVER: ['METAL', 'MONEY', 'MOON', 'FILM'],
+      SKATE: ['ICE', 'SPORT', 'WINTER', 'SHARP'],
+      SKULL: ['DEATH', 'BODY', 'PIRATE', 'BONE'],
+      SLEIGH: ['WINTER', 'ICE', 'VEHICLE', 'ANIMAL'],
+      SLIPPER: ['CLOTHING', 'GLASS', 'HOUSE', 'ROYAL'],
+      SMOKE: ['FIRE', 'NOIR', 'DARK', 'SIGNAL'],
+      SOCK: ['CLOTHING', 'FOOT', 'SOFT', 'SPORT'],
+      SPADE: ['GAME', 'TOOL', 'EARTH', 'NOIR'],
+      SPEAR: ['WEAPON', 'SHARP', 'ANCIENT', 'WAR'],
+      SPINE: ['BODY', 'WRITING', 'SHARP', 'BONE'],
+      SPOON: ['KITCHEN', 'METAL', 'FOOD', 'ROUND'],
+      STAMP: ['PAPER', 'TRAVEL', 'LAW', 'NOIR'],
+      STEAM: ['WATER', 'HOT', 'MACHINE', 'TRAIN'],
+      STEEL: ['METAL', 'BUILDING', 'STRONG', 'WEAPON'],
+      STETHOSCOPE: ['MEDICINE', 'SOUND', 'BODY', 'METAL'],
+      STITCH: ['CLOTHING', 'MEDICINE', 'ROPE', 'WORK'],
+      STOCK: ['MONEY', 'FARM', 'FOOD', 'WEAPON'],
+      STRAW: ['FARM', 'DRINK', 'PLANT', 'SOFT'],
+      STRING: ['ROPE', 'MUSIC', 'SCIENCE', 'SMALL'],
+      SUIT: ['CLOTHING', 'GAME', 'NOIR', 'LAW'],
+      SUNDIAL: ['TIME', 'ANCIENT', 'STONE', 'LIGHT'],
+      SWITCH: ['POWER', 'TECH', 'TRAIN', 'TRAP'],
+      TABLE: ['HOUSE', 'GAME', 'WOOD', 'FOOD'],
+      TAPE: ['TECH', 'MUSIC', 'CRIME', 'NOIR'],
+      TELEGRAM: ['WRITING', 'NOIR', 'PAPER', 'SIGNAL'],
+      TENNIS: ['SPORT', 'GAME', 'SUMMER', 'NET'],
+      TENT: ['CIRCUS', 'CAMP', 'FOREST', 'CLOTHING'],
+      THREAD: ['CLOTHING', 'ROPE', 'SMALL', 'WRITING'],
+      TICKET: ['TRAVEL', 'FILM', 'LAW', 'PAPER'],
+      TIE: ['CLOTHING', 'GAME', 'ROPE', 'NOIR'],
+      TIME: ['TIME', 'SCIENCE', 'MUSIC', 'MONEY'],
+      TOKEN: ['MONEY', 'GAME', 'TRAVEL', 'METAL'],
+      TOOTH: ['BODY', 'FACE', 'WHITE', 'SHARP'],
+      TORCH: ['FIRE', 'LIGHT', 'ANCIENT', 'SPORT'],
+      TRACK: ['SPORT', 'TRAIN', 'MUSIC', 'CRIME'],
+      TRAP: ['TRAP', 'CRIME', 'ANIMAL', 'SECRET'],
+      TREASURE: ['GOLD', 'PIRATE', 'SECRET', 'MONEY'],
+      TROPHY: ['SPORT', 'GOLD', 'GAME', 'METAL'],
+      TRUNK: ['TRAVEL', 'ANIMAL', 'WOOD', 'VEHICLE'],
+      TUXEDO: ['CLOTHING', 'NOIR', 'STAGE', 'RICH'],
+      TYPEWRITER: ['WRITING', 'NOIR', 'MACHINE', 'PAPER'],
+      UMBRELLA: ['RAIN', 'WEATHER', 'NOIR', 'CLOTHING'],
+      UNIFORM: ['CLOTHING', 'WAR', 'LAW', 'SCHOOL'],
+      VALVE: ['MACHINE', 'WATER', 'BODY', 'METAL'],
+      VEIL: ['CLOTHING', 'LOVE', 'SECRET', 'FACE'],
+      VELVET: ['CLOTHING', 'SOFT', 'STAGE', 'NOIR'],
+      VEST: ['CLOTHING', 'WAR', 'NOIR', 'WESTERN'],
+      WATCH: ['TIME', 'GOLD', 'SIGHT', 'NOIR'],
+      WAX: ['FIRE', 'SEAL', 'SOFT', 'LIGHT'],
+      WEB: ['INSECT', 'TECH', 'TRAP', 'ROPE'],
+      WHEEL: ['VEHICLE', 'ROUND', 'FORTUNE', 'MACHINE'],
+      WHIP: ['WESTERN', 'CIRCUS', 'WEAPON', 'ROPE'],
+      WHISTLE: ['SOUND', 'SPORT', 'LAW', 'TRAIN'],
+      WICK: ['FIRE', 'LIGHT', 'ROPE', 'HOUSE'],
+      WING: ['BIRD', 'FLIGHT', 'BUILDING', 'FOOD'],
+      WRENCH: ['TOOL', 'METAL', 'MACHINE', 'GAME'],
+      YACHT: ['OCEAN', 'RICH', 'VEHICLE', 'SUMMER'],
+      YARN: ['CLOTHING', 'SOFT', 'ROPE', 'WRITING'],
+      ZIPPER: ['CLOTHING', 'METAL', 'TOOL', 'SHARP']
+    };
+
+    const WORD_BANK = Object.keys(WORD_LEXICON);
+
+    /* Curated Clue Vocabulary & Concept Mapping (used by AI Spymaster + Operative) */
+    const CLUE_CONCEPTS = {
+      // Espionage & Noir
+      ESPIONAGE: ['SPY', 'SECRET', 'NOIR', 'GOV'],
+      DETECTIVE: ['CRIME', 'NOIR', 'LAW', 'SECRET'],
+      MYSTERY: ['NOIR', 'SECRET', 'CRIME', 'DARK'],
+      UNDERWORLD: ['CRIME', 'NOIR', 'DARK', 'MONEY'],
+      COVERT: ['SPY', 'SECRET', 'DARK', 'WAR'],
+      CLASSIFIED: ['SPY', 'SECRET', 'PAPER', 'GOV'],
+      CONSPIRACY: ['SPY', 'SECRET', 'GOV', 'CRIME'],
+      COURTROOM: ['LAW', 'CRIME', 'PEOPLE', 'BUILDING'],
+      JUSTICE: ['LAW', 'CRIME', 'GOV'],
+      FELONY: ['CRIME', 'LAW', 'NOIR'],
+      OUTLAW: ['CRIME', 'WESTERN', 'WEAPON'],
+      SLEUTH: ['NOIR', 'CRIME', 'SPY'],
+      PRIVATE: ['SPY', 'SECRET', 'WAR'],
+      MIDNIGHT: ['DARK', 'NOIR', 'TIME', 'MOON'],
+      WHISPER: ['SECRET', 'SOUND', 'SPY'],
+      CONCEALED: ['SECRET', 'SPY', 'TRAP'],
+      DANGER: ['FEAR', 'WEAPON', 'TRAP', 'POISON'],
+      FATAL: ['DEATH', 'POISON', 'WEAPON'],
+      MORTAL: ['DEATH', 'BODY', 'FEAR'],
+      SPOOKY: ['FEAR', 'DARK', 'DEATH', 'MYTH'],
+      HAUNTED: ['DEATH', 'FEAR', 'DARK', 'HOUSE'],
+      HORROR: ['FEAR', 'DARK', 'FILM', 'DEATH'],
+
+      // Ocean & Water
+      MARITIME: ['OCEAN', 'VEHICLE', 'TRAVEL', 'WATER'],
+      NAUTICAL: ['OCEAN', 'PIRATE', 'WATER', 'ROPE'],
+      MARINE: ['OCEAN', 'ANIMAL', 'WAR', 'WATER'],
+      AQUATIC: ['WATER', 'OCEAN', 'ANIMAL', 'RIVER'],
+      VOYAGE: ['OCEAN', 'TRAVEL', 'SPACE', 'VEHICLE'],
+      SAILOR: ['OCEAN', 'PIRATE', 'PEOPLE', 'WATER'],
+      SEASIDE: ['BEACH', 'OCEAN', 'SUMMER', 'WATER'],
+      COASTAL: ['BEACH', 'OCEAN', 'WATER', 'NATURE'],
+      BUCCANEER: ['PIRATE', 'OCEAN', 'GOLD', 'WEAPON'],
+      SEAFOOD: ['OCEAN', 'FOOD', 'ANIMAL'],
+      LIQUID: ['WATER', 'DRINK', 'SCIENCE'],
+      WET: ['WATER', 'RAIN', 'OCEAN', 'RIVER'],
+      STREAM: ['RIVER', 'WATER', 'NATURE'],
+
+      // Royalty, Myth & History
+      MONARCH: ['ROYAL', 'POWER', 'PEOPLE', 'GOLD'],
+      KINGDOM: ['ROYAL', 'ANCIENT', 'BUILDING', 'POWER'],
+      MEDIEVAL: ['ANCIENT', 'ROYAL', 'WAR', 'STONE'],
+      FANTASY: ['MYTH', 'MAGIC', 'ROYAL', 'ANIMAL'],
+      FOLKLORE: ['MYTH', 'MAGIC', 'ANCIENT', 'FOREST'],
+      SORCERY: ['MAGIC', 'MYTH', 'DARK'],
+      ENCHANTED: ['MAGIC', 'MYTH', 'ROYAL'],
+      ANTIQUITY: ['ANCIENT', 'STONE', 'EUROPE', 'AFRICA'],
+      EGYPTIAN: ['ANCIENT', 'AFRICA', 'DESERT', 'ROYAL'],
+      OLYMPIC: ['SPORT', 'ANCIENT', 'GOLD', 'MYTH'],
+      SACRED: ['CHURCH', 'ANCIENT', 'MYTH'],
+      DIVINE: ['CHURCH', 'MYTH', 'LIGHT'],
+      HOLY: ['CHURCH', 'ROYAL', 'ANCIENT'],
+      CHIVALRY: ['ROYAL', 'WAR', 'ANCIENT'],
+      WARFARE: ['WAR', 'WEAPON', 'METAL'],
+      BATTLE: ['WAR', 'WEAPON', 'SPORT'],
+      MILITARY: ['WAR', 'GOV', 'WEAPON', 'CLOTHING'],
+      COMBAT: ['WAR', 'WEAPON', 'SPORT'],
+      ARSENAL: ['WEAPON', 'WAR', 'METAL'],
+      BALLISTIC: ['WEAPON', 'WAR', 'EXPLODE', 'SPEED'],
+
+      // Space & Science
+      COSMOS: ['SPACE', 'DARK', 'LIGHT', 'SCIENCE'],
+      ASTRONOMY: ['SPACE', 'SIGHT', 'SCIENCE', 'MOON'],
+      CELESTIAL: ['SPACE', 'LIGHT', 'MOON', 'MYTH'],
+      LUNAR: ['MOON', 'SPACE', 'DARK', 'WHITE'],
+      STELLAR: ['SPACE', 'LIGHT', 'FILM'],
+      LABORATORY: ['SCIENCE', 'GLASS', 'MEDICINE', 'TECH'],
+      CHEMISTRY: ['SCIENCE', 'GLASS', 'POISON', 'FIRE'],
+      PHYSICS: ['SCIENCE', 'POWER', 'SPACE', 'MATH'],
+      OPTICS: ['SIGHT', 'GLASS', 'LIGHT', 'SCIENCE'],
+      ELECTRIC: ['POWER', 'TECH', 'STORM', 'LIGHT'],
+      MECHANICAL: ['MACHINE', 'METAL', 'TOOL', 'TECH'],
+      DIGITAL: ['TECH', 'SCIENCE', 'SIGNAL'],
+      MEDICAL: ['MEDICINE', 'BODY', 'SCIENCE', 'PEOPLE'],
+      SURGERY: ['MEDICINE', 'SHARP', 'BODY'],
+      CLINIC: ['MEDICINE', 'BUILDING', 'PEOPLE'],
+      ANATOMY: ['BODY', 'BONE', 'FACE', 'HAND'],
+
+      // Nature, Animals & Weather
+      WILDLIFE: ['ANIMAL', 'NATURE', 'FOREST', 'AFRICA'],
+      PREDATOR: ['ANIMAL', 'SHARP', 'FOREST', 'OCEAN'],
+      SAFARI: ['AFRICA', 'ANIMAL', 'DESERT', 'TRAVEL'],
+      AVIAN: ['BIRD', 'FLIGHT', 'NATURE'],
+      FLOCK: ['BIRD', 'FLIGHT', 'FARM'],
+      CREEPY: ['INSECT', 'FEAR', 'DARK'],
+      BOTANY: ['PLANT', 'NATURE', 'FOREST', 'SCIENCE'],
+      FLORAL: ['PLANT', 'SPRING', 'COLOR', 'LOVE'],
+      WOODLAND: ['FOREST', 'PLANT', 'WOOD', 'ANIMAL'],
+      TIMBER: ['WOOD', 'FOREST', 'TOOL', 'BUILDING'],
+      ARID: ['DESERT', 'HOT', 'SAND', 'AFRICA'],
+      ALPINE: ['MOUNTAIN', 'ICE', 'WINTER', 'EUROPE'],
+      ARCTIC: ['ICE', 'COLD', 'WINTER', 'WHITE'],
+      FROZEN: ['ICE', 'COLD', 'WINTER'],
+      TEMPEST: ['STORM', 'WEATHER', 'OCEAN', 'POWER'],
+      FORECAST: ['WEATHER', 'STORM', 'RAIN'],
+      SEASONAL: ['WINTER', 'SUMMER', 'AUTUMN', 'SPRING'],
+      HARVEST: ['AUTUMN', 'FARM', 'FOOD', 'PLANT'],
+      SUNSHINE: ['SUMMER', 'LIGHT', 'HOT', 'BEACH'],
+      INFERNO: ['FIRE', 'HOT', 'RED', 'EXPLODE'],
+      BLAZE: ['FIRE', 'HOT', 'LIGHT'],
+      SCORCH: ['FIRE', 'HOT', 'DESERT'],
+
+      // Arts, Music, Film & Writing
+      ORCHESTRA: ['MUSIC', 'STAGE', 'SOUND', 'WOOD'],
+      ACOUSTIC: ['MUSIC', 'SOUND', 'WOOD'],
+      CONCERTO: ['MUSIC', 'STAGE', 'ART', 'EUROPE'],
+      THEATRICAL: ['STAGE', 'FILM', 'ART', 'DRAMA'],
+      BROADCAST: ['TECH', 'SOUND', 'FILM', 'SIGNAL'],
+      CINEMATIC: ['FILM', 'STAGE', 'LIGHT', 'NOIR'],
+      LITERARY: ['WRITING', 'PAPER', 'ART', 'SCHOOL'],
+      AUTHOR: ['WRITING', 'PEOPLE', 'PAPER'],
+      PRESS: ['WRITING', 'PAPER', 'NOIR', 'MACHINE'],
+      GALLERIA: ['ART', 'BUILDING', 'COLOR'],
+      AESTHETIC: ['ART', 'COLOR', 'SIGHT'],
+      CHOREOGRAPHY: ['DANCE', 'MUSIC', 'STAGE'],
+      CARNIVAL: ['CIRCUS', 'COLOR', 'GAME', 'STAGE'],
+      ACADEMIC: ['SCHOOL', 'WRITING', 'SMART', 'BUILDING'],
+
+      // Food & Drink
+      CUISINE: ['FOOD', 'KITCHEN', 'HOT', 'EUROPE'],
+      BAKERY: ['FOOD', 'SWEET', 'KITCHEN', 'ROUND'],
+      DESSERT: ['FOOD', 'SWEET', 'KITCHEN'],
+      BREAKFAST: ['FOOD', 'DRINK', 'KITCHEN', 'HOT'],
+      BEVERAGE: ['DRINK', 'GLASS', 'KITCHEN'],
+      COCKTAIL: ['DRINK', 'NOIR', 'GLASS', 'CITY'],
+      BREWERY: ['DRINK', 'FOOD', 'BUILDING'],
+      ORCHARD: ['PLANT', 'FOOD', 'FARM', 'AUTUMN'],
+      SPICY: ['FOOD', 'HOT', 'ASIA'],
+      SAVORY: ['FOOD', 'KITCHEN', 'FARM'],
+      SNACK: ['FOOD', 'SWEET', 'FILM'],
+
+      // Travel, City & Geography
+      METROPOLIS: ['CITY', 'BUILDING', 'TALL', 'TRAVEL'],
+      URBAN: ['CITY', 'BUILDING', 'VEHICLE', 'NOIR'],
+      TRANSIT: ['VEHICLE', 'TRAVEL', 'CITY'],
+      AVIATION: ['FLIGHT', 'VEHICLE', 'SPEED', 'TRAVEL'],
+      JOURNEY: ['TRAVEL', 'VEHICLE', 'OCEAN'],
+      TOURISM: ['TRAVEL', 'CITY', 'EUROPE', 'BUILDING'],
+      EUROPEAN: ['EUROPE', 'CITY', 'ART', 'ANCIENT'],
+      ORIENTAL: ['ASIA', 'CITY', 'ANCIENT', 'FOOD'],
+      AMERICAN: ['AMERICA', 'WESTERN', 'CITY', 'SPORT'],
+      COWBOY: ['WESTERN', 'ANIMAL', 'AMERICA', 'ROPE'],
+      ARCHITECTURE: ['BUILDING', 'STONE', 'TALL', 'CITY'],
+      DOMESTIC: ['HOUSE', 'KITCHEN', 'SLEEP', 'SOFT'],
+      BEDROOM: ['SLEEP', 'HOUSE', 'SOFT'],
+      COUNTRYSIDE: ['FARM', 'NATURE', 'WOOD', 'ANIMAL'],
+      DIPLOMACY: ['GOV', 'SPY', 'TRAVEL', 'EUROPE'],
+
+      // Wealth, Materials, Games, Sports & Fashion
+      WEALTH: ['MONEY', 'GOLD', 'RICH'],
+      FINANCE: ['MONEY', 'CITY', 'PAPER', 'MATH'],
+      CURRENCY: ['MONEY', 'METAL', 'PAPER', 'GOLD'],
+      JEWELRY: ['GOLD', 'STONE', 'RING', 'ROYAL'],
+      GEMSTONE: ['STONE', 'GOLD', 'COLOR', 'ROYAL'],
+      TREASURY: ['GOLD', 'MONEY', 'ROYAL', 'METAL'],
+      METALLIC: ['METAL', 'TOOL', 'HEAVY', 'MACHINE'],
+      HARDWARE: ['TOOL', 'METAL', 'MACHINE', 'BUILDING'],
+      CARPENTRY: ['WOOD', 'TOOL', 'HOUSE'],
+      MINERAL: ['STONE', 'EARTH', 'METAL', 'SCIENCE'],
+      TRANSPARENT: ['GLASS', 'LIGHT', 'WATER', 'SIGHT'],
+      TEXTILE: ['CLOTHING', 'SOFT', 'ROPE'],
+      WARDROBE: ['CLOTHING', 'NOIR', 'WINTER', 'STAGE'],
+      APPAREL: ['CLOTHING', 'HEAD', 'FOOT', 'HAND'],
+      CASUALTY: ['WAR', 'MEDICINE', 'DEATH'],
+      ATHLETICS: ['SPORT', 'SPEED', 'GAME', 'PEOPLE'],
+      TOURNAMENT: ['SPORT', 'GAME', 'GOLD', 'ROYAL'],
+      GAMBLING: ['GAME', 'MONEY', 'FORTUNE', 'NOIR'],
+      TABLETOP: ['GAME', 'WOOD', 'PAPER', 'ROUND'],
+      LUCKY: ['FORTUNE', 'GAME', 'GOLD', 'MONEY'],
+      CHRONICLE: ['TIME', 'WRITING', 'ANCIENT'],
+      TEMPORAL: ['TIME', 'CLOCK', 'SCIENCE'],
+      ROMANCE: ['LOVE', 'EUROPE', 'MUSIC', 'PLANT'],
+      AFFECTION: ['LOVE', 'HEART', 'SWEET'],
+      CRIMSON: ['RED', 'COLOR', 'ROYAL'],
+      SCARLET: ['RED', 'COLOR', 'LOVE'],
+      IVORY: ['WHITE', 'ANIMAL', 'MUSIC'],
+      OBSIDIAN: ['DARK', 'STONE', 'NOIR'],
+      BRILLIANT: ['LIGHT', 'SMART', 'GOLD'],
+      CIRCULAR: ['ROUND', 'RING', 'SHAPE'],
+      POINTED: ['SHARP', 'WEAPON', 'TOOL'],
+      MASSIVE: ['HEAVY', 'TALL', 'ANIMAL'],
+      TINY: ['SMALL', 'INSECT', 'SCIENCE'],
+      SWIFT: ['SPEED', 'BIRD', 'FLIGHT', 'VEHICLE'],
+      CUSHION: ['SOFT', 'SLEEP', 'HOUSE'],
+      BINDING: ['ROPE', 'TRAP', 'WRITING'],
+      GENIUS: ['SMART', 'SCIENCE', 'GAME', 'MIND']
+    };
+
+    // Additional human-friendly synonyms for Operative AI when human is Spymaster
+    const EXTRA_SYNONYMS = {
+      SPYING: ['SPY', 'SECRET'],
+      SECRETIVE: ['SPY', 'SECRET', 'DARK'],
+      POLICE: ['LAW', 'CRIME', 'CITY'],
+      COP: ['LAW', 'CRIME', 'CITY'],
+      MAFIA: ['CRIME', 'NOIR', 'MONEY', 'SYNDICATE'],
+      MOB: ['CRIME', 'NOIR', 'CITY'],
+      PRISON: ['CRIME', 'LAW', 'TRAP'],
+      MURDER: ['CRIME', 'DEATH', 'NOIR', 'WEAPON'],
+      WEAPONRY: ['WEAPON', 'WAR', 'METAL'],
+      GUN: ['WEAPON', 'CRIME', 'WAR', 'METAL'],
+      OCEANIC: ['OCEAN', 'WATER'],
+      SEA: ['OCEAN', 'WATER', 'BEACH'],
+      FISH: ['OCEAN', 'RIVER', 'FOOD', 'ANIMAL'],
+      NAVAL: ['OCEAN', 'WAR', 'VEHICLE'],
+      KINGLY: ['ROYAL', 'GOLD', 'POWER'],
+      MONARCHY: ['ROYAL', 'ANCIENT', 'POWER'],
+      CASTLES: ['ROYAL', 'BUILDING', 'ANCIENT'],
+      MYTHOLOGY: ['MYTH', 'ANCIENT', 'MAGIC'],
+      MONSTER: ['MYTH', 'FEAR', 'ANIMAL', 'DARK'],
+      MAGICIAN: ['MAGIC', 'STAGE', 'CIRCUS'],
+      SPELL: ['MAGIC', 'MYTH', 'WRITING'],
+      UNIVERSE: ['SPACE', 'SCIENCE', 'DARK'],
+      ASTRONAUT: ['SPACE', 'FLIGHT', 'SCIENCE'],
+      SCIENTIST: ['SCIENCE', 'MEDICINE', 'SCHOOL'],
+      COMPUTER: ['TECH', 'MACHINE', 'SCIENCE'],
+      ELECTRICITY: ['POWER', 'TECH', 'STORM'],
+      ANIMAL: ['ANIMAL', 'NATURE', 'FOREST'],
+      BEAST: ['ANIMAL', 'FOREST', 'AFRICA', 'MYTH'],
+      ZOO: ['ANIMAL', 'AFRICA', 'CITY'],
+      BUGS: ['INSECT', 'SMALL', 'NATURE'],
+      FLOWERS: ['PLANT', 'SPRING', 'COLOR', 'LOVE'],
+      TREES: ['FOREST', 'PLANT', 'WOOD'],
+      COLD: ['COLD', 'ICE', 'WINTER'],
+      CHILLY: ['COLD', 'ICE', 'WINTER'],
+      HOT: ['HOT', 'FIRE', 'DESERT', 'SUMMER'],
+      HEAT: ['HOT', 'FIRE', 'DESERT', 'SUMMER'],
+      WINTER: ['WINTER', 'ICE', 'COLD'],
+      SUMMER: ['SUMMER', 'BEACH', 'HOT'],
+      AUTUMN: ['AUTUMN', 'PLANT', 'FOOD'],
+      FALL: ['AUTUMN', 'PLANT', 'WATER'],
+      MOVIE: ['FILM', 'STAGE', 'NOIR'],
+      MOVIES: ['FILM', 'STAGE', 'NOIR'],
+      HOLLYWOOD: ['FILM', 'STAR', 'AMERICA'],
+      MUSICAL: ['MUSIC', 'STAGE', 'DANCE', 'SOUND'],
+      SONG: ['MUSIC', 'SOUND', 'WRITING'],
+      BAND: ['MUSIC', 'SOUND', 'RING'],
+      INSTRUMENT: ['MUSIC', 'SOUND', 'WOOD', 'METAL'],
+      PAINTING: ['ART', 'COLOR', 'SIGHT'],
+      BOOKSTORE: ['WRITING', 'PAPER', 'CITY'],
+      STORY: ['WRITING', 'FILM', 'MYTH'],
+      FRUIT: ['FOOD', 'PLANT', 'SWEET'],
+      VEGETABLE: ['FOOD', 'PLANT', 'FARM'],
+      DRINK: ['DRINK', 'GLASS', 'KITCHEN'],
+      ALCOHOL: ['DRINK', 'NOIR', 'EUROPE'],
+      CAFE: ['DRINK', 'CITY', 'EUROPE'],
+      RESTAURANT: ['FOOD', 'CITY', 'KITCHEN'],
+      TRAVEL: ['TRAVEL', 'VEHICLE', 'FLIGHT'],
+      VACATION: ['TRAVEL', 'BEACH', 'SUMMER', 'HOTEL'],
+      EUROPE: ['EUROPE', 'CITY', 'ANCIENT'],
+      ASIA: ['ASIA', 'FOOD', 'CITY'],
+      AFRICA: ['AFRICA', 'ANIMAL', 'DESERT'],
+      AMERICA: ['AMERICA', 'CITY', 'WESTERN'],
+      VEHICLE: ['VEHICLE', 'TRAVEL', 'SPEED', 'MACHINE'],
+      CAR: ['VEHICLE', 'CITY', 'SPEED', 'MACHINE'],
+      AIRPLANE: ['FLIGHT', 'VEHICLE', 'TRAVEL'],
+      FLY: ['FLIGHT', 'BIRD', 'INSECT'],
+      FLYING: ['FLIGHT', 'BIRD', 'SPACE'],
+      MONEY: ['MONEY', 'GOLD', 'RICH'],
+      CASH: ['MONEY', 'PAPER', 'CRIME'],
+      RICH: ['RICH', 'GOLD', 'MONEY', 'ROYAL'],
+      TREASURE: ['GOLD', 'PIRATE', 'MONEY', 'STONE'],
+      TOOL: ['TOOL', 'METAL', 'WOOD', 'WORK'],
+      CLOTHES: ['CLOTHING', 'SOFT', 'STAGE'],
+      FASHION: ['CLOTHING', 'EUROPE', 'ART'],
+      SPORTS: ['SPORT', 'GAME', 'PEOPLE'],
+      GAMES: ['GAME', 'SPORT', 'FORTUNE'],
+      CARDS: ['GAME', 'PAPER', 'FORTUNE'],
+      DOCTOR: ['MEDICINE', 'PEOPLE', 'BODY'],
+      HEALTH: ['MEDICINE', 'BODY', 'FOOD'],
+      BODY: ['BODY', 'FACE', 'HAND', 'BONE'],
+      TIME: ['TIME', 'SCIENCE', 'HISTORY'],
+      NOIR: ['NOIR', 'DARK', 'CRIME', 'RAIN'],
+      DARKNESS: ['DARK', 'NOIR', 'FEAR'],
+      BRIGHT: ['LIGHT', 'COLOR', 'SPACE'],
+      SHINY: ['GOLD', 'LIGHT', 'METAL', 'GLASS'],
+      COLORFUL: ['COLOR', 'ART', 'PLANT', 'BIRD'],
+      LOUD: ['SOUND', 'MUSIC', 'STORM'],
+      QUIET: ['SECRET', 'DARK', 'LIBRARY'],
+      FAST: ['SPEED', 'VEHICLE', 'FLIGHT'],
+      SLOW: ['ANIMAL', 'TIME', 'HEAVY'],
+      DEADLY: ['DEATH', 'POISON', 'WEAPON', 'FEAR'],
+      SHARP: ['SHARP', 'WEAPON', 'TOOL', 'METAL'],
+      ROUND: ['ROUND', 'RING', 'SPORT', 'SPACE'],
+      RED: ['RED', 'COLOR', 'LOVE', 'FIRE'],
+      WHITE: ['WHITE', 'ICE', 'COLOR', 'CHURCH'],
+      BLACK: ['DARK', 'NOIR', 'DEATH']
+    };
+
+    /* =========================================================================
+       3. STRICT CLUE VALIDATOR (Single word, no root/substring overlap)
+       ========================================================================= */
+    const IRREGULAR_GROUPS = [
+      ['BREAK', 'BROKE', 'BROKEN', 'BREAKAGE'],
+      ['FLY', 'FLEW', 'FLOWN', 'FLIGHT', 'FLYER'],
+      ['RING', 'RANG', 'RUNG'],
+      ['SING', 'SANG', 'SUNG', 'SONG'],
+      ['SINK', 'SANK', 'SUNK', 'SUNKEN'],
+      ['DRAW', 'DREW', 'DRAWN'],
+      ['DRIVE', 'DROVE', 'DRIVEN'],
+      ['FALL', 'FELL', 'FALLEN'],
+      ['FREEZE', 'FROZE', 'FROZEN', 'FROST'],
+      ['STRIKE', 'STRUCK', 'STRICKEN'],
+      ['SHOOT', 'SHOT'],
+      ['CATCH', 'CAUGHT'],
+      ['FIGHT', 'FOUGHT'],
+      ['HIDE', 'HID', 'HIDDEN'],
+      ['BITE', 'BIT', 'BITTEN'],
+      ['BLOW', 'BLEW', 'BLOWN'],
+      ['BURN', 'BURNT'],
+      ['DIE', 'DEAD', 'DEATH', 'DYING'],
+      ['LIVE', 'LIFE', 'ALIVE'],
+      ['KNIFE', 'KNIVES'],
+      ['WOLF', 'WOLVES'],
+      ['THIEF', 'THIEVES', 'THEFT'],
+      ['LEAF', 'LEAVES'],
+      ['FOOT', 'FEET'],
+      ['TOOTH', 'TEETH'],
+      ['MOUSE', 'MICE'],
+      ['GOOSE', 'GEESE'],
+      ['MAN', 'MEN'],
+      ['WOMAN', 'WOMEN'],
+      ['CHILD', 'CHILDREN'],
+      ['FIRE', 'FIERY'],
+      ['ICE', 'ICY'],
+      ['SPY', 'SPIES', 'ESPIONAGE'],
+      ['KING', 'KINGDOM', 'KINGLY'],
+      ['QUEEN', 'QUEENDOM'],
+      ['GOLD', 'GOLDEN'],
+      ['WOOD', 'WOODEN'],
+      ['LEAD', 'LED'],
+      ['SEE', 'SAW', 'SEEN', 'SIGHT'],
+      ['BEAR', 'BORE', 'BORNE'],
+      ['WEAR', 'WORE', 'WORN'],
+      ['TEAR', 'TORE', 'TORN'],
+      ['THROW', 'THREW', 'THROWN'],
+      ['GROW', 'GREW', 'GROWN', 'GROWTH'],
+      ['KNOW', 'KNEW', 'KNOWN'],
+      ['RUN', 'RAN', 'RUNNING', 'RUNNER'],
+      ['SWIM', 'SWAM', 'SWUM'],
+      ['DRINK', 'DRANK', 'DRUNK'],
+      ['SPEAK', 'SPOKE', 'SPOKEN', 'SPEECH'],
+      ['STEAL', 'STOLE', 'STOLEN'],
+      ['WAKE', 'WOKE', 'WOKEN'],
+      ['WRITE', 'WROTE', 'WRITTEN', 'WRITER'],
+      ['RIDE', 'RODE', 'RIDDEN'],
+      ['SHAKE', 'SHOOK', 'SHAKEN'],
+      ['TAKE', 'TOOK', 'TAKEN']
+    ];
+
+    const IRREGULAR_MAP = new Map();
+    IRREGULAR_GROUPS.forEach((group, idx) => {
+      group.forEach((w) => IRREGULAR_MAP.set(w, idx));
+    });
+
+    function simpleStem(raw) {
+      let w = raw.toUpperCase();
+      if (w.length <= 3) return w;
+      // Normalize doubled final consonant before -ING/-ED/-ER/-EST
+      const suffixes = [
+        'ATIONS', 'ATION', 'MENTS', 'MENT', 'NESSES', 'NESS', 'ITIES', 'ITY',
+        'INGLY', 'FULLY', 'LESS', 'ABLE', 'IBLE', 'AGES', 'AGE', 'TION', 'SION',
+        'SHIP', 'HOOD', 'DOM', 'INGS', 'ING', 'IED', 'IES', 'IER', 'IEST',
+        'EST', 'ERS', 'ER', 'ED', 'ES', 'LY', 'AL', 'IC', 'OUS', 'IVE', 'FUL', 'EN', 'S'
+      ];
+      for (const suf of suffixes) {
+        if (w.endsWith(suf) && w.length - suf.length >= 3) {
+          let base = w.slice(0, -suf.length);
+          if (suf === 'IED' || suf === 'IES' || suf === 'IER' || suf === 'IEST') {
+            base += 'Y';
+          }
+          if (base.length >= 3 && base[base.length - 1] === base[base.length - 2] && !/[AEIOULS]/.test(base[base.length - 1])) {
+            base = base.slice(0, -1);
+          }
+          w = base;
+          break;
+        }
+      }
+      if (w.length > 4 && w.endsWith('E')) {
+        w = w.slice(0, -1);
+      }
+      return w;
+    }
+
+    function sharesRootOrSubstring(clueUpper, boardWordUpper) {
+      if (clueUpper === boardWordUpper) return true;
+      // Substring check either direction (min 3 letters to prevent banning "A"/"IN" false positives, though words are >=2)
+      if (clueUpper.length >= 3 && boardWordUpper.includes(clueUpper)) return true;
+      if (boardWordUpper.length >= 3 && clueUpper.includes(boardWordUpper)) return true;
+
+      // Irregular root family check
+      const gA = IRREGULAR_MAP.get(clueUpper);
+      const gB = IRREGULAR_MAP.get(boardWordUpper);
+      if (gA !== undefined && gA === gB) return true;
+
+      // Stem comparison
+      const sA = simpleStem(clueUpper);
+      const sB = simpleStem(boardWordUpper);
+      if (sA === sB && sA.length >= 3) return true;
+      if (sA.length >= 4 && sB.length >= 4 && (sA.includes(sB) || sB.includes(sA))) return true;
+
+      // Check irregular family of stems too
+      const gsA = IRREGULAR_MAP.get(sA);
+      const gsB = IRREGULAR_MAP.get(sB);
+      if (gsA !== undefined && (gsA === gB || gsA === gsB)) return true;
+      if (gsB !== undefined && gsB === gA) return true;
+
+      return false;
+    }
+
+    function validateClue(rawWord, rawCount, cards, teamRemaining, usedClues) {
+      const trimmed = String(rawWord || '').trim();
+      if (!trimmed) {
+        return { ok: false, reason: 'Enter a single English word before transmitting.' };
+      }
+      if (/\s/.test(trimmed)) {
+        return { ok: false, reason: 'Clue must be a single word — no spaces or multiple words allowed.' };
+      }
+      if (!/^[A-Za-z]+$/.test(trimmed)) {
+        return { ok: false, reason: 'Clue must contain letters only (A–Z). No numbers, hyphens, or symbols.' };
+      }
+      if (trimmed.length < 2) {
+        return { ok: false, reason: 'Clue must be at least 2 letters long.' };
+      }
+
+      const count = Number(rawCount);
+      const maxAllowed = Math.min(9, Math.max(1, teamRemaining));
+      if (!Number.isInteger(count) || count < 1 || count > maxAllowed) {
+        return { ok: false, reason: `Number must be an integer between 1 and ${maxAllowed}.` };
+      }
+
+      const upper = trimmed.toUpperCase();
+      if (usedClues && usedClues.includes(upper)) {
+        return { ok: false, reason: `"${upper}" was already transmitted earlier in this mission.` };
+      }
+
+      for (const card of cards) {
+        if (card.revealed) continue;
+        if (sharesRootOrSubstring(upper, card.word)) {
+          return {
+            ok: false,
+            reason: `Illegal clue: "${upper}" matches or shares a root with unrevealed codename "${card.word}".`
+          };
+        }
+      }
+
+      return { ok: true, word: upper, count };
+    }
+
+    /* =========================================================================
+       4. SEMANTIC AI ENGINE (Spymaster, Field Operative & Tactical Hints)
+       ========================================================================= */
+    function getConceptWeightsForClue(clueWord) {
+      const upper = clueWord.toUpperCase();
+      const map = new Map();
+
+      const addList = (list, baseWeight) => {
+        list.forEach((concept, idx) => {
+          const w = baseWeight * Math.pow(0.84, idx);
+          map.set(concept, Math.max(map.get(concept) || 0, w));
+        });
+      };
+
+      if (CLUE_CONCEPTS[upper]) addList(CLUE_CONCEPTS[upper], 1.0);
+      if (EXTRA_SYNONYMS[upper]) addList(EXTRA_SYNONYMS[upper], 0.96);
+      if (WORD_LEXICON[upper]) addList(WORD_LEXICON[upper], 0.92);
+
+      // Direct concept match
+      map.set(upper, Math.max(map.get(upper) || 0, 1.05));
+
+      // Stem / partial match in clue dictionaries if clue is novel
+      if (map.size <= 1) {
+        const stem = simpleStem(upper);
+        const searchDict = (dict, weight) => {
+          for (const [k, concepts] of Object.entries(dict)) {
+            if (k === stem || simpleStem(k) === stem || (stem.length >= 4 && (k.includes(stem) || stem.includes(k)))) {
+              addList(concepts, weight);
+            }
+          }
+        };
+        searchDict(CLUE_CONCEPTS, 0.85);
+        searchDict(EXTRA_SYNONYMS, 0.82);
+        searchDict(WORD_LEXICON, 0.78);
+      }
+
+      return map;
+    }
+
+    function computeClueCardAffinity(clueWord, cardWord) {
+      const clueWeights = getConceptWeightsForClue(clueWord);
+      const cardConcepts = WORD_LEXICON[cardWord] || [];
+      let score = 0;
+      let shared = [];
+
+      cardConcepts.forEach((concept, idx) => {
+        const cardW = Math.pow(0.82, idx);
+        const clueW = clueWeights.get(concept);
+        if (clueW) {
+          score += clueW * cardW;
+          shared.push(concept);
+        }
+      });
+
+      // Bonus if multiple concepts overlap
+      if (shared.length >= 2) score += 0.24 * (shared.length - 1);
+
+      // Mild lexical fallback if unknown clue had zero concept overlap
+      if (score === 0) {
+        const a = clueWord.toUpperCase();
+        const b = cardWord.toUpperCase();
+        let commonBigrams = 0;
+        for (let i = 0; i < a.length - 1; i++) {
+          if (b.includes(a.slice(i, i + 2))) commonBigrams++;
+        }
+        score = Math.min(0.18, commonBigrams * 0.03);
+      }
+
+      return { score, shared };
+    }
+
+    function getAllCandidateClues() {
+      const set = new Set(Object.keys(CLUE_CONCEPTS));
+      // Also include concept names that are clean English words
+      const cleanConcepts = [
+        'ROYAL', 'SPACE', 'CRIME', 'MUSIC', 'WEAPON', 'FIRE', 'ICE', 'ANIMAL',
+        'BIRD', 'INSECT', 'PLANT', 'FOOD', 'DRINK', 'MEDICINE', 'SCHOOL', 'TIME',
+        'MONEY', 'GOLD', 'MAGIC', 'MYTH', 'WAR', 'FLIGHT', 'VEHICLE', 'SPORT',
+        'GAME', 'FILM', 'STAGE', 'ART', 'WRITING', 'LAW', 'CHURCH', 'DEATH',
+        'DARK', 'LIGHT', 'WEATHER', 'STORM', 'MOUNTAIN', 'DESERT', 'FOREST',
+        'RIVER', 'CITY', 'HOUSE', 'KITCHEN', 'CLOTHING', 'BODY', 'FACE', 'HAND',
+        'SCIENCE', 'METAL', 'STONE', 'WOOD', 'GLASS', 'PAPER', 'TRAVEL', 'EUROPE',
+        'ASIA', 'AFRICA', 'AMERICA', 'ANCIENT', 'PIRATE', 'WESTERN', 'CIRCUS',
+        'FARM', 'BEACH', 'WINTER', 'SUMMER', 'AUTUMN', 'SPRING', 'SOUND', 'COLOR',
+        'SHAPE', 'TOOL', 'MACHINE', 'POWER', 'SPEED', 'SECRET', 'TRAP', 'FORTUNE',
+        'LOVE', 'FEAR', 'SLEEP', 'DANCE', 'ROPE', 'RING', 'SHARP', 'HEAVY', 'SOFT',
+        'SWEET', 'COLD', 'HOT', 'ROUND', 'OCEAN', 'WATER', 'NOIR', 'POISON'
+      ];
+      cleanConcepts.forEach((c) => set.add(c));
+      return Array.from(set);
+    }
+
+    const ALL_CANDIDATE_CLUES = getAllCandidateClues();
+
+    function generateAISpymasterClue(cards, team, usedClues, preferExactTwo = false) {
+      const own = cards.filter((c) => !c.revealed && c.role === team);
+      const enemyRole = team === 'crimson' ? 'steel' : 'crimson';
+      const enemies = cards.filter((c) => !c.revealed && c.role === enemyRole);
+      const bystanders = cards.filter((c) => !c.revealed && c.role === 'bystander');
+      const assassin = cards.find((c) => !c.revealed && c.role === 'assassin');
+
+      if (own.length === 0) return null;
+
+      const candidates = [];
+
+      for (const word of ALL_CANDIDATE_CLUES) {
+        const check = validateClue(word, 1, cards, own.length, usedClues);
+        if (!check.ok) continue;
+
+        const assassinScore = assassin ? computeClueCardAffinity(word, assassin.word).score : 0;
+        if (assassinScore >= 0.45) continue; // Hard avoid assassin
+
+        const ownScored = own.map((c) => ({
+          card: c,
+          ...computeClueCardAffinity(word, c.word)
+        })).sort((a, b) => b.score - a.score);
+
+        if (ownScored[0].score < 0.42) continue;
+
+        const maxEnemy = enemies.reduce((m, c) => Math.max(m, computeClueCardAffinity(word, c.word).score), 0);
+        const maxBystander = bystanders.reduce((m, c) => Math.max(m, computeClueCardAffinity(word, c.word).score), 0);
+        const maxDanger = Math.max(maxEnemy, maxBystander * 0.85, assassinScore * 1.4);
+
+        const maxK = Math.min(preferExactTwo ? 2 : 3, ownScored.length);
+        for (let k = 1; k <= maxK; k++) {
+          if (preferExactTwo && ownScored.length >= 2 && k === 1) continue;
+          const group = ownScored.slice(0, k);
+          const minInGroup = group[k - 1].score;
+          if (minInGroup < 0.45) continue;
+
+          // Ensure own targets beat rival cards by a clean safety margin
+          const margin = minInGroup - maxDanger;
+          const sumOwn = group.reduce((s, x) => s + x.score, 0);
+          const countBonus = k === 2 ? 0.55 : k === 3 ? 0.92 : 0;
+          const totalScore = sumOwn + countBonus + margin * 1.35 - maxEnemy * 1.6 - maxBystander * 0.9 - assassinScore * 4.5;
+
+          candidates.push({
+            word,
+            count: k,
+            targets: group.map((g) => g.card),
+            score: totalScore,
+            assassinRisk: assassinScore,
+            sharedTheme: group[0].shared[0] || word
+          });
+        }
+      }
+
+      if (candidates.length === 0) {
+        // Fallback: safe 1-word clue from concept list
+        for (const word of ALL_CANDIDATE_CLUES) {
+          const check = validateClue(word, 1, cards, own.length, usedClues);
+          if (!check.ok) continue;
+          const assassinScore = assassin ? computeClueCardAffinity(word, assassin.word).score : 0;
+          if (assassinScore > 0.25) continue;
+          const best = own.map((c) => ({ card: c, ...computeClueCardAffinity(word, c.word) }))
+            .sort((a, b) => b.score - a.score)[0];
+          candidates.push({
+            word,
+            count: 1,
+            targets: [best.card],
+            score: best.score - assassinScore * 3,
+            assassinRisk: assassinScore,
+            sharedTheme: word
+          });
+        }
+      }
+
+      candidates.sort((a, b) => b.score - a.score);
+      if (candidates.length === 0) {
+        return { word: 'SIGNAL', count: 1, targets: [own[0]], score: 0.1, assassinRisk: 0, sharedTheme: 'SIGNAL' };
+      }
+
+      // Slight variety among top 3 when AI is playing (exact best when generating hint)
+      const pickPool = preferExactTwo ? 1 : Math.min(3, candidates.length);
+      const chosen = candidates[Math.floor(Math.random() * pickPool)];
+      return chosen;
+    }
+
+    function rankCardsForOperative(clueWord, cards, previousClues = []) {
+      const unrevealed = cards.filter((c) => !c.revealed);
+      return unrevealed.map((card) => {
+        const current = computeClueCardAffinity(clueWord, card.word);
+        let carryover = 0;
+        let carryoverClue = null;
+        for (const prev of previousClues.slice(-2)) {
+          const pScore = computeClueCardAffinity(prev, card.word).score;
+          if (pScore > carryover) {
+            carryover = pScore;
+            carryoverClue = prev;
+          }
+        }
+        return {
+          card,
+          score: current.score,
+          shared: current.shared,
+          carryover,
+          carryoverClue,
+          combined: current.score + carryover * 0.22
+        };
+      }).sort((a, b) => b.combined - a.combined);
+    }
+
+    /* =========================================================================
+       5. GAME STATE & CORE ENGINE
+       ========================================================================= */
+    const STORAGE_KEY = 'codewords_noir_prefs_v1';
+
+    const state = {
+      view: 'menu', // 'menu' | 'lobby' | 'game'
+      mode: 'solo', // 'solo' | 'coop_online' | 'local_competitive' | 'local_coop'
+      humanRole: 'operative', // 'spymaster' | 'operative' (for solo & coop_online)
+      humanTeam: 'crimson', // 'crimson' | 'steel'
+      startingTeam: 'crimson',
+      currentTeam: 'crimson',
+      phase: 'giving_clue', // 'giving_clue' | 'guessing' | 'cover_enemy' | 'game_over'
+      cards: [], // { index, word, role: 'crimson'|'steel'|'bystander'|'assassin', revealed: boolean }
+      activeClue: null, // { word, count, team }
+      guessesMadeThisTurn: 0,
+      maxGuessesThisTurn: 0,
+      usedClues: [],
+      teamClueHistory: { crimson: [], steel: [] },
+      turnCount: 1,
+      log: [], // { text, tone }
+      winner: null, // 'crimson' | 'steel' | 'enemy_sim'
+      winReason: '',
+      coopRating: '',
+      spyOverlayVisible: true,
+      hintedIndices: [],
+      hintMessage: '',
+
+      // Sand Timer
+      timerDuration: 90, // 0 = off
+      timerRemaining: 90,
+      timerPaused: false,
+      timerInterval: null,
+
+      // AI timers
+      aiTimeout: null,
+
+      // Pass & Play Privacy Curtain
+      curtainPending: null,
+
+      // PeerJS Multiplayer
+      peer: null,
+      conn: null,
+      isHost: false,
+      roomCode: '',
+      peerStatus: 'idle', // 'idle' | 'connecting' | 'waiting' | 'connected' | 'error'
+      processedActions: new Set()
+    };
+
+    // Setup menu selections
+    const menuPrefs = {
+      soloRole: 'operative',
+      soloTeam: 'crimson',
+      soloTimer: '90',
+      coopHostRole: 'spymaster',
+      coopTeam: 'crimson',
+      localFormat: 'competitive',
+      localTimer: '0'
+    };
+
+    /* =========================================================================
+       6. BOARD GENERATION & UTILITY HELPERS
+       ========================================================================= */
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function createBoard(startingTeam) {
+      const otherTeam = startingTeam === 'crimson' ? 'steel' : 'crimson';
+      const chosenWords = shuffle(WORD_BANK).slice(0, 25);
+      const roles = shuffle([
+        ...Array(9).fill(startingTeam),
+        ...Array(8).fill(otherTeam),
+        ...Array(7).fill('bystander'),
+        'assassin'
+      ]);
+      return chosenWords.map((word, index) => ({
+        index,
+        word,
+        role: roles[index],
+        revealed: false
+      }));
+    }
+
+    function countRemaining(team) {
+      return state.cards.filter((c) => !c.revealed && c.role === team).length;
+    }
+
+    function countTotal(team) {
+      return state.cards.filter((c) => c.role === team).length;
+    }
+
+    function teamName(team) {
+      return team === 'crimson' ? 'Crimson Syndicate' : 'Steel Division';
+    }
+
+    function teamIcon(team) {
+      return team === 'crimson' ? '◆' : '●';
+    }
+
+    function enemyTeamOf(team) {
+      return team === 'crimson' ? 'steel' : 'crimson';
+    }
+
+    function isCoopMode() {
+      return state.mode === 'coop_online' || state.mode === 'local_coop';
+    }
+
+    function clearTimersAndAI() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+      if (state.aiTimeout) {
+        clearTimeout(state.aiTimeout);
+        state.aiTimeout = null;
+      }
+    }
+
+    function addLog(text, tone = '') {
+      state.log.unshift({ text, tone });
+      if (state.log.length > 60) state.log.pop();
+    }
+
+    /* =========================================================================
+       7. VIEWER ROLE & INTERACTION PERMISSIONS
+       ========================================================================= */
+    function isLocalViewerSpymaster() {
+      if (state.phase === 'game_over') return true;
+      if (state.mode === 'solo') return state.humanRole === 'spymaster';
+      if (state.mode === 'coop_online') return state.humanRole === 'spymaster';
+      if (state.mode === 'local_competitive' || state.mode === 'local_coop') {
+        return state.phase === 'giving_clue' || state.phase === 'cover_enemy';
+      }
+      return false;
+    }
+
+    function canLocalUserGiveClue() {
+      if (state.phase !== 'giving_clue') return false;
+      if (state.mode === 'solo') {
+        return state.humanRole === 'spymaster' && state.currentTeam === state.humanTeam;
+      }
+      if (state.mode === 'coop_online') {
+        return state.humanRole === 'spymaster' && state.peerStatus === 'connected';
+      }
+      return state.mode === 'local_competitive' || state.mode === 'local_coop';
+    }
+
+    function canLocalUserGuess() {
+      if (state.phase !== 'guessing') return false;
+      if (state.mode === 'solo') {
+        return state.humanRole === 'operative' && state.currentTeam === state.humanTeam;
+      }
+      if (state.mode === 'coop_online') {
+        return state.humanRole === 'operative' && state.peerStatus === 'connected';
+      }
+      return state.mode === 'local_competitive' || state.mode === 'local_coop';
+    }
+
+    function canLocalUserCoverEnemy() {
+      if (state.phase !== 'cover_enemy') return false;
+      if (state.mode === 'coop_online') {
+        return state.humanRole === 'spymaster' && state.peerStatus === 'connected';
+      }
+      return state.mode === 'local_coop';
+    }
+
+    /* =========================================================================
+       8. SAND TIMER ENGINE
+       ========================================================================= */
+    function startTurnTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+      if (!state.timerDuration || state.phase === 'game_over') {
+        updateTimerUI();
+        return;
+      }
+      // In online co-op, host is authoritative for timer timeout; both count visually
+      state.timerRemaining = state.timerDuration;
+      state.timerPaused = false;
+      updateTimerUI();
+
+      state.timerInterval = setInterval(() => {
+        if (state.timerPaused || state.phase === 'game_over' || isCurtainOpen()) return;
+        // Pause timer while AI is playing automatically
+        if (state.mode === 'solo' && !canLocalUserGiveClue() && !canLocalUserGuess()) return;
+
+        state.timerRemaining = Math.max(0, state.timerRemaining - 1);
+        updateTimerUI();
+
+        if (state.timerRemaining > 0 && state.timerRemaining <= 10) {
+          audio.playTimerTick(state.timerRemaining <= 3);
+        }
+
+        if (state.timerRemaining === 0) {
+          clearInterval(state.timerInterval);
+          state.timerInterval = null;
+          audio.playTimerExpire();
+          handleTimerExpired();
+        }
+      }, 1000);
+    }
+
+    function handleTimerExpired() {
+      if (state.phase === 'game_over') return;
+      if (state.mode === 'coop_online' && !state.isHost) return; // Host resolves timeout
+
+      if (state.phase === 'guessing') {
+        addLog(`Sand timer expired for ${teamName(state.currentTeam)} — turn ended.`, 'system');
+        endCurrentTurn(true);
+      } else if (state.phase === 'giving_clue') {
+        // Auto-submit a safe 1-word clue or pass if human spymaster ran out of time
+        const auto = generateAISpymasterClue(state.cards, state.currentTeam, state.usedClues, false);
+        if (auto) {
+          addLog(`Sand timer expired — emergency dispatch sent: ${auto.word} : ${auto.count}.`, 'system');
+          applySubmitClue(auto.word, auto.count);
+        }
+      } else if (state.phase === 'cover_enemy') {
+        const enemy = enemyTeamOf(state.humanTeam);
+        const target = state.cards.find((c) => !c.revealed && c.role === enemy);
+        if (target) {
+          addLog(`Sand timer expired — enemy agent ${target.word} covered automatically.`, 'system');
+          applyCoverEnemy(target.index);
+        }
+      }
+    }
+
+    /* =========================================================================
+       9. GAME FLOW MUTATIONS (Authoritative)
+       ========================================================================= */
+    function startMission(mode, opts = {}) {
+      clearTimersAndAI();
+      state.mode = mode;
+      state.processedActions.clear();
+
+      if (mode === 'solo') {
+        state.humanRole = opts.role || menuPrefs.soloRole;
+        state.humanTeam = opts.team || menuPrefs.soloTeam;
+        state.startingTeam = Math.random() < 0.5 ? 'crimson' : 'steel';
+        state.timerDuration = Number(opts.timer !== undefined ? opts.timer : menuPrefs.soloTimer) || 0;
+      } else if (mode === 'coop_online') {
+        state.humanRole = opts.role || menuPrefs.coopHostRole;
+        state.humanTeam = opts.team || menuPrefs.coopTeam;
+        state.startingTeam = state.humanTeam; // Human co-op team ALWAYS goes first (9 words)
+        state.timerDuration = 0;
+      } else if (mode === 'local_coop') {
+        state.humanTeam = 'crimson';
+        state.startingTeam = 'crimson';
+        state.humanRole = 'spymaster';
+        state.timerDuration = Number(opts.timer !== undefined ? opts.timer : menuPrefs.localTimer) || 0;
+      } else {
+        // local_competitive
+        state.startingTeam = Math.random() < 0.5 ? 'crimson' : 'steel';
+        state.humanTeam = state.startingTeam;
+        state.humanRole = 'spymaster';
+        state.timerDuration = Number(opts.timer !== undefined ? opts.timer : menuPrefs.localTimer) || 0;
+      }
+
+      state.currentTeam = state.startingTeam;
+      state.phase = 'giving_clue';
+      state.cards = createBoard(state.startingTeam);
+      state.activeClue = null;
+      state.guessesMadeThisTurn = 0;
+      state.maxGuessesThisTurn = 0;
+      state.usedClues = [];
+      state.teamClueHistory = { crimson: [], steel: [] };
+      state.turnCount = 1;
+      state.log = [];
+      state.winner = null;
+      state.winReason = '';
+      state.coopRating = '';
+      state.spyOverlayVisible = true;
+      state.hintedIndices = [];
+      state.hintMessage = '';
+
+      if (isCoopMode()) {
+        addLog(`Mission opened. Your team (${teamName(state.humanTeam)}) must uncover 9 agents before all 8 enemy agents are covered.`, 'system');
+      } else {
+        addLog(`Mission opened. ${teamName(state.startingTeam)} holds the first turn (9 agents).`, 'system');
+      }
+
+      closeModal('gameOverModal');
+      switchView('game');
+      renderAll();
+
+      if (state.mode === 'coop_online' && state.isHost) {
+        sendPeerState();
+      }
+
+      if (state.mode === 'local_competitive' || state.mode === 'local_coop') {
+        showPrivacyCurtain(
+          `${teamName(state.currentTeam)} Spymaster`,
+          'Hand the device to the Spymaster to inspect the Key Card and transmit a clue.'
+        );
+      } else {
+        startTurnTimer();
+        maybeTriggerAI();
+      }
+    }
+
+    function applySubmitClue(word, count) {
+      if (state.phase !== 'giving_clue') return;
+      const check = validateClue(word, count, state.cards, countRemaining(state.currentTeam), state.usedClues);
+      if (!check.ok) return;
+
+      audio.playTypeReturn();
+      state.activeClue = { word: check.word, count: check.count, team: state.currentTeam };
+      state.usedClues.push(check.word);
+      state.teamClueHistory[state.currentTeam].push(check.word);
+      state.guessesMadeThisTurn = 0;
+      state.maxGuessesThisTurn = check.count + 1;
+      state.phase = 'guessing';
+      state.hintedIndices = [];
+      state.hintMessage = '';
+
+      addLog(`${teamIcon(state.currentTeam)} ${teamName(state.currentTeam)} Spymaster transmitted: ${check.word} : ${check.count}`, state.currentTeam);
+      renderAll();
+
+      if (state.mode === 'coop_online' && state.isHost) {
+        sendPeerState();
+      }
+
+      if (state.mode === 'local_competitive' || state.mode === 'local_coop') {
+        showPrivacyCurtain(
+          `${teamName(state.currentTeam)} Field Operative`,
+          `Clue received: "${check.word} : ${check.count}". Pass the device to the Field Operative — Key Card is now hidden.`
+        );
+      } else {
+        startTurnTimer();
+        maybeTriggerAI();
+      }
+    }
+
+    function applyGuessCard(index) {
+      if (state.phase !== 'guessing') return;
+      const card = state.cards[index];
+      if (!card || card.revealed) return;
+
+      card.revealed = true;
+      state.guessesMadeThisTurn += 1;
+      state.hintedIndices = [];
+      state.hintMessage = '';
+
+      audio.playCardFlip();
+
+      const guessingTeam = state.currentTeam;
+      const enemyTeam = enemyTeamOf(guessingTeam);
+
+      if (card.role === 'assassin') {
+        audio.playAssassin();
+        addLog(`✖ ${card.word} — THE ASSASSIN! Mission terminated.`, 'assassin');
+        const winner = isCoopMode() ? 'enemy_sim' : enemyTeam;
+        finishGame(winner, `${teamName(guessingTeam)} contacted the Assassin (${card.word}). Instant defeat.`);
+        return;
+      }
+
+      if (card.role === guessingTeam) {
+        audio.playCorrectGuess();
+        addLog(`${teamIcon(guessingTeam)} Contacted ${card.word} — Friendly Agent.`, guessingTeam);
+
+        // Check immediate victory
+        if (countRemaining(guessingTeam) === 0) {
+          audio.playVictory();
+          finishGame(guessingTeam, `${teamName(guessingTeam)} uncovered all ${countTotal(guessingTeam)} agents.`);
+          return;
+        }
+
+        // Reached max N + 1 guesses?
+        if (state.guessesMadeThisTurn >= state.maxGuessesThisTurn) {
+          addLog(`${teamName(guessingTeam)} used all ${state.maxGuessesThisTurn} contacts.`, 'system');
+          endCurrentTurn(false);
+          return;
+        }
+
+        renderAll();
+        if (state.mode === 'coop_online' && state.isHost) sendPeerState();
+        maybeTriggerAI();
+        return;
+      }
+
+      if (card.role === 'bystander') {
+        audio.playBystander();
+        addLog(`— Contacted ${card.word} — Innocent Bystander. Turn ends.`, '');
+        endCurrentTurn(false);
+        return;
+      }
+
+      // Hit Enemy Agent
+      audio.playEnemyAgent();
+      addLog(`${teamIcon(enemyTeam)} Contacted ${card.word} — Rival Agent! Turn ends.`, enemyTeam);
+
+      if (countRemaining(enemyTeam) === 0) {
+        if (isCoopMode()) {
+          audio.playAssassin();
+          finishGame('enemy_sim', `All 8 enemy agents were covered before your team finished. Mission failed.`);
+        } else {
+          audio.playVictory();
+          finishGame(enemyTeam, `${teamName(guessingTeam)} uncovered the final ${teamName(enemyTeam)} agent (${card.word})!`);
+        }
+        return;
+      }
+
+      endCurrentTurn(false);
+    }
+
+    function endCurrentTurn(fromTimeout = false) {
+      if (state.phase !== 'guessing' && !fromTimeout) return;
+      if (!fromTimeout && state.guessesMadeThisTurn < 1) return;
+
+      state.hintedIndices = [];
+      state.hintMessage = '';
+
+      if (isCoopMode()) {
+        // 2-Player Co-op: Spymaster must now cover 1 unrevealed enemy word
+        const enemyTeam = enemyTeamOf(state.humanTeam);
+        if (countRemaining(enemyTeam) === 0) {
+          audio.playAssassin();
+          finishGame('enemy_sim', 'All 8 enemy agents have been covered. Mission failed.');
+          return;
+        }
+        state.phase = 'cover_enemy';
+        addLog(`End of turn — Spymaster must select 1 unrevealed enemy codename to cover.`, 'system');
+        renderAll();
+        if (state.mode === 'coop_online' && state.isHost) sendPeerState();
+
+        if (state.mode === 'local_coop') {
+          showPrivacyCurtain(
+            `${teamName(state.humanTeam)} Spymaster`,
+            'Pass the device to the Spymaster to cover 1 unrevealed enemy agent and give the next clue.'
+          );
+        } else {
+          startTurnTimer();
+        }
+        return;
+      }
+
+      // Standard 2-team alternation (Solo vs. AI & Local Competitive)
+      state.currentTeam = enemyTeamOf(state.currentTeam);
+      state.phase = 'giving_clue';
+      state.activeClue = null;
+      state.guessesMadeThisTurn = 0;
+      state.maxGuessesThisTurn = 0;
+      state.turnCount += 1;
+
+      renderAll();
+
+      if (state.mode === 'local_competitive') {
+        showPrivacyCurtain(
+          `${teamName(state.currentTeam)} Spymaster`,
+          'Hand the device to the Spymaster to inspect the Key Card and transmit a clue.'
+        );
+      } else {
+        startTurnTimer();
+        maybeTriggerAI();
+      }
+    }
+
+    function applyCoverEnemy(index) {
+      if (state.phase !== 'cover_enemy') return;
+      const enemyTeam = enemyTeamOf(state.humanTeam);
+      const card = state.cards[index];
+      if (!card || card.revealed || card.role !== enemyTeam) return;
+
+      card.revealed = true;
+      audio.playCardFlip();
+      addLog(`${teamIcon(enemyTeam)} Spymaster covered enemy agent: ${card.word}.`, enemyTeam);
+
+      if (countRemaining(enemyTeam) === 0) {
+        audio.playAssassin();
+        finishGame('enemy_sim', `All 8 enemy agents are now covered. Your team ran out of time.`);
+        return;
+      }
+
+      state.phase = 'giving_clue';
+      state.activeClue = null;
+      state.guessesMadeThisTurn = 0;
+      state.maxGuessesThisTurn = 0;
+      state.turnCount += 1;
+
+      renderAll();
+      if (state.mode === 'coop_online' && state.isHost) sendPeerState();
+      startTurnTimer();
+    }
+
+    function getCoopRating(remainingEnemy) {
+      if (remainingEnemy >= 6) return 'Legendary Mastermind';
+      if (remainingEnemy === 5) return 'Master Spy';
+      if (remainingEnemy === 4) return 'Veteran Agent';
+      if (remainingEnemy === 3) return 'Field Operative';
+      if (remainingEnemy === 2) return 'Rookie Courier';
+      if (remainingEnemy === 1) return 'Narrow Escape';
+      return 'Mission Failed';
+    }
+
+    function finishGame(winner, reason) {
+      clearTimersAndAI();
+      state.phase = 'game_over';
+      state.winner = winner;
+      state.winReason = reason;
+      if (isCoopMode()) {
+        const enemyLeft = countRemaining(enemyTeamOf(state.humanTeam));
+        state.coopRating = winner === state.humanTeam ? `${getCoopRating(enemyLeft)} (${enemyLeft} enemy left)` : 'No Score — Mission Failed';
+      }
+      renderAll();
+      if (state.mode === 'coop_online' && state.isHost) sendPeerState();
+      openGameOverModal();
+    }
+
+    /* =========================================================================
+       10. AI TURN ORCHESTRATION (Solo vs. AI Only)
+       ========================================================================= */
+    function maybeTriggerAI() {
+      if (state.mode !== 'solo' || state.phase === 'game_over') return;
+      if (state.aiTimeout) {
+        clearTimeout(state.aiTimeout);
+        state.aiTimeout = null;
+      }
+
+      const isHumanTurn = state.currentTeam === state.humanTeam;
+
+      // Case A: AI Spymaster needs to give a clue (either human's AI partner OR opposing AI team)
+      if (state.phase === 'giving_clue' && (!isHumanTurn || state.humanRole === 'operative')) {
+        state.aiTimeout = setTimeout(() => {
+          if (state.phase !== 'giving_clue') return;
+          const clue = generateAISpymasterClue(state.cards, state.currentTeam, state.usedClues, false);
+          if (clue) {
+            applySubmitClue(clue.word, clue.count);
+          }
+        }, 1050);
+        return;
+      }
+
+      // Case B: AI Operative needs to guess (either human's AI partner OR opposing AI team)
+      if (state.phase === 'guessing' && (!isHumanTurn || state.humanRole === 'spymaster')) {
+        state.aiTimeout = setTimeout(() => {
+          if (state.phase !== 'guessing' || !state.activeClue) return;
+          runAIOperativeStep();
+        }, 950);
+      }
+    }
+
+    function runAIOperativeStep() {
+      const clue = state.activeClue;
+      if (!clue) return;
+      const history = state.teamClueHistory[state.currentTeam].slice(0, -1);
+      const ranked = rankCardsForOperative(clue.word, state.cards, history);
+      if (ranked.length === 0) {
+        endCurrentTurn(false);
+        return;
+      }
+
+      const top = ranked[0];
+      const guessesDone = state.guessesMadeThisTurn;
+
+      // Always make at least 1 guess
+      if (guessesDone === 0) {
+        applyGuessCard(top.card.index);
+        return;
+      }
+
+      // Up to N guesses: continue if confidence is reasonable
+      if (guessesDone < clue.count) {
+        if (top.score >= 0.42 || top.combined >= 0.52) {
+          applyGuessCard(top.card.index);
+        } else {
+          addLog(`${teamName(state.currentTeam)} AI Operative holds back (low confidence).`, 'system');
+          endCurrentTurn(false);
+        }
+        return;
+      }
+
+      // +1 Bonus guess: only take it if carryover from a prior clue or super-strong match exists
+      if (guessesDone === clue.count && guessesDone < state.maxGuessesThisTurn) {
+        if (top.carryover >= 0.78 || top.score >= 0.95) {
+          addLog(`${teamName(state.currentTeam)} AI Operative attempts a +1 bonus contact.`, 'system');
+          applyGuessCard(top.card.index);
+        } else {
+          endCurrentTurn(false);
+        }
+        return;
+      }
+
+      endCurrentTurn(false);
+    }
+
+    /* =========================================================================
+       11. TACTICAL HINT SYSTEM (Strictly Solo vs. AI ONLY)
+       ========================================================================= */
+    function handleTacticalHint() {
+      if (state.mode !== 'solo' || state.phase === 'game_over') return;
+      audio.playHint();
+
+      // As Spymaster during own clue phase
+      if (state.humanRole === 'spymaster' && state.phase === 'giving_clue' && state.currentTeam === state.humanTeam) {
+        const suggestion = generateAISpymasterClue(state.cards, state.humanTeam, state.usedClues, true);
+        if (!suggestion) return;
+        state.hintedIndices = suggestion.targets.map((c) => c.index);
+        const names = suggestion.targets.map((c) => c.word).join(' + ');
+        state.hintMessage = `Tactical Suggestion: Transmit <strong>${suggestion.word} : ${suggestion.count}</strong> to link <strong>${names}</strong> while staying safely clear of the Assassin.`;
+        renderBoard();
+        renderHintBox();
+        return;
+      }
+
+      // As Field Operative during own guessing phase
+      if (state.humanRole === 'operative' && state.phase === 'guessing' && state.currentTeam === state.humanTeam && state.activeClue) {
+        const history = state.teamClueHistory[state.humanTeam].slice(0, -1);
+        const ranked = rankCardsForOperative(state.activeClue.word, state.cards, history);
+        const topCount = Math.min(state.activeClue.count >= 2 ? 2 : 1, ranked.length);
+        const picks = ranked.slice(0, topCount);
+        state.hintedIndices = picks.map((p) => p.card.index);
+
+        const detail = picks.map((p) => {
+          const linkText = p.shared.length > 0
+            ? `strong thematic link to ${state.activeClue.word}`
+            : `highest relative signal for ${state.activeClue.word}`;
+          return `<strong>${p.card.word}</strong> (${linkText}; lower risk than remaining cards)`;
+        }).join(' · ');
+
+        state.hintMessage = `Tactical Analysis: ${detail}.`;
+        renderBoard();
+        renderHintBox();
+      }
+    }
+
+    /* =========================================================================
+       12. PEERJS 2-PLAYER CO-OP REMOTE MULTIPLAYER
+       Host-authoritative; Guest NEVER receives unrevealed roles if Operative!
+       ========================================================================= */
+    const PEER_PREFIX = 'cw-noir-v1-';
+
+    function generateRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) {
+        code += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return code;
+    }
+
+    function destroyPeer() {
+      try {
+        if (state.conn) state.conn.close();
+      } catch (_) {}
+      try {
+        if (state.peer) state.peer.destroy();
+      } catch (_) {}
+      state.conn = null;
+      state.peer = null;
+      state.peerStatus = 'idle';
+      state.roomCode = '';
+    }
+
+    function setPeerStatus(status, message) {
+      state.peerStatus = status;
+      const dot = document.getElementById('peerStatusDot');
+      const txt = document.getElementById('peerStatusText');
+      const gDot = document.getElementById('gamePeerDot');
+      const gTxt = document.getElementById('gamePeerText');
+      if (dot) dot.className = `live-dot ${status === 'connected' ? 'connected' : status === 'error' ? 'error' : 'connecting'}`;
+      if (txt) txt.textContent = message;
+      if (gDot) gDot.className = `live-dot ${status === 'connected' ? 'connected' : status === 'error' ? 'error' : 'connecting'}`;
+      if (gTxt) gTxt.textContent = `${status === 'connected' ? 'Connected' : status === 'error' ? 'Disconnected' : 'Connecting'} · Room ${state.roomCode}`;
+    }
+
+    function sanitizeStateForGuest() {
+      const guestRole = state.humanRole === 'spymaster' ? 'operative' : 'spymaster';
+      const revealAllRoles = guestRole === 'spymaster' || state.phase === 'game_over';
+
+      return {
+        type: 'SYNC_STATE',
+        payload: {
+          mode: 'coop_online',
+          guestRole,
+          humanTeam: state.humanTeam,
+          startingTeam: state.startingTeam,
+          currentTeam: state.currentTeam,
+          phase: state.phase,
+          cards: state.cards.map((c) => ({
+            index: c.index,
+            word: c.word,
+            revealed: c.revealed,
+            role: (c.revealed || revealAllRoles) ? c.role : null
+          })),
+          activeClue: state.activeClue,
+          guessesMadeThisTurn: state.guessesMadeThisTurn,
+          maxGuessesThisTurn: state.maxGuessesThisTurn,
+          usedClues: state.usedClues,
+          turnCount: state.turnCount,
+          log: state.log,
+          winner: state.winner,
+          winReason: state.winReason,
+          coopRating: state.coopRating,
+          counts: {
+            crimsonRemaining: countRemaining('crimson'),
+            steelRemaining: countRemaining('steel'),
+            crimsonTotal: countTotal('crimson'),
+            steelTotal: countTotal('steel')
+          }
+        }
+      };
+    }
+
+    function sendPeerState() {
+      if (state.conn && state.conn.open && state.isHost) {
+        state.conn.send(sanitizeStateForGuest());
+      }
+    }
+
+    function sendGuestAction(action, data = {}) {
+      if (!state.conn || !state.conn.open) return;
+      const actionId = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      state.conn.send({ type: action, actionId, ...data });
+    }
+
+    function wirePeerConnection(conn) {
+      state.conn = conn;
+
+      conn.on('open', () => {
+        setPeerStatus('connected', `Partner connected on channel ${state.roomCode}.`);
+        document.getElementById('lobbyError').classList.remove('visible');
+        if (state.isHost) {
+          startMission('coop_online', {
+            role: menuPrefs.coopHostRole,
+            team: menuPrefs.coopTeam
+          });
+        } else {
+          conn.send({ type: 'REQUEST_SYNC' });
+        }
+      });
+
+      conn.on('data', (msg) => {
+        if (!msg || typeof msg !== 'object') return;
+
+        // Guest receiving authoritative state from Host
+        if (!state.isHost && msg.type === 'SYNC_STATE') {
+          const p = msg.payload;
+          const prevPhase = state.phase;
+          const prevRevealed = state.cards.filter((c) => c.revealed).length;
+
+          state.mode = 'coop_online';
+          state.humanRole = p.guestRole;
+          state.humanTeam = p.humanTeam;
+          state.startingTeam = p.startingTeam;
+          state.currentTeam = p.currentTeam;
+          state.phase = p.phase;
+          state.cards = p.cards;
+          state.activeClue = p.activeClue;
+          state.guessesMadeThisTurn = p.guessesMadeThisTurn;
+          state.maxGuessesThisTurn = p.maxGuessesThisTurn;
+          state.usedClues = p.usedClues;
+          state.turnCount = p.turnCount;
+          state.log = p.log;
+          state.winner = p.winner;
+          state.winReason = p.winReason;
+          state.coopRating = p.coopRating;
+          state._remoteCounts = p.counts;
+
+          const newRevealed = state.cards.filter((c) => c.revealed).length;
+          if (newRevealed > prevRevealed) audio.playCardFlip();
+          if (prevPhase === 'giving_clue' && state.phase === 'guessing') audio.playTypeReturn();
+
+          if (state.view !== 'game') {
+            switchView('game');
+          }
+          if (state.phase !== 'game_over') {
+            closeModal('gameOverModal');
+          } else if (prevPhase !== 'game_over') {
+            openGameOverModal();
+          }
+          renderAll();
+          return;
+        }
+
+        // Host receiving actions from Guest (idempotent by actionId)
+        if (state.isHost) {
+          if (msg.actionId) {
+            if (state.processedActions.has(msg.actionId)) return;
+            state.processedActions.add(msg.actionId);
+          }
+
+          if (msg.type === 'REQUEST_SYNC') {
+            sendPeerState();
+          } else if (msg.type === 'SUBMIT_CLUE' && state.humanRole === 'operative' && state.phase === 'giving_clue') {
+            applySubmitClue(msg.word, msg.count);
+          } else if (msg.type === 'GUESS_CARD' && state.humanRole === 'spymaster' && state.phase === 'guessing') {
+            applyGuessCard(msg.index);
+          } else if (msg.type === 'END_TURN' && state.humanRole === 'spymaster' && state.phase === 'guessing') {
+            endCurrentTurn(false);
+          } else if (msg.type === 'COVER_ENEMY' && state.humanRole === 'operative' && state.phase === 'cover_enemy') {
+            applyCoverEnemy(msg.index);
+          } else if (msg.type === 'NEW_GAME') {
+            if (msg.swapRoles) {
+              menuPrefs.coopHostRole = state.humanRole === 'spymaster' ? 'operative' : 'spymaster';
+            }
+            startMission('coop_online', {
+              role: menuPrefs.coopHostRole,
+              team: state.humanTeam
+            });
+          }
+        }
+      });
+
+      conn.on('close', () => {
+        setPeerStatus('error', 'Partner disconnected from channel.');
+        addLog('Encrypted channel closed — partner disconnected.', 'assassin');
+        renderAll();
+      });
+
+      conn.on('error', () => {
+        setPeerStatus('error', 'Connection interrupted.');
+        renderAll();
+      });
+    }
+
+    function openCoopHostLobby() {
+      destroyPeer();
+      if (typeof window.Peer === 'undefined') {
+        switchView('lobby');
+        document.getElementById('lobbyHeading').textContent = 'PeerJS Unavailable';
+        document.getElementById('lobbyCodeSection').style.display = 'none';
+        document.getElementById('lobbyJoinSection').style.display = 'none';
+        setPeerStatus('error', 'Could not load PeerJS library. Check internet connectivity.');
+        return;
+      }
+
+      state.isHost = true;
+      state.roomCode = generateRoomCode();
+      switchView('lobby');
+      document.getElementById('lobbyHeading').textContent = 'Hosting 2-Player Co-op Room';
+      document.getElementById('lobbySubtext').textContent = `You will play as ${menuPrefs.coopHostRole === 'spymaster' ? 'Spymaster' : 'Field Operative'} (${teamName(menuPrefs.coopTeam)}). Share this code with your partner.`;
+      document.getElementById('lobbyCodeSection').style.display = 'flex';
+      document.getElementById('lobbyJoinSection').style.display = 'none';
+      document.getElementById('lobbyRoomCode').textContent = state.roomCode;
+      document.getElementById('lobbyRetryBtn').style.display = 'none';
+      document.getElementById('lobbyError').classList.remove('visible');
+      setPeerStatus('connecting', 'Opening encrypted PeerJS channel...');
+
+      const peer = new window.Peer(PEER_PREFIX + state.roomCode);
+      state.peer = peer;
+
+      peer.on('open', () => {
+        setPeerStatus('waiting', 'Waiting for partner to connect with room code...');
+      });
+
+      peer.on('connection', (conn) => {
+        if (state.conn && state.conn.open) {
+          conn.close();
+          return;
+        }
+        wirePeerConnection(conn);
+      });
+
+      peer.on('error', (err) => {
+        setPeerStatus('error', `Channel error: ${err.type || 'unable to connect'}`);
+        const errBox = document.getElementById('lobbyError');
+        errBox.textContent = 'Could not reach PeerJS signaling server. Click Retry Connection to try a fresh room code.';
+        errBox.classList.add('visible');
+        document.getElementById('lobbyRetryBtn').style.display = 'inline-flex';
+      });
+    }
+
+    function connectToCoopRoom(rawCode) {
+      const code = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (code.length < 4) {
+        const errBox = document.getElementById('lobbyError');
+        errBox.textContent = 'Enter a valid 6-character room code.';
+        errBox.classList.add('visible');
+        return;
+      }
+
+      destroyPeer();
+      if (typeof window.Peer === 'undefined') {
+        switchView('lobby');
+        setPeerStatus('error', 'PeerJS library unavailable. Check internet connectivity.');
+        return;
+      }
+
+      state.isHost = false;
+      state.roomCode = code;
+      switchView('lobby');
+      document.getElementById('lobbyHeading').textContent = `Joining Room ${code}`;
+      document.getElementById('lobbySubtext').textContent = 'Establishing peer-to-peer connection with your partner...';
+      document.getElementById('lobbyCodeSection').style.display = 'none';
+      document.getElementById('lobbyJoinSection').style.display = 'block';
+      document.getElementById('lobbyJoinInput').value = code;
+      document.getElementById('lobbyError').classList.remove('visible');
+      document.getElementById('lobbyRetryBtn').style.display = 'none';
+      setPeerStatus('connecting', `Dialing room ${code}...`);
+
+      const peer = new window.Peer();
+      state.peer = peer;
+
+      peer.on('open', () => {
+        const conn = peer.connect(PEER_PREFIX + code, { reliable: true });
+        wirePeerConnection(conn);
+      });
+
+      peer.on('error', (err) => {
+        setPeerStatus('error', `Could not connect (${err.type || 'peer unavailable'}).`);
+        const errBox = document.getElementById('lobbyError');
+        errBox.textContent = 'Room not found or host is offline. Double-check the 6-character code and try again.';
+        errBox.classList.add('visible');
+      });
+    }
+
+    /* =========================================================================
+       13. UI RENDERING
+       ========================================================================= */
+    function switchView(viewName) {
+      state.view = viewName;
+      document.getElementById('viewMenu').classList.toggle('active', viewName === 'menu');
+      document.getElementById('viewLobby').classList.toggle('active', viewName === 'lobby');
+      document.getElementById('viewGame').classList.toggle('active', viewName === 'game');
+      document.getElementById('topMenuBtn').style.display = viewName === 'menu' ? 'none' : 'inline-flex';
+      renderTopbarCenter();
+    }
+
+    function getCounts() {
+      if (state.mode === 'coop_online' && !state.isHost && state._remoteCounts) {
+        return state._remoteCounts;
+      }
+      return {
+        crimsonRemaining: countRemaining('crimson'),
+        steelRemaining: countRemaining('steel'),
+        crimsonTotal: countTotal('crimson'),
+        steelTotal: countTotal('steel')
+      };
+    }
+
+    function renderTopbarCenter() {
+      const container = document.getElementById('topbarCenter');
+      if (state.view !== 'game') {
+        container.innerHTML = `<nav class="topbar-nav-links" aria-label="Primary"><button id="navRulesBtn" class="nav-text-btn" type="button">How to Play</button></nav>`;
+        document.getElementById('navRulesBtn').addEventListener('click', () => openModal('rulesModal'));
+        return;
+      }
+
+      const counts = getCounts();
+      const cActive = state.currentTeam === 'crimson' && state.phase !== 'game_over' ? 'active-turn' : '';
+      const sActive = state.currentTeam === 'steel' && state.phase !== 'game_over' ? 'active-turn' : '';
+      const phaseLabel = state.phase === 'game_over'
+        ? 'Mission Closed'
+        : state.phase === 'cover_enemy'
+          ? 'Cover 1 Enemy'
+          : state.phase === 'giving_clue'
+            ? `${teamName(state.currentTeam)} Clue`
+            : `${teamName(state.currentTeam)} Contact`;
+
+      container.innerHTML = `
+        <span class="score-inline crimson ${cActive}">◆ ${counts.crimsonRemaining}</span>
+        <span class="topbar-sep">·</span>
+        <span class="score-inline steel ${sActive}">● ${counts.steelRemaining}</span>
+        <span class="topbar-sep">·</span>
+        <span>${phaseLabel}</span>
+        <span class="topbar-sep">·</span>
+        <button id="topRulesInlineBtn" class="nav-text-btn" type="button" style="font-size:0.82rem;">Rules</button>
+      `;
+      document.getElementById('topRulesInlineBtn').addEventListener('click', () => openModal('rulesModal'));
+    }
+
+    function renderBoard() {
+      const frame = document.getElementById('boardFrame');
+      frame.classList.toggle('start-crimson', state.startingTeam === 'crimson');
+      frame.classList.toggle('start-steel', state.startingTeam === 'steel');
+
+      const grid = document.getElementById('boardGrid');
+      const showSpyOverlay = isLocalViewerSpymaster() && (state.spyOverlayVisible || state.phase === 'game_over');
+      const allowGuess = canLocalUserGuess();
+      const allowCover = canLocalUserCoverEnemy();
+      const enemyTeam = enemyTeamOf(state.humanTeam);
+
+      grid.innerHTML = '';
+
+      state.cards.forEach((card) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'codename-card';
+        btn.setAttribute('data-index', String(card.index));
+
+        const numLabel = String(card.index + 1).padStart(2, '0');
+        let roleMark = '';
+        let stampText = '';
+
+        if (card.revealed) {
+          btn.classList.add('revealed', `revealed-${card.role}`);
+          btn.disabled = true;
+          if (card.role === 'crimson') {
+            roleMark = '◆';
+            stampText = 'CRIMSON';
+          } else if (card.role === 'steel') {
+            roleMark = '●';
+            stampText = 'STEEL';
+          } else if (card.role === 'bystander') {
+            roleMark = '—';
+            stampText = 'CIVILIAN';
+          } else if (card.role === 'assassin') {
+            roleMark = '✖';
+            stampText = 'ASSASSIN';
+          }
+        } else {
+          if (showSpyOverlay && card.role) {
+            btn.classList.add(`spy-${card.role}`);
+            if (card.role === 'crimson') roleMark = '◆ CRIMSON';
+            else if (card.role === 'steel') roleMark = '● STEEL';
+            else if (card.role === 'bystander') roleMark = '— CIVIL';
+            else if (card.role === 'assassin') roleMark = '✖ ASSASSIN';
+          }
+
+          if (state.hintedIndices.includes(card.index) && state.mode === 'solo') {
+            btn.classList.add('hint-highlight');
+          }
+
+          if (allowGuess) {
+            btn.classList.add('clickable');
+            btn.addEventListener('click', () => handleCardClick(card.index));
+          } else if (allowCover && card.role === enemyTeam) {
+            btn.classList.add('clickable', 'cover-target');
+            btn.addEventListener('click', () => handleCardClick(card.index));
+          } else {
+            btn.disabled = true;
+          }
+        }
+
+        btn.innerHTML = `
+          <div class="card-top-row">
+            <span>${numLabel}</span>
+            <span class="card-role-mark">${roleMark}</span>
+          </div>
+          <div class="card-word">${card.word}</div>
+          <div class="card-bottom-row">
+            <span class="stamp-seal">${stampText}</span>
+            <span>${card.revealed ? 'VERIFIED' : ''}</span>
+          </div>
+        `;
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderClueStrip() {
+      const labelEl = document.getElementById('clueStripLabel');
+      const wordEl = document.getElementById('clueStripWord');
+      const numEl = document.getElementById('clueStripNumber');
+      const metaEl = document.getElementById('clueStripMeta');
+      const endBtn = document.getElementById('endTurnBtn');
+      const hintBtn = document.getElementById('hintBtn');
+
+      if (state.phase === 'game_over') {
+        labelEl.textContent = 'MISSION CLOSED';
+        wordEl.textContent = state.winner === 'enemy_sim' ? 'DEFEAT' : `${teamName(state.winner).toUpperCase()} WINS`;
+        numEl.textContent = '';
+        metaEl.textContent = state.coopRating || '';
+      } else if (state.phase === 'cover_enemy') {
+        labelEl.textContent = 'ENEMY COVER PHASE';
+        wordEl.textContent = 'SELECT 1 ENEMY CODENAME';
+        numEl.textContent = '';
+        metaEl.textContent = canLocalUserCoverEnemy()
+          ? 'Click an unrevealed enemy card on the grid to cover it.'
+          : 'Waiting for Spymaster to cover 1 enemy agent...';
+      } else if (state.activeClue) {
+        labelEl.textContent = `${teamIcon(state.activeClue.team)} ${teamName(state.activeClue.team).toUpperCase()} CLUE`;
+        wordEl.textContent = state.activeClue.word;
+        numEl.textContent = `: ${state.activeClue.count}`;
+        const left = Math.max(0, state.maxGuessesThisTurn - state.guessesMadeThisTurn);
+        metaEl.textContent = `${state.guessesMadeThisTurn} made · up to ${left} left`;
+      } else {
+        labelEl.textContent = `${teamIcon(state.currentTeam)} ${teamName(state.currentTeam).toUpperCase()}`;
+        wordEl.textContent = 'AWAITING CLUE';
+        numEl.textContent = '';
+        metaEl.textContent = canLocalUserGiveClue() ? 'Use the dossier panel to transmit your clue.' : 'Spymaster is analyzing the board...';
+      }
+
+      // End Turn button: strictly enabled only for Field Operative after >= 1 guess
+      const showEndTurn = canLocalUserGuess();
+      endBtn.style.display = showEndTurn ? 'inline-flex' : 'none';
+      endBtn.disabled = state.guessesMadeThisTurn < 1;
+
+      // Hint Button: STRICTLY Solo vs. AI mode ONLY
+      const canHintNow = state.mode === 'solo' && state.phase !== 'game_over' && (canLocalUserGiveClue() || canLocalUserGuess());
+      hintBtn.style.display = state.mode === 'solo' ? 'inline-flex' : 'none';
+      hintBtn.disabled = !canHintNow;
+    }
+
+    function renderSidebar() {
+      const counts = getCounts();
+
+      document.getElementById('scoreCrimson').textContent = String(counts.crimsonRemaining);
+      document.getElementById('scoreSteel').textContent = String(counts.steelRemaining);
+
+      document.getElementById('subCrimson').textContent = isCoopMode()
+        ? (state.humanTeam === 'crimson' ? 'Your team (9)' : 'Enemy (8)')
+        : (state.startingTeam === 'crimson' ? 'Starts first (9)' : 'Second (8)');
+      document.getElementById('subSteel').textContent = isCoopMode()
+        ? (state.humanTeam === 'steel' ? 'Your team (9)' : 'Enemy (8)')
+        : (state.startingTeam === 'steel' ? 'Starts first (9)' : 'Second (8)');
+
+      document.getElementById('meterCrimson').classList.toggle('is-turn', state.currentTeam === 'crimson' && state.phase !== 'game_over');
+      document.getElementById('meterSteel').classList.toggle('is-turn', state.currentTeam === 'steel' && state.phase !== 'game_over');
+
+      const modeNames = {
+        solo: 'SOLO VS. AI',
+        coop_online: '2P CO-OP ONLINE',
+        local_competitive: 'PASS & PLAY · VS.',
+        local_coop: 'PASS & PLAY · CO-OP'
+      };
+      document.getElementById('modeBadgeText').textContent = modeNames[state.mode] || 'CODEWORDS';
+
+      if (state.mode === 'solo' || state.mode === 'coop_online') {
+        document.getElementById('yourRoleBadge').textContent = state.humanRole === 'spymaster' ? 'SPYMASTER' : 'FIELD OPERATIVE';
+      } else {
+        document.getElementById('yourRoleBadge').textContent = isLocalViewerSpymaster() ? 'SPYMASTER VIEW' : 'OPERATIVE VIEW';
+      }
+
+      document.getElementById('peerLiveBar').style.display = state.mode === 'coop_online' ? 'flex' : 'none';
+      document.getElementById('turnNumberLabel').textContent = `TURN ${state.turnCount}`;
+
+      // Turn instruction copy
+      const instr = document.getElementById('turnInstruction');
+      const clueForm = document.getElementById('clueForm');
+
+      if (state.phase === 'game_over') {
+        instr.textContent = state.winReason;
+        clueForm.style.display = 'none';
+      } else if (canLocalUserGiveClue()) {
+        instr.textContent = `Transmit a one-word clue and number (1–${Math.min(9, countRemaining(state.currentTeam))}) for ${teamName(state.currentTeam)}.`;
+        clueForm.style.display = 'flex';
+        updateClueNumberOptions();
+      } else if (canLocalUserGuess()) {
+        instr.textContent = state.guessesMadeThisTurn === 0
+          ? `Click at least 1 codename matching "${state.activeClue.word}".`
+          : `You may contact up to ${state.maxGuessesThisTurn - state.guessesMadeThisTurn} more card(s) or end your turn.`;
+        clueForm.style.display = 'none';
+      } else if (canLocalUserCoverEnemy()) {
+        instr.textContent = `Choose 1 unrevealed ${teamName(enemyTeamOf(state.humanTeam))} codename on the board to cover up.`;
+        clueForm.style.display = 'none';
+      } else {
+        clueForm.style.display = 'none';
+        if (state.mode === 'coop_online') {
+          instr.textContent = state.phase === 'giving_clue'
+            ? 'Waiting for your Spymaster partner to transmit a clue...'
+            : state.phase === 'cover_enemy'
+              ? 'Waiting for your Spymaster partner to cover 1 enemy agent...'
+              : 'Waiting for your Field Operative partner to make contact...';
+        } else {
+          instr.textContent = state.phase === 'giving_clue'
+            ? `${teamName(state.currentTeam)} AI Spymaster is formulating a clue...`
+            : `${teamName(state.currentTeam)} AI Operative is evaluating the grid...`;
+        }
+      }
+
+      // Mini Key Card for Spymaster
+      const miniWrap = document.getElementById('miniKeyWrapper');
+      const showMini = isLocalViewerSpymaster() && state.cards.length === 25 && state.cards[0].role;
+      miniWrap.style.display = showMini ? 'block' : 'none';
+      if (showMini) {
+        const miniGrid = document.getElementById('miniKeyGrid');
+        miniGrid.innerHTML = '';
+        state.cards.forEach((c) => {
+          const cell = document.createElement('div');
+          cell.className = `mini-key-cell ${c.role} ${c.revealed ? 'is-revealed' : ''}`;
+          cell.textContent = c.role === 'crimson' ? '◆' : c.role === 'steel' ? '●' : c.role === 'assassin' ? '✖' : '—';
+          miniGrid.appendChild(cell);
+        });
+        document.getElementById('toggleSpyOverlayBtn').textContent = state.spyOverlayVisible ? 'Hide Board Tint' : 'Show Board Tint';
+      }
+
+      renderHintBox();
+      renderCaseLog();
+      updateTimerUI();
+    }
+
+    function updateClueNumberOptions() {
+      const sel = document.getElementById('clueNumSelect');
+      const maxN = Math.min(9, Math.max(1, countRemaining(state.currentTeam)));
+      const prev = Number(sel.value) || 2;
+      sel.innerHTML = '';
+      for (let i = 1; i <= maxN; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = String(i);
+        if (i === Math.min(prev, maxN)) opt.selected = true;
+        sel.appendChild(opt);
+      }
+    }
+
+    function renderHintBox() {
+      const box = document.getElementById('hintOutputBox');
+      if (state.mode === 'solo' && state.hintMessage) {
+        box.innerHTML = state.hintMessage;
+        box.classList.add('visible');
+      } else {
+        box.innerHTML = '';
+        box.classList.remove('visible');
+      }
+    }
+
+    function renderCaseLog() {
+      const el = document.getElementById('caseLog');
+      el.innerHTML = state.log.map((item) => `<div class="log-entry ${item.tone}">${escapeHtml(item.text)}</div>`).join('');
+    }
+
+    function updateTimerUI() {
+      const section = document.getElementById('timerSection');
+      if (!state.timerDuration || state.view !== 'game') {
+        section.style.display = 'none';
+        return;
+      }
+      section.style.display = 'block';
+      const mins = Math.floor(state.timerRemaining / 60);
+      const secs = state.timerRemaining % 60;
+      const readout = document.getElementById('timerReadout');
+      readout.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      const urgent = state.timerRemaining <= 10;
+      readout.classList.toggle('urgent', urgent);
+
+      const fill = document.getElementById('sandBarFill');
+      const ratio = state.timerDuration > 0 ? state.timerRemaining / state.timerDuration : 0;
+      fill.style.transform = `scaleX(${Math.max(0, Math.min(1, ratio))})`;
+      fill.classList.toggle('urgent', urgent);
+
+      document.getElementById('timerPauseBtn').textContent = state.timerPaused ? 'Resume' : 'Pause';
+    }
+
+    function renderAll() {
+      renderTopbarCenter();
+      renderBoard();
+      renderClueStrip();
+      renderSidebar();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    /* =========================================================================
+       14. USER INTERACTION HANDLERS
+       ========================================================================= */
+    function handleCardClick(index) {
+      if (state.phase === 'guessing' && canLocalUserGuess()) {
+        if (state.mode === 'coop_online' && !state.isHost) {
+          sendGuestAction('GUESS_CARD', { index });
+        } else {
+          applyGuessCard(index);
+        }
+        return;
+      }
+
+      if (state.phase === 'cover_enemy' && canLocalUserCoverEnemy()) {
+        if (state.mode === 'coop_online' && !state.isHost) {
+          sendGuestAction('COVER_ENEMY', { index });
+        } else {
+          applyCoverEnemy(index);
+        }
+      }
+    }
+
+    function handleClueSubmit(e) {
+      e.preventDefault();
+      if (!canLocalUserGiveClue()) return;
+
+      const wordInput = document.getElementById('clueWordInput');
+      const numSelect = document.getElementById('clueNumSelect');
+      const errBox = document.getElementById('clueErrorBox');
+
+      const remaining = state.mode === 'coop_online' && !state.isHost
+        ? (state.humanTeam === 'crimson' ? getCounts().crimsonRemaining : getCounts().steelRemaining)
+        : countRemaining(state.currentTeam);
+
+      const check = validateClue(wordInput.value, numSelect.value, state.cards, remaining, state.usedClues);
+      if (!check.ok) {
+        errBox.textContent = check.reason;
+        errBox.classList.add('visible');
+        audio.playBystander();
+        return;
+      }
+
+      errBox.classList.remove('visible');
+      wordInput.value = '';
+
+      if (state.mode === 'coop_online' && !state.isHost) {
+        audio.playTypeReturn();
+        sendGuestAction('SUBMIT_CLUE', { word: check.word, count: check.count });
+      } else {
+        applySubmitClue(check.word, check.count);
+      }
+    }
+
+    function handleEndTurnClick() {
+      if (!canLocalUserGuess() || state.guessesMadeThisTurn < 1) return;
+      if (state.mode === 'coop_online' && !state.isHost) {
+        sendGuestAction('END_TURN');
+      } else {
+        addLog(`${teamName(state.currentTeam)} ended their turn.`, 'system');
+        endCurrentTurn(false);
+      }
+    }
+
+    /* =========================================================================
+       15. MODALS & PRIVACY CURTAIN
+       ========================================================================= */
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+    function isCurtainOpen() {
+      return document.getElementById('curtainModal').classList.contains('open');
+    }
+
+    function showPrivacyCurtain(title, desc) {
+      document.getElementById('curtainTitle').textContent = title;
+      document.getElementById('curtainDesc').textContent = desc;
+      openModal('curtainModal');
+    }
+
+    function openGameOverModal() {
+      const counts = getCounts();
+      const kicker = document.getElementById('gameOverKicker');
+      const title = document.getElementById('gameOverTitle');
+      const desc = document.getElementById('gameOverDesc');
+
+      if (isCoopMode()) {
+        const won = state.winner === state.humanTeam;
+        kicker.textContent = won ? `CO-OP VICTORY · ${state.coopRating.toUpperCase()}` : 'CO-OP MISSION FAILED';
+        title.textContent = won ? 'All Agents Extracted Safely' : 'Cover Blown — Mission Failed';
+      } else {
+        kicker.textContent = 'MISSION CLOSED';
+        title.textContent = `${teamIcon(state.winner)} ${teamName(state.winner)} Prevails`;
+      }
+
+      desc.textContent = state.winReason;
+      document.getElementById('statCrimson').textContent = `${counts.crimsonTotal - counts.crimsonRemaining}/${counts.crimsonTotal}`;
+      document.getElementById('statSteel').textContent = `${counts.steelTotal - counts.steelRemaining}/${counts.steelTotal}`;
+      document.getElementById('statTurns').textContent = String(state.turnCount);
+
+      const swapBtn = document.getElementById('swapPlayAgainBtn');
+      swapBtn.style.display = (state.mode === 'coop_online' || state.mode === 'solo') ? 'inline-flex' : 'none';
+
+      openModal('gameOverModal');
+    }
+
+    /* =========================================================================
+       16. EVENT WIRING & INITIALIZATION
+       ========================================================================= */
+    function initSegmentedControls() {
+      document.querySelectorAll('.segmented').forEach((groupEl) => {
+        const key = groupEl.getAttribute('data-group');
+        groupEl.querySelectorAll('.seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            audio.playTypeClack();
+            groupEl.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (key) menuPrefs[key] = btn.getAttribute('data-val');
+          });
+        });
+      });
+    }
+
+    function updateSoundButton() {
+      const btn = document.getElementById('soundToggleBtn');
+      btn.textContent = audio.enabled ? 'Sound: On' : 'Sound: Off';
+      btn.setAttribute('aria-pressed', String(audio.enabled));
+    }
+
+    function returnToMenu() {
+      clearTimersAndAI();
+      destroyPeer();
+      closeModal('gameOverModal');
+      closeModal('curtainModal');
+      switchView('menu');
+    }
+
+    function replayCurrentMode(swapRoles = false) {
+      closeModal('gameOverModal');
+      if (state.mode === 'solo') {
+        if (swapRoles) {
+          state.humanRole = state.humanRole === 'spymaster' ? 'operative' : 'spymaster';
+        }
+        startMission('solo', { role: state.humanRole, team: state.humanTeam, timer: state.timerDuration });
+      } else if (state.mode === 'coop_online') {
+        if (state.isHost) {
+          if (swapRoles) {
+            menuPrefs.coopHostRole = state.humanRole === 'spymaster' ? 'operative' : 'spymaster';
+          }
+          startMission('coop_online', { role: menuPrefs.coopHostRole, team: state.humanTeam });
+        } else {
+          sendGuestAction('NEW_GAME', { swapRoles });
+        }
+      } else {
+        startMission(state.mode, { timer: state.timerDuration });
+      }
+    }
+
+    // Bind static UI controls
+    initSegmentedControls();
+    updateSoundButton();
+
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      audio.toggle();
+      updateSoundButton();
+    });
+
+    document.getElementById('brandBtn').addEventListener('click', () => {
+      if (state.view !== 'menu') returnToMenu();
+    });
+    document.getElementById('topMenuBtn').addEventListener('click', returnToMenu);
+    document.getElementById('navRulesBtn').addEventListener('click', () => openModal('rulesModal'));
+    document.getElementById('closeRulesBtn').addEventListener('click', () => closeModal('rulesModal'));
+
+    document.getElementById('startSoloBtn').addEventListener('click', () => {
+      audio.playTypeReturn();
+      startMission('solo', {
+        role: menuPrefs.soloRole,
+        team: menuPrefs.soloTeam,
+        timer: Number(menuPrefs.soloTimer)
+      });
+    });
+
+    document.getElementById('openCoopHostBtn').addEventListener('click', () => {
+      audio.playTypeClack();
+      openCoopHostLobby();
+    });
+
+    document.getElementById('quickJoinBtn').addEventListener('click', () => {
+      audio.playTypeClack();
+      const code = document.getElementById('quickJoinCodeInput').value;
+      if (code.trim()) {
+        connectToCoopRoom(code);
+      } else {
+        switchView('lobby');
+        document.getElementById('lobbyHeading').textContent = 'Join 2-Player Co-op Room';
+        document.getElementById('lobbySubtext').textContent = 'Enter the 6-character code provided by the Host.';
+        document.getElementById('lobbyCodeSection').style.display = 'none';
+        document.getElementById('lobbyJoinSection').style.display = 'block';
+        setPeerStatus('idle', 'Awaiting room code...');
+        document.getElementById('lobbyJoinInput').focus();
+      }
+    });
+
+    document.getElementById('lobbyConnectBtn').addEventListener('click', () => {
+      audio.playTypeClack();
+      connectToCoopRoom(document.getElementById('lobbyJoinInput').value);
+    });
+
+    document.getElementById('lobbyBackBtn').addEventListener('click', returnToMenu);
+    document.getElementById('lobbyRetryBtn').addEventListener('click', openCoopHostLobby);
+
+    document.getElementById('copyRoomCodeBtn').addEventListener('click', async () => {
+      audio.playTypeClack();
+      const btn = document.getElementById('copyRoomCodeBtn');
+      try {
+        await navigator.clipboard.writeText(state.roomCode);
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = 'Copy Code'; }, 1600);
+      } catch (_) {
+        btn.textContent = state.roomCode;
+      }
+    });
+
+    document.getElementById('startLocalBtn').addEventListener('click', () => {
+      audio.playTypeReturn();
+      const mode = menuPrefs.localFormat === 'coop' ? 'local_coop' : 'local_competitive';
+      startMission(mode, { timer: Number(menuPrefs.localTimer) });
+    });
+
+    document.getElementById('clueForm').addEventListener('submit', handleClueSubmit);
+    document.getElementById('clueWordInput').addEventListener('input', () => {
+      audio.playTypeClack();
+      document.getElementById('clueErrorBox').classList.remove('visible');
+    });
+
+    document.getElementById('endTurnBtn').addEventListener('click', handleEndTurnClick);
+    document.getElementById('hintBtn').addEventListener('click', handleTacticalHint);
+
+    document.getElementById('toggleSpyOverlayBtn').addEventListener('click', () => {
+      audio.playTypeClack();
+      state.spyOverlayVisible = !state.spyOverlayVisible;
+      renderBoard();
+      renderSidebar();
+    });
+
+    document.getElementById('timerPauseBtn').addEventListener('click', () => {
+      audio.playTypeClack();
+      state.timerPaused = !state.timerPaused;
+      updateTimerUI();
+    });
+
+    document.getElementById('newMissionBtn').addEventListener('click', () => {
+      audio.playTypeClack();
+      replayCurrentMode(false);
+    });
+
+    document.getElementById('curtainConfirmBtn').addEventListener('click', () => {
+      audio.playTypeClack();
+      closeModal('curtainModal');
+      startTurnTimer();
+    });
+
+    document.getElementById('inspectBoardBtn').addEventListener('click', () => closeModal('gameOverModal'));
+    document.getElementById('gameOverMenuBtn').addEventListener('click', returnToMenu);
+    document.getElementById('playAgainBtn').addEventListener('click', () => replayCurrentMode(false));
+    document.getElementById('swapPlayAgainBtn').addEventListener('click', () => replayCurrentMode(true));
+
+    // Close rules modal on Escape or backdrop click
+    document.getElementById('rulesModal').addEventListener('click', (e) => {
+      if (e.target.id === 'rulesModal') closeModal('rulesModal');
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal('rulesModal');
+    });
+  })();
+  </script>
+</body>
+</html>
